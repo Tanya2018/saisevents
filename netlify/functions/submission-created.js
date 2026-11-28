@@ -151,8 +151,8 @@ const SHOWS = {
     campaign: "IE expo China 2027",
     when: "20 to 22 April 2027",
     where: "Shanghai New International Expo Centre, Shanghai, China",
-    vet: "https://saisevents.com/market.html?expo=IE%20expo%202027",
-    perks: "We will put your company forward to the organisers and plan your meetings. We will request your passport details for the visa invitation letter once your place is confirmed.",
+    vet: "https://saisevents.com/market.html?expo=IE%20expo%20China%202027",
+    perks: "IE expo runs a hosted buyer programme: selected buyers get 3 nights hotel with bed and breakfast, transport and factory visits. The organiser selects hosted buyers. We will put your company forward and plan your meetings, and request your passport details for the visa invitation letter once your place is confirmed.",
   },
 };
 
