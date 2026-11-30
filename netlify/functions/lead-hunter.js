@@ -10,6 +10,8 @@
 const SB = "https://hbobppslyikleonzvzxp.supabase.co";
 const MODEL = "claude-sonnet-5-5";
 const REPEAT_DAYS = 14;
+// Big names that never come through SAIS. A safety net on top of the size rule in the prompt.
+const BIG = /coca[- ]?cola|pepsi|unilever|nestl|heineken|diageo|bralirwa|skol|bidco|haco|kapa oil|brookside|kevian|mukwano|bakhresa|azam|metl|motisun|nampak|silafrica|safepak|godrej|darling|crown beverages|rwenzori bottling|sbc tanzania|inyange|sulfo|lodhia|movit|procter|colgate|reckitt|tetra ?pak/i;
 const MIN_SCORE = 70; // weaker fits are not saved, so the list and the digest stay clean
 
 function sbFetch(path, opts = {}) {
@@ -78,9 +80,10 @@ async function hunt(h, known, camp) {
       "A company in a nearby but different industry is NOT a match: for example a hardware shop is not an aluminium fabricator, a hotel is not a food manufacturer, a consultancy is not a recycler. " +
       "For each company state its main business in its own words and say honestly whether it matches the Find line. " +
       "Leave out traders, shops, consultants, NGOs, government bodies, schools, media, event companies and foreign suppliers, unless the 'Find' line asks for them. " +
+      "SAIS wants small and medium, growing, owner-run businesses: they answer our calls and gain the most from a hosted buyer trip. Leave out big established companies: multinationals and their local subsidiaries or bottlers, companies listed on a stock exchange, big family conglomerates and their divisions, and household brand leaders. These already attend expos on their own and rarely respond. " +
       "Only list companies you found in search results that are active. Use only public business contacts shown on the company's own website or a business directory. " +
       "Never guess or invent a phone number, email or website: leave it empty if you did not see it. It is fine to return fewer companies, or none. Reply with JSON only.",
-    messages: [{ role: "user", content: `Expo: ${h.expo}\n${brief ? brief + "\n" : ""}Find: ${h.sector}\nCountry: ${h.country}\n\nSearch tips: look for member lists of the industry association in ${h.country}, government or export directories, and company websites, for example "${h.sector} ${h.country} members directory".\n\nFind up to 6 companies whose main business is "${h.sector}" in ${h.country}, that would buy machines, materials or supplies at this expo and fit the organiser's criteria. Prefer medium and large companies that make or grow their own products.\nSkip these, we already have them: ${skip || "none"}\n\nScore honestly: 80+ means a clear match for the Find line and the expo; below 60 means a weak or doubtful match.\n\nReply with JSON only:\n{"leads":[{"name":"","country":"","city":"","main_business":"what the company mainly does, from its own site","category_match":"exact or close or no","makes":"what they make, short","fit_reason":"one plain sentence on why they should attend ${h.expo}","score":0-100,"website":"","phone":"","email":"","source_url":"page where you found them"}]}` }],
+    messages: [{ role: "user", content: `Expo: ${h.expo}\n${brief ? brief + "\n" : ""}Find: ${h.sector}\nCountry: ${h.country}\n\nSearch tips: look for member lists of the industry association in ${h.country}, government or export directories, and company websites, for example "${h.sector} ${h.country} members directory".\n\nFind up to 6 companies whose main business is "${h.sector}" in ${h.country}, that would buy machines, materials or supplies at this expo and fit the organiser's criteria. Choose small and medium, growing businesses that make or grow their own products. Do not list big established companies (multinationals, their local subsidiaries or bottlers, listed companies, big conglomerates and their divisions, household brand leaders).\nSkip these, we already have them: ${skip || "none"}\n\nScore honestly: 80+ means a clear match for the Find line and the expo; below 60 means a weak or doubtful match.\n\nReply with JSON only:\n{"leads":[{"name":"","country":"","city":"","main_business":"what the company mainly does, from its own site","category_match":"exact or close or no","makes":"what they make, short","size":"small or medium or large","fit_reason":"one plain sentence on why they should attend ${h.expo}","score":0-100,"website":"","phone":"","email":"","source_url":"page where you found them"}]}` }],
   }, 23000);
   const out = (parseJSON(text).leads || []).filter((l) => l && l.name);
   const rows = [];
@@ -94,7 +97,7 @@ async function hunt(h, known, camp) {
     const inCountry = !l.country || String(l.country).toLowerCase().includes(wantCountry) || wantCountry.includes(String(l.country).toLowerCase());
     const reachable = l.website || l.phone || l.email;
     const match = String(l.category_match || "").toLowerCase().trim();
-    if (score < MIN_SCORE || !inCountry || !reachable || match !== "exact") { dropped++; continue; }
+    if (score < MIN_SCORE || !inCountry || !reachable || match !== "exact" || String(l.size || "").toLowerCase().trim() === "large" || BIG.test(String(l.name))) { dropped++; continue; }
     seen.add(k);
     rows.push({
       name: clean(l.name, 160), name_key: k, country: h.country, city: clean(l.city, 80), sector: h.sector, expo: h.expo,
