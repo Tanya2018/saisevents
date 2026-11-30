@@ -21,3 +21,6 @@
 
 [functions."profile-coach"]
   schedule = "*/20 * * * *"
+
+[functions."submission-created"]
+  included_files = ["netlify/lib/*.pdf"]
