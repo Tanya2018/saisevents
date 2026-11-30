@@ -4,6 +4,7 @@
 // Needs the RESEND_API_KEY environment variable in Netlify. Without it, this does nothing
 // and the form still saves normally.
 
+const { fillOrionForm } = require("../lib/orion-form");
 const FROM = "SAIS Events <info@saisevents.com>";
 const ADMIN = "info@saisevents.com";
 
@@ -219,11 +220,50 @@ async function handleApplication(key, show, d, payload) {
     ["Attended before", d.attended], ["Imports from Türkiye", [d.imports_turkey, d.turkey_products].filter(Boolean).join(": ")],
     ["Imports from", d.import_countries], ["Commitment", d.commitment], ["Signature", d.signature], ["Date", d.submitted_date],
   ].map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
+  // Build the submission pack: Orion's official form filled in, plus the 3 documents, attached.
+  const files = await getFiles(d);
+  const attachments = [];
+  let filled = false;
+  try {
+    const card = files.find((f) => f.field === "business_card" && /image\/(png|jpe?g)/i.test(f.type));
+    const pdf = await fillOrionForm(d, card || null);
+    attachments.push({ filename: `AGROEXPO-2027-Hosted-Buyer-Application-${slug(d.company)}.pdf`, content: pdf.toString("base64") });
+    filled = true;
+  } catch (e) { console.log("Orion form fill failed", e && e.message); }
+  for (const f of files) attachments.push({ filename: `${slug(d.company)}-${f.label}${f.ext}`, content: f.bytes.toString("base64") });
+  const missing = [["business_card", "business card"], ["registration_cert", "registration or chamber certificate"], ["tax_cert", "tax certificate"]]
+    .filter(([k]) => !files.some((f) => f.field === k)).map(([, l]) => l);
+  const check = missing.length
+    ? `<p style="color:#A33;font-weight:bold">Missing or unreadable: ${missing.join(", ")}. Download it from Netlify Forms, ${payload.form_name}, or ask the delegate to resend it.</p>`
+    : `<p style="color:#1C7A4A;font-weight:bold">Pack complete: Orion's filled form and all 3 documents are attached. Check it, then forward this email to Orion.</p>`;
   await send(key, {
     from: FROM, to: [ADMIN], reply_to: email || ADMIN,
-    subject: `New ${show.expo} Hosted Buyer application: ${String(d.company || "").slice(0, 80)}`,
-    html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>New official application for ${show.expo}.</p><table>${rows}</table><p>The business card, registration certificate and tax certificate are in Netlify, under Forms, ${payload.form_name}.</p></div>`,
+    subject: `${missing.length || !filled ? "CHECK: " : "READY TO SEND: "}${show.expo} Hosted Buyer application, ${String(d.company || "").slice(0, 80)}`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>New official application for ${show.expo}.</p>${check}<table>${rows}</table></div>`,
+    attachments,
   });
+}
+
+const slug = (s) => String(s || "company").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "company";
+// Netlify passes each uploaded file as an object with a url (or as a plain url string).
+async function getFiles(d) {
+  const want = [["business_card", "business-card"], ["registration_cert", "registration-certificate"], ["tax_cert", "tax-certificate"]];
+  const out = [];
+  await Promise.all(want.map(async ([field, label]) => {
+    const v = d[field];
+    const url = v && (typeof v === "string" ? v : v.url);
+    if (!url || !/^https?:/.test(url)) return;
+    try {
+      const r = await fetch(url);
+      if (!r.ok) return;
+      const bytes = Buffer.from(await r.arrayBuffer());
+      const type = (v && v.type) || r.headers.get("content-type") || "";
+      const name = (v && v.filename) || "";
+      const ext = (name.match(/\.[A-Za-z0-9]{2,5}$/) || [""])[0] || (/pdf/.test(type) ? ".pdf" : /png/.test(type) ? ".png" : ".jpg");
+      out.push({ field, label, bytes, type, ext });
+    } catch (e) { console.log("file fetch failed", field, e && e.message); }
+  }));
+  return out;
 }
 
 // New MatchMarket company: tell them how to get seen by buyers and suppliers.
