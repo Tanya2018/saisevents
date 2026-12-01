@@ -323,6 +323,7 @@ const ICON={
  leads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>',
  campaigns:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>',
  admin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+ notes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>',
  membership:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
  bot:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>'
@@ -566,9 +567,9 @@ function coachFlag(id){const c=S.coachAll&&S.coachAll.get(id);if(!c)return '';co
 /* ---------- nav ---------- */
 function navItems(){
  // Team admins without a company profile get the admin tabs only
- if(S.admin&&!S.me)return [['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
+ if(S.admin&&!S.me)return [['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
  const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['deals','Deals'],['profile','My company'],['membership','Membership']];
- if(S.admin)items.push(['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
+ if(S.admin)items.push(['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
  return items;
 }
 function openMenu(){const m=$('#menuSheet');m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'))}
@@ -881,7 +882,7 @@ const stageName=k=>(STAGES.find(x=>x[0]===k)||[k,k])[1];
 async function openPipeline(cid){S.pipe=cid;S.pipeF='';S.apps=null;go('pipeline');
  const r=await sb.from('applications').select(APPSEL).eq('campaign_id',cid).order('stage_changed_at',{ascending:false});
  if(S.pipe!==cid)return;S.apps=r.error?[]:(r.data||[]);if(r.error)fail(r.error,'Could not load the pipeline');render()}
-async function openLog(id){const a=(S.apps||[]).find(x=>x.id===id);if(!a)return;const b=a.businesses||{};
+async function openLog(id){const a=(S.apps||[]).find(x=>x.id===id)||(S.allApps||[]).find(x=>x.id===id);if(!a)return;const b=a.businesses||{};
  $('#dlgBody').innerHTML=`<h3 class="h3">${esc(b.name||'')}</h3><p class="muted small" style="margin:0">${esc(stageName(a.stage))}</p><div id="actList"><p class="muted small">Loading notes…</p></div>
  <form id="actForm" class="stack" data-app="${id}">
  <label class="f">What happened<select id="actKind"><option value="call">Phone call</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="meeting">Meeting</option><option value="note">Note</option></select></label>
@@ -898,6 +899,23 @@ function pipelineCsv(){const c=(S.camps||[]).find(x=>x.id===S.pipe)||{};const ok
  const rows=(S.apps||[]).map(a=>{const b=a.businesses||{},t=a.contacts;return [b.name,b.country,b.city,b.makes,stageName(a.stage),a.source,a.ai_score,a.ai_reasons,t&&t.full_name,t&&t.job_title,ok(t)?t.phone:'',ok(t)?t.email:'',b.phone,b.email,b.website,a.next_follow_up,a.last_activity_at&&String(a.last_activity_at).slice(0,10),a.decision_at]});
  const csv=[cols].concat(rows).map(r=>r.map(q).join(',')).join('\n');
  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));el.download=`${(c.name||'campaign').replace(/[^A-Za-z0-9]+/g,'-')}-pipeline-${todayISO()}.csv`;el.click()}
+// Buyer notes: one place to log a call, WhatsApp chat or visit for any company, from any phone.
+// These notes are the memory the agents will read later.
+async function loadNotes(){
+ const [a,n]=await Promise.all([
+  sb.from('applications').select(APPSEL).order('last_activity_at',{ascending:false,nullsFirst:false}).limit(1000),
+  sb.from('activities').select('id,kind,body,created_at,application_id,applications(campaign_id,businesses(name))').order('created_at',{ascending:false}).limit(20)]);
+ S.allApps=a.error?[]:(a.data||[]);S.recentNotes=n.error?[]:(n.data||[]);if(S.view==='notes')render()}
+function viewNotes(){
+ if(!S.allApps||!S.recentNotes){loadNotes();return '<div class="head"><div><span class="eyebrow">Buyer notes</span><h1>Buyer notes</h1></div></div><p class="empty">Loading…</p>'}
+ const camp=id=>((S.camps||[]).find(c=>c.id===id)||{}).name||'';
+ const K={call:'Call',whatsapp:'WhatsApp',email:'Email',meeting:'Meeting',note:'Note'};
+ const seen=new Set();const rows=S.allApps.filter(a=>{const b=a.businesses||{};const k=(b.name||'')+a.campaign_id;if(seen.has(k))return false;seen.add(k);return true});
+ return `<div class="head"><div><span class="eyebrow">Buyer notes</span><h1>Buyer notes</h1><p>After every call, WhatsApp chat or visit, write two lines here. Our agents will use these notes to remember each buyer.</p></div></div>
+ <div class="card"><h3 class="h3">Add a note</h3>${searchBox('notelist','Type a company name')}
+  <div class="list" id="notelist" style="max-height:340px;overflow:auto">${rows.map(a=>{const b=a.businesses||{};return `<div class="li" data-s="${esc(((b.name||'')+' '+(b.country||'')+' '+camp(a.campaign_id)).toLowerCase())}"><div class="t"><b>${esc(b.name||'Unknown')}</b><span>${esc([b.country,camp(a.campaign_id)].filter(Boolean).join(' · '))}${a.last_activity_at?' · last note '+esc(fmtDay(String(a.last_activity_at).slice(0,10))):''}</span></div><button class="btn small" data-log="${a.id}">${a.last_activity_at?'Notes':'Add note'}</button></div>`}).join('')}</div></div>
+ <div class="card"><h3 class="h3">Latest notes</h3>${S.recentNotes.length?`<div class="list">${S.recentNotes.map(x=>{const ap=x.applications||{};return `<div class="li"><div class="t"><b>${esc(((ap.businesses||{}).name)||'')}</b> <span>${K[x.kind]||x.kind} · ${esc(fmtDay(String(x.created_at).slice(0,10)))}${ap.campaign_id?' · '+esc(camp(ap.campaign_id)):''}</span><br><span>${esc(x.body)}</span></div><button class="btn small ghost" data-log="${x.application_id}">Open</button></div>`}).join('')}</div>`:'<p class="empty">No notes yet. Find a company above and add the first one.</p>'}</div>`;
+}
 function viewPipeline(){
  const c=(S.camps||[]).find(x=>x.id===S.pipe);if(!c)return viewCampaigns();
  const head=`<div class="head"><div><span class="eyebrow">Pipeline</span><h1>${esc(c.name)}</h1><p>Every company being recruited for this expo, from first found to attended.</p></div><div class="row"><button class="btn" data-csv="1">Download CSV</button><button class="btn ghost" data-go="campaigns">Back to campaigns</button></div></div>`;
@@ -949,8 +967,8 @@ function render(){
  else if(S.recovery)html=`<div class="authbox card"><span class="eyebrow">Reset password</span><h1>Choose a new password</h1><form id="newPw" class="stack"><label class="f">New password<input id="np" type="password" minlength="8" autocomplete="new-password" required></label><p class="err" id="npErr" role="alert"></p><button class="btn pri">Save password</button></form></div>`;
  else if(!S.user)html=viewAuth(S.authMode||'signup');
  else if(!S.me&&!S.admin)html=viewOnboard();
- else if(!S.me)html=({enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
- else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches}[S.view]||viewMatches)();
+ else if(!S.me)html=({notes:viewNotes,enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
+ else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches}[S.view]||viewMatches)();
  $('#view').innerHTML=html;
  applySearch();
  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
@@ -1056,7 +1074,7 @@ document.addEventListener('submit',async e=>{
  try{
  if(f.id==='actForm'){const id=f.dataset.app;const v={application_id:id,kind:$('#actKind').value,body:$('#actBody').value.trim(),next_follow_up:$('#actNext').value||null};if(!v.body)return;
   const r=await sb.from('activities').insert(v);if(r.error)return fail(r.error,'Could not save the note');
-  const u=await sb.from('applications').select(APPSEL).eq('id',id).single();const a=(S.apps||[]).find(x=>x.id===id);if(a&&u.data)Object.assign(a,u.data);
+  const u=await sb.from('applications').select(APPSEL).eq('id',id).single();const a=(S.apps||[]).find(x=>x.id===id)||(S.allApps||[]).find(x=>x.id===id);if(a&&u.data)Object.assign(a,u.data);S.recentNotes=null;
   S.follow=(S.follow||[]).filter(x=>x.id!==id);if(v.next_follow_up&&v.next_follow_up<=todayISO()&&a)S.follow.push({id,campaign_id:a.campaign_id,stage:a.stage,next_follow_up:v.next_follow_up,businesses:{name:(a.businesses||{}).name}});
   $('#dlg').close();toast('Note saved');render();return}
  if(f.id==='odealForm'){const keys=['organiser','expo','expo_dates','city','contact_name','whatsapp','email','stage','next_follow_up','terms','notes'];
