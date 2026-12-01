@@ -591,7 +591,7 @@ a.expo-photo{border-radius:0}
 
 /* Page order: expos first, then how to take part, then who we are */
 main{display:flex;flex-direction:column}
-#top{order:1}#expos{order:2}#brochure{order:3}#programmes{order:4}#hosted-buyers{order:5}#matchmarket{order:6}#services{order:7}#organisers{order:8}#past-expos{order:9}#sectors{order:10}#about{order:11}#register{order:12}#contact{order:13}
+#top{order:1}#expos{order:2}#brochure{order:3}#programmes{order:4}#hosted-buyers{order:5}#matchmarket{order:6}#services{order:7}#organisers{order:8}#past-expos{order:9}#sectors{order:10}#about{order:11}#partners{order:12}#register{order:13}#contact{order:14}
 /* Phone jump bar under the header */
 .jump{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;border-top:1px solid rgba(4,33,26,.08);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .jump::-webkit-scrollbar{display:none}
@@ -670,10 +670,10 @@ section[id]{scroll-margin-top:130px}
       <a class="btn btn-line" href="#expos">Explore Upcoming Events</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>3K+</b><span>Professional contacts</span></div>
+      <div class="stat"><b>237</b><span>Delegates hosted</span></div>
       <div class="stat"><b>10+</b><span>Expo programmes</span></div>
+      <div class="stat"><b>5,000+</b><span>Companies in our network</span></div>
       <div class="stat"><b>12</b><span>Industry sectors</span></div>
-      <div class="stat"><b>2018</b><span>Sourcing since</span></div>
     </div>
   </div>
 </section>
@@ -1725,7 +1725,7 @@ section[id]{scroll-margin-top:130px}
 
 /* Phone layout: show one panel at a time, opened from the menu */
 (function () {
-  var MAP = { top: 'home', sectors: 'home', expos: 'expos', programmes: 'hosted', 'hosted-buyers': 'hosted', matchmarket: 'matchmarket', services: 'services', organisers: 'organisers', 'past-expos': 'past', about: 'about', register: 'contact', brochure: 'contact', contact: 'contact' };
+  var MAP = { top: 'home', sectors: 'home', expos: 'expos', programmes: 'hosted', 'hosted-buyers': 'hosted', matchmarket: 'matchmarket', services: 'services', organisers: 'organisers', 'past-expos': 'past', about: 'about', partners: 'partners', register: 'contact', brochure: 'contact', contact: 'contact' };
   var mq = window.matchMedia('(max-width: 899px)');
   var main = document.querySelector('main'), nav = document.querySelector('.nav'), jump = document.querySelector('.jump');
   if (!main || !nav) return;
