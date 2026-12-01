@@ -24,3 +24,6 @@
 
 [functions."submission-created"]
   included_files = ["netlify/lib/*.pdf"]
+
+[functions."mm-invite"]
+  schedule = "0 5 * * *"
