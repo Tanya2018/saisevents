@@ -27,3 +27,6 @@
 
 [functions."mm-invite"]
   schedule = "0 5 * * *"
+
+[functions."intent-hunter"]
+  schedule = "30 1-23/3 * * *"
