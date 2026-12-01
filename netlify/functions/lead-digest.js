@@ -160,11 +160,13 @@ exports.handler = async () => {
     // Up to 10 leads a day, shared fairly between campaigns (best score first within each)
     const pool = await sbGet("leads?select=*&status=eq.new&digest_sent_at=is.null&analyst_pass=is.true&order=score.desc.nullslast,created_at.asc&limit=200");
     if (!pool.length) return { statusCode: 200, body: "no new leads" };
+    // Buyers with a public buying signal go first, then by score
+    pool.sort((x, y) => (y.buying_signal ? 1 : 0) - (x.buying_signal ? 1 : 0) || (y.score || 0) - (x.score || 0));
     const queues = new Map();
     pool.forEach((l) => { if (!queues.has(l.expo)) queues.set(l.expo, []); queues.get(l.expo).push(l); });
     const picked = [];
     while (picked.length < PER_DAY && [...queues.values()].some((q) => q.length)) for (const q of queues.values()) if (q.length && picked.length < PER_DAY) picked.push(q.shift());
-    const leads = picked.sort((a, b) => String(a.expo).localeCompare(String(b.expo)) || (b.score || 0) - (a.score || 0));
+    const leads = picked.sort((a, b) => String(a.expo).localeCompare(String(b.expo)) || (b.buying_signal ? 1 : 0) - (a.buying_signal ? 1 : 0) || (b.score || 0) - (a.score || 0));
     const camps = await sbGet("campaigns?select=name,city,country,starts_on,ends_on,hosted_benefits,register_url").catch(() => []);
     const campBy = new Map(camps.map((c) => [c.name, c]));
     const ai = await openings(leads);
@@ -185,6 +187,7 @@ exports.handler = async () => {
 <div style="font-size:12px;color:#8a7a5c;font-weight:bold">#${i + 1} &nbsp; SCORE ${l.score ?? "?"} &nbsp; ${esc(l.country)}${l.city ? ", " + esc(l.city) : ""}</div>
 <div style="font-size:18px;font-weight:bold;margin:4px 0">${esc(l.name)}</div>
 <div style="color:#444">${esc(l.makes || l.sector)}</div>
+${l.buying_signal ? `<div style="background:#FBF3DC;border-left:4px solid #C9962E;padding:8px 10px;margin:8px 0;font-size:14px"><b>BUYING SIGNAL${l.signal_date ? " · " + esc(l.signal_date) : ""}:</b> ${esc(l.buying_signal)}${l.signal_url ? ` <a href="${esc(l.signal_url)}">See post</a>` : ""}</div>` : ""}
 <div style="color:#1d6b3a;margin:6px 0">${esc(l.fit_reason || "")}</div>
 ${l.verify_score != null ? `<div style="font-size:13px;color:#555;margin:0 0 6px">Checked by research analyst: ${l.verify_score}%${l.whatsapp ? " · WhatsApp " + esc(l.whatsapp) : ""}${l.main_business ? " · " + esc(l.main_business) : ""}</div>` : ""}
 <div style="font-size:14px;color:#333">${l.phone ? "Phone: " + esc(l.phone) + "<br>" : ""}${l.email ? "Email: " + esc(l.email) + "<br>" : ""}${l.website ? `Website: <a href="${esc(l.website)}">${esc(l.website.replace(/^https?:\/\//, ""))}</a>` : ""}</div>
