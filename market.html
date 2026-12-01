@@ -215,7 +215,8 @@ nav.tabs{display:none}
   .shell{grid-template-columns:1fr}
   nav.side{display:none}
   nav.tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
-  nav.tabs button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;justify-content:center;align-items:center;position:relative}
+  nav.tabs button{flex:1 1 0;flex-direction:column;gap:3px;font-size:12.5px;padding:8px 2px;justify-content:center;align-items:center;position:relative;min-width:0}
+  nav.tabs button svg{width:22px;height:22px}
   nav.tabs button .n{position:absolute;top:2px;right:18%;margin:0}
   .chat{grid-template-columns:1fr}
   .chat.open .threads{display:none}
@@ -237,6 +238,24 @@ nav.tabs{display:none}
 .top .btn.ghost{color:var(--on-brand);border-color:#2E5A4C}
 body.nonav .shell{grid-template-columns:1fr}
 body.nonav nav.side,body.nonav nav.tabs{display:none!important}
+.sheet{position:fixed;inset:0;z-index:60}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;width:100%;border:0;background:rgba(4,33,26,.55)}
+.sheet-card{position:absolute;left:0;right:0;bottom:0;background:var(--surface);color:var(--fg);border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:85vh;overflow-y:auto;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:18px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+nav .tile,.menu-grid .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 6px;min-height:92px;font-weight:600;font-size:14px;color:var(--fg);position:relative;width:100%}
+.menu-grid .tile svg{width:26px;height:26px;color:var(--gold-ink)}
+.menu-grid .tile[aria-current="page"]{border-color:var(--gold);background:var(--surface-2)}
+.menu-grid .tile .n{position:absolute;top:8px;right:8px;background:var(--gold);color:var(--brand);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+@media (min-width:821px){.sheet{display:none!important}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.plan{display:flex;flex-direction:column;gap:12px}
+.plan.vip{border:2px solid var(--gold)}
+.plan .price{font-size:28px;font-weight:800;line-height:1}
+.plan .price small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:6px}
+.plan ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.plan .btn,.plan .pill{align-self:flex-start;text-decoration:none}
 .authbox{max-width:440px;margin:24px auto;gap:12px}
 .authbox h1{font-size:26px}
 .stack{display:flex;flex-direction:column;gap:12px}
@@ -272,6 +291,13 @@ body.nonav nav.side,body.nonav nav.tabs{display:none!important}
   <main><div class="wrap" id="view"><p class="empty">Loading…</p></div></main>
 </div>
 <nav class="tabs" id="tabNav" aria-label="Main"></nav>
+<div class="sheet" id="menuSheet" hidden>
+  <button type="button" class="sheet-bg" data-menuclose aria-label="Close menu"></button>
+  <div class="sheet-card" role="dialog" aria-label="MatchMarket menu">
+    <div class="sheet-head"><b>MatchMarket</b><button type="button" class="btn ghost small" data-menuclose>Close</button></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <form name="matchmarket-welcome" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="email"><input name="bot-field"></form>
@@ -297,6 +323,8 @@ const ICON={
  leads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>',
  campaigns:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>',
  admin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+ membership:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
  bot:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>'
 };
 const COUNTRIES={"all": ["Afghanistan", "Åland Islands", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bonaire, Sint Eustatius and Saba", "Bosnia and Herzegovina", "Botswana", "Bouvet Island", "Brazil", "British Indian Ocean Territory", "British Virgin Islands", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo (Republic)", "Cook Islands", "Costa Rica", "Croatia", "Cuba", "Curaçao", "Cyprus", "Czechia", "Côte d'Ivoire (Ivory Coast)", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "DR Congo", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini (Swaziland)", "Ethiopia", "Falkland Islands (Malvinas)", "Faroe Islands", "Fiji", "Finland", "France", "French Guiana", "French Polynesia", "French Southern Territories", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Heard Island and McDonald Islands", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Isle of Man", "Israel", "Italy", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macau", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar (Burma)", "Namibia", "Nauru", "Nepal", "Netherlands", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "North Macedonia", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn", "Poland", "Portugal", "Puerto Rico", "Qatar", "Romania", "Russia", "Rwanda", "Réunion", "Saint Barthélemy", "Saint Helena, Ascension and Tristan da Cunha", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin (French part)", "Saint Pierre and Miquelon", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Sint Maarten (Dutch part)", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and the South Sandwich Islands", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Svalbard and Jan Mayen", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Türkiye (Turkey)", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "United States Minor Outlying Islands", "Uruguay", "US Virgin Islands", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Wallis and Futuna", "Western Sahara", "Yemen", "Zambia", "Zimbabwe"], "popular": ["Kenya", "Uganda", "Tanzania", "Rwanda", "Ethiopia", "South Sudan", "Somalia", "Burundi", "DR Congo", "Nigeria", "Ghana", "South Africa", "Egypt", "United Arab Emirates", "Saudi Arabia", "Qatar", "China", "India", "Türkiye (Turkey)", "United Kingdom", "United States"]};
@@ -539,18 +567,28 @@ function coachFlag(id){const c=S.coachAll&&S.coachAll.get(id);if(!c)return '';co
 function navItems(){
  // Team admins without a company profile get the admin tabs only
  if(S.admin&&!S.me)return [['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
- const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['deals','Deals'],['profile','My company']];
+ const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['deals','Deals'],['profile','My company'],['membership','Membership']];
  if(S.admin)items.push(['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
  return items;
 }
+function openMenu(){const m=$('#menuSheet');m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'))}
+function closeMenu(){const m=$('#menuSheet');if(!m||m.hidden)return;m.classList.remove('on');m.hidden=true}
 function renderNav(){
  const show=S.user&&(S.me||S.admin);
- const html=show?navItems().map(([k,l,n])=>`<button data-go="${k}" ${S.view===k?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${n?`<span class="n">${n}</span>`:''}</button>`).join(''):'';
- $('#sideNav').innerHTML=html;$('#tabNav').innerHTML=html;
+ const items=show?navItems():[];
+ const btn=([k,l,n])=>`<button data-go="${k}" ${S.view===k?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${n?`<span class="n">${n}</span>`:''}</button>`;
+ $('#sideNav').innerHTML=items.map(btn).join('');
+ // Phones: 3 main tabs plus a Menu button that opens every section as large tiles
+ const MAIN=S.me?['matches','messages','meetings']:items.slice(0,3).map(i=>i[0]);
+ const rest=items.filter(i=>!MAIN.includes(i[0]));
+ const restN=rest.reduce((a,i)=>a+(i[2]||0),0);
+ const onRest=rest.some(i=>i[0]===S.view);
+ $('#tabNav').innerHTML=show?items.filter(i=>MAIN.includes(i[0])).map(btn).join('')+`<button data-menu="1" aria-haspopup="true" ${onRest?'aria-current="page"':''}>${ICON.menu}<span>Menu</span>${restN?`<span class="n">${restN}</span>`:''}</button>`:'';
+ $('#menuGrid').innerHTML=items.map(([k,l,n])=>`<button data-go="${k}" class="tile" ${S.view===k?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${n?`<span class="n">${n}</span>`:''}</button>`).join('');
  document.body.classList.toggle('nonav',!show);
  $('#acct').innerHTML=S.user?`<span>${esc(S.user.email)}</span><button class="btn ghost small" data-logout>Log out</button>`:'';
 }
-function go(v){S.view=v;if(v!=='messages')S.open=null;render();window.scrollTo(0,0)}
+function go(v){closeMenu();S.view=v;if(v!=='messages')S.open=null;render();window.scrollTo(0,0)}
 
 const webUrl=w=>{w=String(w||'').trim();if(!/[.]/.test(w))return '';return /^https?:\/\//i.test(w)?w:'https://'+w.replace(/^@/,'')};
 function maskContacts(t){return t.replace(/[A-Z0-9._%+-]+@(?!saisevents\.com)[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[contact hidden]').replace(/(wa\.me|api\.whatsapp\.com|t\.me)\/\S+/gi,'[contact hidden]').replace(/\+?\d(?:[\s().-]?\d){8,}/g,'[contact hidden]')}
@@ -650,6 +688,18 @@ function expoCards(){
    <div class="why"><span class="eyebrow">Dates and sector</span>${esc(e.d)}. ${esc(e.s)}.</div>
    <div class="row"><a class="btn gold" href="${esc(e.u)}" target="_blank" rel="noopener">Register for this expo</a></div>
  </article>`).join('')}
+function viewMembership(){
+ return `<div class="head"><div><span class="eyebrow">Membership</span><h1>Choose your plan</h1><p>Joining SAIS MatchMarket is free for every company. VIP membership is optional, for companies that want us to push them forward at every expo.</p></div></div>
+ <div class="plans">
+  <div class="card plan"><span class="eyebrow">Free</span><div class="price">USD 0<small>Free for every company, always</small></div>
+   <ul><li>Your vetted company profile on MatchMarket</li><li>AI matches with buyers and suppliers</li><li>Messages, meetings and deals in one place</li><li>Post buying and selling requests</li><li>Apply for expos and hosted buyer programmes</li></ul>
+   <span class="pill good">${S.me?'You are on this plan':'Included when you register'}</span></div>
+  <div class="card plan vip"><span class="eyebrow">VIP member</span><div class="price">USD 300<small>Paid once. No yearly renewal</small></div>
+   <ul><li>Everything in Free</li><li>First in line for hosted buyer programmes</li><li>Recommended first to organisers, manufacturers and buyers</li><li>Import and export capacity assessment</li><li>B2B meetings booked before you land</li><li>Joint venture introductions</li><li>Visa invitation letter support</li><li>Tour guide and transport during expos</li><li>VIP access to side events, and first to hear about new expos</li></ul>
+   <a class="btn pri" href="vip-members.html#register">Choose VIP</a></div>
+ </div>
+ <p class="muted small">Every application is reviewed by our team. Hosted buyer places are decided by each expo organiser. <a href="terms.html#vip" target="_blank" rel="noopener">Terms and conditions</a></p>`;
+}
 function viewMatches(){
  const JV='Joint Venture Programmes';
  const list=suggestions().filter(x=>S.filter==='All'||(S.filter===JV?x.c.jv_open:x.c.role===S.filter)).filter(x=>!S.expoF||(x.c.expos||[]).includes(S.expoF));
@@ -900,7 +950,7 @@ function render(){
  else if(!S.user)html=viewAuth(S.authMode||'signup');
  else if(!S.me&&!S.admin)html=viewOnboard();
  else if(!S.me)html=({enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
- else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches}[S.view]||viewMatches)();
+ else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches}[S.view]||viewMatches)();
  $('#view').innerHTML=html;
  applySearch();
  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
@@ -942,10 +992,13 @@ async function openDeal(otherId){
 }
 async function logEvent(dealId,note){const r=await sb.from('deal_events').insert({deal_id:dealId,actor_company:S.me.id,note}).select().single();if(r.data)(S.events[dealId]=S.events[dealId]||[]).push(r.data)}
 
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
  try{
  if(ds.go)go(ds.go);
+ else if(ds.menu)openMenu();
+ else if('menuclose' in ds)closeMenu();
  else if(ds.auth){S.authMode=ds.auth;render()}
  else if('reset' in ds){const em=$('#a_email').value.trim();if(!em){$('#authErr').textContent='Type your email above first.';return}
   const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#authErr').textContent=r.error?r.error.message:'Check your email for a reset link.'}
