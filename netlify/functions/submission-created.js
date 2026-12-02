@@ -155,6 +155,13 @@ const SHOWS = {
     vet: "https://saisevents.com/market.html?expo=IE%20expo%20China%202027",
     perks: "IE expo runs a hosted buyer programme: selected buyers get 3 nights hotel with bed and breakfast, transport and factory visits. The organiser selects hosted buyers. We will put your company forward and plan your meetings, and request your passport details for the visa invitation letter once your place is confirmed.",
   },
+  "itb-china-2027-vip": {
+    expo: "ITB China 2027",
+    when: "25 to 27 May 2027",
+    where: "Shanghai World Expo Exhibition and Convention Center, Shanghai, China",
+    vet: "https://saisevents.com/market.html",
+    perks: "This application is for SAIS VIP members. We will check your VIP membership and MatchMarket profile, then submit your Fully Hosted Buyer application. Approved Fully Hosted Buyers get an economy return flight refunded up to USD 1,500, a 4 or 5 star hotel, airport transfer, lunch on all 3 days, Buyers Lounge access and 24 pre-booked meetings. The organiser makes the final decision, charges a USD 200 registration fee if you are approved, and requires you to attend all 3 days and your meetings.",
+  },
 };
 
 const esc = (v) =>
