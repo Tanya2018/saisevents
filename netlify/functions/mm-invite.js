@@ -134,11 +134,12 @@ async function send(to, msg) {
 
 exports.handler = async () => {
   const now = Date.now();
-  const camps = await sbGet("campaigns?select=name,city,country,starts_on,ends_on").catch(() => []);
+  const camps = await sbGet("campaigns?select=name,city,country,starts_on,ends_on,status").catch(() => []);
   const campOf = Object.fromEntries(camps.map((c) => [c.name, c]));
   // Only expos at least 14 days away, so buyers have time to register and travel.
   const soonest = new Date(now + 14 * 864e5).toISOString().slice(0, 10);
-  const upcoming = (expo) => { const c = campOf[expo]; return !c || !c.starts_on || c.starts_on >= soonest; };
+  // Campaigns marked "research" are hunted for prospects only: no automatic invites.
+  const upcoming = (expo) => { const c = campOf[expo]; if (c && c.status === "research") return false; return !c || !c.starts_on || c.starts_on >= soonest; };
   const members = new Set((await sbGet("companies?select=name").catch(() => [])).map((c) => norm(c.name)).filter((k) => k.length > 2));
   const joined = (l) => members.has(norm(l.name));
   const ok = (l) => l.email && /@/.test(l.email) && !l.unsubscribed_at && !BIG.test(l.name || "") && String(l.size || "").toLowerCase() !== "large" && upcoming(l.expo) && !joined(l);
