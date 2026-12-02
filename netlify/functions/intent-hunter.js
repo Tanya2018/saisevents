@@ -106,10 +106,10 @@ exports.handler = async () => {
     const today = new Date().toISOString().slice(0, 10);
     const since = new Date(Date.now() - REPEAT_DAYS * 864e5).toISOString();
     // Only searches for expos that have not started yet
-    const camps = await sbGet("campaigns?select=name,city,country,starts_on,buyer_criteria").catch(() => []);
+    const camps = await sbGet("campaigns?select=name,city,country,starts_on,buyer_criteria,status").catch(() => []);
     const campBy = new Map(camps.map((c) => [c.name, c]));
     const due = (await sbGet(`lead_hunts?select=*&or=(intent_last_run_at.is.null,intent_last_run_at.lt."${since}")&order=intent_last_run_at.asc.nullsfirst,id.asc&limit=50`))
-      .filter((h) => { const c = campBy.get(h.expo); return !c || !c.starts_on || c.starts_on > today; });
+      .filter((h) => { const c = campBy.get(h.expo); if (c && c.status === "research") return false; return !c || !c.starts_on || c.starts_on > today; });
     if (!due.length) return { statusCode: 200, body: "nothing to hunt" };
     const h = due[0];
     await sbPatch(`lead_hunts?id=eq.${h.id}`, { intent_last_run_at: new Date().toISOString() });
