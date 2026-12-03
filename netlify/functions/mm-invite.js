@@ -22,7 +22,7 @@ const SOURCE = {
   "AFROPLAST 2027": "plastics machinery, moulds and raw materials",
   "IE expo China 2027": "recycling machines, water treatment and waste equipment",
   "AGROEXPO 2027": "farm machinery, irrigation, packing and cold chain equipment",
-  "ALUMINIUM CHINA 2027": "aluminium profiles, extrusion and fabrication machinery",
+  "ALUMINIUM CHINA 2027": "aluminium, copper and magnesium materials, parts and processing machinery",
 };
 const BENEFITS = {
   "AFROPLAST 2027": "hotel, local transport and B2B meetings",
