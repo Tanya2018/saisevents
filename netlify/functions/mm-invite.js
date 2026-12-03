@@ -61,9 +61,42 @@ function expoLine(name, camp) {
   return [name + (place ? ` in ${place}` : ""), dates].filter(Boolean).join(", ");
 }
 
+function aluminiumInvite(l, camp, link, unsub) {
+  const subject = `${clean(l.name)}: meet aluminium, copper and magnesium manufacturers in Shanghai, July 2027`;
+  const text = `Good day ${clean(l.name)} team,
+
+${l.makes ? `I came across your work in ${short(l.makes)}, and I was impressed by what you are building.` : "I came across your company, and I was impressed by what you are building."}
+
+My name is Kate from SAIS Events. We take African buyers to international trade fairs, and we are selecting a small group of East African companies for ${expoLine(l.expo, camp)}.
+
+ALUMINIUM CHINA is Asia's leading show for aluminium, copper, magnesium and metal recycling. The 2026 edition brought together 680+ exhibitors and over 36,000 trade visitors from 110+ countries. In 2027 it runs alongside Copper China, Magnesium China, Lightweight Asia and the Shanghai International Metal Recycling Expo, all under one roof.
+
+Here is what you gain as a SAIS buyer:
+
+1. Buy direct from original manufacturers. Cut out the middlemen and compare prices, quality and terms face to face.
+2. Exclusive B2B meetings booked for you before the show, so you arrive with a full schedule of the right suppliers.
+3. Factory visits, so you see production for yourself before you place an order.
+4. Hosted buyer support from the organiser, subject to their approval: hotel with breakfast, lunch during the fair, shuttle between hotel and venue, and airport pickup for groups.
+5. A team on your side. We guide you on registration, visa documents and travel from start to finish.
+
+Places in our East African group are limited. The first step is to join SAIS MatchMarket. It is free and takes about 5 minutes, and it tells us exactly what you want to source, so we can book the right meetings for you:
+${link}
+
+Just reply "joined" when you are done, and I will call you to plan your meetings.
+
+Kind regards,
+Kate Kinyanjui
+SAIS Events
+WhatsApp: +254 722 170 385
+
+Not interested? Unsubscribe here: ${unsub}`;
+  return { subject, text, unsub };
+}
+
 function inviteText(l, camp) {
   const link = `${SITE}/market.html?expo=${encodeURIComponent(l.expo)}`;
   const unsub = `${SITE}/.netlify/functions/mm-unsub?t=${l.unsub_token}`;
+  if (l.expo === "ALUMINIUM CHINA 2027") return aluminiumInvite(l, camp, link, unsub);
   const subject = `${clean(l.name)}: your free seat on SAIS MatchMarket before ${l.expo.replace(/ 20\d\d$/, "")}`;
   const text = `Good day ${clean(l.name)} team,
 
