@@ -536,6 +536,7 @@ a.expo-photo{border-radius:0}
 .expo-type{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px;background:var(--cream);color:var(--jungle)}
 .expo-type.t-delegation{background:#DCE9E3}
 .expo-type.t-exhibitor{background:#F3E2B3}
+.trust-list{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.trust-list{grid-template-columns:1fr 1fr}}.trust-list li{border:1px solid var(--jungle-line);border-radius:16px;padding:18px 20px;background:var(--jungle-2);display:flex;flex-direction:column;gap:6px;min-width:0}.trust-list b{color:var(--gold);font-size:16px}.trust-list span{line-height:1.5}.trust-list a{color:var(--gold)}.trust-review{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.trust-review p{margin:0;max-width:560px}
 .expo-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--gold);color:var(--jungle)}
 .expo-in h3{margin-top:14px}
 .expo .ciie-media{margin:12px 0 14px}
@@ -591,7 +592,7 @@ a.expo-photo{border-radius:0}
 
 /* Page order: expos first, then how to take part, then who we are */
 main{display:flex;flex-direction:column}
-#top{order:1}#expos{order:2}#brochure{order:3}#programmes{order:4}#hosted-buyers{order:5}#matchmarket{order:6}#services{order:7}#organisers{order:8}#past-expos{order:9}#sectors{order:10}#about{order:11}#partners{order:12}#register{order:13}#contact{order:14}
+#top{order:1}#expos{order:2}#trust{order:2}#brochure{order:3}#programmes{order:4}#hosted-buyers{order:5}#matchmarket{order:6}#services{order:7}#organisers{order:8}#past-expos{order:9}#sectors{order:10}#about{order:11}#partners{order:12}#register{order:13}#contact{order:14}
 /* Phone jump bar under the header */
 .jump{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;border-top:1px solid rgba(4,33,26,.08);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .jump::-webkit-scrollbar{display:none}
@@ -625,7 +626,7 @@ section[id]{scroll-margin-top:130px}
       <a href="#services">Services</a>
       <a href="#organisers">For Organisers</a>
       <a href="#matchmarket" class="nav-new">MatchMarket</a>
-      <a href="#partners">Partners</a>
+      <a href="#trust">Why trust us</a><a href="#partners">Partners</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -1075,6 +1076,26 @@ section[id]{scroll-margin-top:130px}
       </article>
     </div>
     <button type="button" class="btn btn-dark more-expos" id="more-expos" hidden>Show all expos</button>
+  </div>
+</section>
+
+<!-- WHY TRUST SAIS EVENTS -->
+<section class="sec dark" id="trust">
+  <div class="wrap">
+    <p class="eyebrow">Why trust SAIS Events</p>
+    <h2>Verified partnerships. Clear terms. No surprises.</h2>
+    <ul class="trust-list">
+      <li><b>Signed organiser agreements</b><span>Every expo marked <em>Official SAIS partner</em> is backed by a signed agreement with the official organiser.</span></li>
+      <li><b>Registered company</b><span>SAIS Expo Coordinators, Kenya business registration BN-B8S62LOV.</span></li>
+      <li><b>Company bank account only</b><span>Payments go only to our registered company bank account or our secure online checkout, never to personal phone numbers or personal accounts.</span></li>
+      <li><b>Written terms before you pay</b><span>Read our <a href="terms.html">terms and conditions</a> before you register.</span></li>
+      <li><b>No fee for hosted buyer approval</b><span>Each organiser decides who is approved as a hosted buyer. We never sell approval.</span></li>
+      <li><b>Verify us</b><span>Organisers can confirm our partnership on request. Ask us for their official contact.</span></li>
+    </ul>
+    <div class="trust-review">
+      <p>Travelled with us? Your review helps other businesses choose with confidence.</p>
+      <a class="btn btn-gold" href="https://g.page/r/CcD9FU0c5dMSEAE/review" target="_blank" rel="noopener">Leave a Google review</a>
+    </div>
   </div>
 </section>
 
@@ -1725,7 +1746,7 @@ section[id]{scroll-margin-top:130px}
 
 /* Phone layout: show one panel at a time, opened from the menu */
 (function () {
-  var MAP = { top: 'home', sectors: 'home', expos: 'expos', programmes: 'hosted', 'hosted-buyers': 'hosted', matchmarket: 'matchmarket', services: 'services', organisers: 'organisers', 'past-expos': 'past', about: 'about', partners: 'partners', register: 'contact', brochure: 'contact', contact: 'contact' };
+  var MAP = { top: 'home', sectors: 'home', trust: 'home', expos: 'expos', programmes: 'hosted', 'hosted-buyers': 'hosted', matchmarket: 'matchmarket', services: 'services', organisers: 'organisers', 'past-expos': 'past', about: 'about', partners: 'partners', register: 'contact', brochure: 'contact', contact: 'contact' };
   var mq = window.matchMedia('(max-width: 899px)');
   var main = document.querySelector('main'), nav = document.querySelector('.nav'), jump = document.querySelector('.jump');
   if (!main || !nav) return;
