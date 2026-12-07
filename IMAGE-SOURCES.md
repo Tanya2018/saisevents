@@ -24,6 +24,7 @@ They are served from images.unsplash.com with `auto=format`, so browsers get Web
 | photo-1622322977879-af6982dcba00 | Aerial view of a wastewater treatment plant | Expo card: IE expo 2027 |
 | photo-1770392171407-28f7de0aa258 | Shoppers in a brightly lit supermarket aisle | Expo card: SIAL Canada 2027 |
 | photo-1784741924166-af7f9f220afc | Market display of dried fruits, teas and spices | Expo card: Fi Africa 2027 |
+| photo-1503694978374-8a2fa686963a | Printing machine running at speed | Expo card: PFP Expo 2027 |
 | photo-1745420052527-a75fcc6aba58 | Bottles being filled on an automated production line | Expo card: ProPak China 2027 |
 | photo-1613966802194-d46a163af70d | Make-up artist applying colour cosmetics | Expo card: Cosmoprof Las Vegas 2027 |
 | photo-1586013286823-5ba3576ea8d2 | Plastic granules | Expo card: AFROPLAST 2027 |
