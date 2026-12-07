@@ -123,7 +123,7 @@ const SHOWS = {
     where: "China Import and Export Fair Complex, Guangzhou, China",
     vet: "https://saisevents.com/market.html?expo=PFP%20Expo%202027",
     type: "visitor",
-    perks: "SAIS Events helps with visa invitation letters, visa processing, flights, hotels and B2B meetings at the show.",
+    perks: "Your SAIS delegate visit code is D0501. Use it whenever you pre-register for PFP Expo 2027 or request your visa invitation letter, so you are recorded as part of the SAIS Events delegation. SAIS Events also helps with visa processing, flights, hotels and B2B meetings at the show.",
   },
   "propak-china-2027-registration": {
     expo: "ProPak China 2027",
