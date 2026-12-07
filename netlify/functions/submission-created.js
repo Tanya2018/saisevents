@@ -117,6 +117,14 @@ const SHOWS = {
     type: "visitor",
     perks: "SAIS Events helps with visa invitation letters, visa processing, flights, hotels and B2B meetings at the show.",
   },
+  "pfp-expo-2027-registration": {
+    expo: "PFP Expo 2027",
+    when: "4 to 6 March 2027",
+    where: "China Import and Export Fair Complex, Guangzhou, China",
+    vet: "https://saisevents.com/market.html?expo=PFP%20Expo%202027",
+    type: "visitor",
+    perks: "SAIS Events helps with visa invitation letters, visa processing, flights, hotels and B2B meetings at the show.",
+  },
   "propak-china-2027-registration": {
     expo: "ProPak China 2027",
     when: "22 to 24 June 2027",
