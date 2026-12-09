@@ -117,6 +117,14 @@ const SHOWS = {
     type: "visitor",
     perks: "SAIS Events helps with visa invitation letters, visa processing, flights, hotels and B2B meetings at the show.",
   },
+  "money2020-europe-2027-registration": {
+    expo: "Money20/20 Europe 2027",
+    when: "8 to 10 June 2027",
+    where: "RAI Amsterdam, Netherlands",
+    vet: "https://saisevents.com/market.html?expo=Money20%2F20%20Europe%202027",
+    type: "visitor",
+    perks: "SAIS Events is the Official Sales Agent for Money20/20 Europe in Kenya, Uganda, Tanzania, Rwanda and Ethiopia. Our team will review your organisation and send you your SAIS access code and the official registration link. We also help with Schengen visa guidance, invitation letters, flights, hotels and B2B meetings at the show.",
+  },
   "pfp-expo-2027-registration": {
     expo: "PFP Expo 2027",
     when: "4 to 6 March 2027",
