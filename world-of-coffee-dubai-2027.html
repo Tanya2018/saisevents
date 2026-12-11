@@ -178,7 +178,7 @@
     <h2>Register for World of Coffee Dubai 2027</h2>
     <p class="sub">Fill in all 3 parts. After you submit, you will get the button to complete your visitor registration with the organiser.</p>
     <div class="formbox">
-      <form id="regForm" name="woc-dubai-2027-registration" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form id="regForm" name="woc-dubai-2027-registration" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="coordinator_ref" value="">
         <input type="hidden" name="form-name" value="woc-dubai-2027-registration">
         <input type="hidden" name="expo" value="World of Coffee Dubai 2027">
         <p class="hp" aria-hidden="true"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="new-password"></label></p>
@@ -318,5 +318,6 @@
   });
 })();
 </script>
+<script src="/ref.js" defer></script>
 </body>
 </html>

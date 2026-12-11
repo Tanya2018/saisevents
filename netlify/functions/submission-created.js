@@ -117,6 +117,14 @@ const SHOWS = {
     type: "visitor",
     perks: "SAIS Events helps with visa invitation letters, visa processing, flights, hotels and B2B meetings at the show.",
   },
+  "money2020-europe-2027-registration": {
+    expo: "Money20/20 Europe 2027",
+    when: "8 to 10 June 2027",
+    where: "RAI Amsterdam, Netherlands",
+    vet: "https://saisevents.com/market.html?expo=Money20%2F20%20Europe%202027",
+    type: "visitor",
+    perks: "SAIS Events is the Official Sales Agent for Money20/20 Europe in Kenya, Uganda, Tanzania, Rwanda and Ethiopia. Your SAIS discount codes: SAISEVENTS100 gives 100 euros off Startup and Retail tickets, SAISEVENTS200 gives 200 euros off Standard and Premium tickets, and SAISEVENTS300 gives 300 euros off each ticket when you book 3 or more Standard tickets. Book before 22 January 2027 to also get the 900 euro early booking saving. Book your passes at https://europe.money2020.com/pass-picker and enter your code at checkout. For stands, startup pods, the East Africa Pavilion or SmartMeet meetings, our team will contact you within 1 working day. You pay Money20/20 (Informa) directly. Money20/20 issues Schengen visa invitation letters, and SAIS Events helps with flights, hotels and travelling with the East Africa delegation.",
+  },
   "pfp-expo-2027-registration": {
     expo: "PFP Expo 2027",
     when: "4 to 6 March 2027",

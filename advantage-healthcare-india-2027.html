@@ -224,5 +224,6 @@
     post({action:'redeem',code:document.getElementById('code').value}).then(function(d){if(d.ok){try{localStorage.setItem('ahci27link',d.link)}catch(x){}show(d.link)}else err.textContent=d.msg||'That code is not correct.'}).catch(function(){err.textContent='Something went wrong. Please try again.'}).then(function(){b.disabled=false})});
 })();
 </script>
+<script src="/ref.js" defer></script>
 </body>
 </html>

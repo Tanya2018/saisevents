@@ -179,7 +179,7 @@
     <h2>Apply for VIP membership</h2>
     <p class="sub">Tell us about your business. Our team will contact you on WhatsApp or email with the next steps.</p>
     <div class="formbox">
-      <form id="vipForm" name="vip-members" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form id="vipForm" name="vip-members" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="coordinator_ref" value="">
         <input type="hidden" name="form-name" value="vip-members">
         <p class="hp" aria-hidden="true"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="new-password"></label></p>
 
@@ -426,5 +426,6 @@
   });
 })();
 </script>
+<script src="/ref.js" defer></script>
 </body>
 </html>

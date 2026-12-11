@@ -283,7 +283,7 @@
     <p class="lead">Four short steps. We reply on your email or WhatsApp.</p>
 
     <div class="formcard">
-      <form id="joinForm" name="whitelist" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form id="joinForm" name="whitelist" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="coordinator_ref" value="">
         <input type="hidden" name="form-name" value="whitelist">
         <input type="hidden" name="expos" value="">
         <input type="hidden" name="markets" value="">
@@ -742,5 +742,6 @@ function submitForm(){
     .catch(function(){ done(false); });
 }
 </script>
+<script src="/ref.js" defer></script>
 </body>
 </html>

@@ -244,6 +244,21 @@ h3{font-size:1.3rem;font-weight:700}
 /* Expos */
 .expos{display:grid;gap:14px;margin-top:32px}
 @media(min-width:760px){.expos{grid-template-columns:1fr 1fr;gap:18px}}
+.m20{display:grid;grid-template-columns:1fr;background:var(--jungle);color:var(--cream);border-radius:22px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(217,180,73,.18);margin:26px 0 30px}
+@media(min-width:860px){.m20{grid-template-columns:1fr 1.1fr}}
+.m20-art{position:relative;background:#fff;display:flex;align-items:center}
+.m20-art img{width:100%;height:auto;display:block}
+.m20-hot{position:absolute;left:14px;bottom:14px;background:#E4572E;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:7px 14px}
+.m20-in{padding:24px 22px}
+.m20-in h3{font-size:clamp(24px,3vw,30px);margin:14px 0 4px;color:var(--cream)}
+.m20-place{color:var(--gold);font-weight:600;margin:0 0 6px}
+.m20-tag{color:var(--cream);font-weight:700;margin:8px 0 2px}
+.m20-in p{margin:6px 0;color:rgba(246,240,226,.88)}
+.m20-stats{display:flex;flex-wrap:wrap;gap:22px;margin:14px 0}
+.m20-stats b{display:block;font-size:24px;color:var(--gold);line-height:1.1}
+.m20-stats span{font-size:13px;color:rgba(246,240,226,.8)}
+.m20-lock{border:1px dashed rgba(217,180,73,.7);background:rgba(217,180,73,.12);border-radius:14px;padding:11px 13px;margin-top:8px;font-size:14.5px}
+.m20-lock b{color:var(--gold)}
 .expo{background:var(--jungle);color:var(--cream);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column}
 @media(min-width:760px){.expo{padding:26px 24px}}
 .expo-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -840,6 +855,19 @@ section[id]{scroll-margin-top:130px}
       <p><b>Step 1 for every delegate: get vetted on SAIS MatchMarket.</b> Add your company details once. We vet every company before we register it with an organiser, and approved companies get first access to hosted buyer places and B2B matchmaking.</p>
       <a class="btn btn-dark" href="market.html">Register your company for vetting</a>
     </div>
+    <article class="m20" aria-label="Money20/20 Europe 2027, featured">
+      <a class="m20-art" href="money2020-europe-2027.html"><img src="money2020-europe-2027.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Money20/20 Europe 2027 official artwork, Amsterdam, 8 to 10 June 2027"><span class="m20-hot">New: East Africa delegation</span></a>
+      <div class="m20-in">
+        <div class="expo-top"><span class="expo-type t-exhibitor">Delegation and Pavilion</span><span class="expo-date">8 to 10 June 2027</span><span class="expo-badge">Official Sales Agent, East Africa</span></div>
+        <h3>Money20/20 Europe 2027</h3>
+        <p class="m20-place">RAI Amsterdam, Netherlands</p>
+        <p class="m20-tag">Europe's #1 fintech event. Where money does business.</p>
+        <p>AI in banking, agentic payments, stablecoins and crypto, fraud and cyber security, open banking and cross-border payments, all in one place. Go as part of the first East Africa team.</p>
+        <div class="m20-stats"><div><b>7,400+</b><span>attendees</span></div><div><b>2,300+</b><span>companies</span></div><div><b>100+</b><span>countries</span></div></div>
+        <p class="m20-lock"><b>Save up to €1,200 per ticket.</b> €900 early booking saving until 22 January, plus up to €300 off with your SAIS discount code. Passes, startup pods, stands and the East Africa Pavilion.</p>
+        <div class="expo-actions"><a class="btn btn-gold" href="money2020-europe-2027.html#register">Get my discount code</a></div>
+      </div>
+    </article>
     <div class="filters" role="group" aria-label="Filter exhibitions">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="hosted" aria-pressed="false">Hosted Buyers</button>
@@ -1855,5 +1883,6 @@ section[id]{scroll-margin-top:130px}
   apply();
 })();
 </script>
+<script src="/ref.js" defer></script>
 </body>
 </html>
