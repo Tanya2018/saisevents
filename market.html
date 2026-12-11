@@ -973,15 +973,29 @@ function viewAdmin(){
 const SITE='https://saisevents.com';
 const refLink=(code,expo)=>SITE+'/market.html?'+(expo?'expo='+encodeURIComponent(expo)+'&':'')+'ref='+encodeURIComponent(code);
 const COORD_STAGE=c=>c.status==='approved'?'<span class="pill good">Vetted</span>':c.status==='pending'?'<span class="pill warn">Being vetted</span>':`<span class="pill">${esc(c.status)}</span>`;
+const COORD_SECTORS=['Agriculture and agribusiness','Food and beverage','Plastics and packaging','Printing and labels','Construction and building materials','Aluminium and metals','Energy and environment','Healthcare and pharmaceuticals','Fintech, banking and insurance','Hotels, tourism and events','Textiles and fashion','Technology and telecoms'];
+const COORD_REACH=['Phone and WhatsApp','Business and industry associations','Chambers of commerce','Trade fairs and local events','Social media','Business visits','Government and agencies','Churches, groups and communities'];
 function viewCoordApply(){
- return `<div class="head"><div><span class="eyebrow">SAIS regional coordinators</span><h1>Apply as a coordinator</h1><p>Tell us a little about yourself. Once SAIS approves you, you get your own MatchMarket link, and every business that registers through it is recorded as yours.</p></div></div>
+ const box=(name,list)=>`<div class="checks">${list.map(x=>`<label><input type="checkbox" name="${name}" value="${esc(x)}"> ${esc(x)}</label>`).join('')}</div>`;
+ return `<div class="head"><div><span class="eyebrow">SAIS regional coordinators</span><h1>Apply to join the SAIS team</h1><p>This application is for people who will represent SAIS Events in their region. Once SAIS approves you, you get your own MatchMarket link, and every business you bring is recorded as yours.</p></div></div>
  <form id="coordForm" class="card stack">
+  <h2 class="h3">About you</h2>
   <label class="f">Full name<input id="cd_name" required maxlength="120" autocomplete="name"></label>
   <label class="f">WhatsApp number<input id="cd_wa" required maxlength="40" inputmode="tel" placeholder="+234 ..."></label>
   <label class="f">Country<select id="cd_country" required>${countryOpts('')}</select></label>
   <label class="f">City<input id="cd_city" required maxlength="80"></label>
-  <label class="f">Region you will cover<input id="cd_region" maxlength="120" placeholder="For example: Lagos and South West Nigeria"></label>
-  <label class="f">How will you reach businesses?<textarea id="cd_about" rows="4" maxlength="1200" placeholder="Your industries, networks, associations and the kind of businesses you know"></textarea></label>
+  <label class="f">Your current work or business<input id="cd_occ" required maxlength="160" placeholder="For example: sales manager at a logistics company, or owner of a trading business"></label>
+  <label class="f">Years of experience in sales, trade or events<select id="cd_exp" required><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>5 to 10 years</option><option>More than 10 years</option></select></label>
+  <label class="f">LinkedIn or social media profile<input id="cd_link" maxlength="200" placeholder="linkedin.com/in/yourname"></label>
+  <label class="f">Languages you speak<input id="cd_lang" maxlength="120" placeholder="For example: English, French, Arabic"></label>
+  <h2 class="h3">Your region and network</h2>
+  <label class="f">Region you will cover<input id="cd_region" required maxlength="120" placeholder="For example: Lagos and South West Nigeria"></label>
+  <fieldset class="f"><legend>Industries where you know businesses</legend>${box('cd_sec',COORD_SECTORS)}</fieldset>
+  <fieldset class="f"><legend>How you will reach businesses</legend>${box('cd_how',COORD_REACH)}</fieldset>
+  <label class="f">How many businesses can you reach in a month?<select id="cd_reach" required><option value="">Choose one</option><option>Up to 20</option><option>20 to 50</option><option>50 to 100</option><option>More than 100</option></select></label>
+  <label class="f">Tell us about your network and why you want to join SAIS<textarea id="cd_about" rows="4" maxlength="1500" required placeholder="The associations, groups and kind of businesses you know, and any trade fairs you have attended"></textarea></label>
+  <label class="f">How did you hear about SAIS Events?<input id="cd_heard" maxlength="120"></label>
+  <label class="consent" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="cd_ok" required style="width:20px;height:20px;margin-top:2px"> <span>I have read the SAIS Coordinator Guide and I agree to follow the rules the SAIS team follows, including never collecting money in SAIS's name without written approval.</span></label>
   <p class="err" id="cdErr" role="alert"></p>
   <button class="btn pri">Send my application</button>
   <p class="small muted">Listing your own business instead? <button type="button" class="link" data-go="onboard">Add your company</button></p>
@@ -1010,7 +1024,7 @@ function viewCoords(){
  if(L===null||L===undefined)return `<div class="card"><p>Coordinators are not switched on yet. Run supabase/step-coordinators.sql in Supabase.</p></div>`;
  const row=c=>{const mine=S.cos.filter(x=>x.referred_by&&x.referred_by===c.code);const vet=mine.filter(x=>x.status==='approved').length;
   return `<div class="li" data-s="${esc([c.name,c.email,c.country,c.city,c.code,c.status].join(' ').toLowerCase())}"><div class="t"><b>${esc(c.name)}</b> ${c.status==='approved'?'<span class="pill good">Approved</span>':c.status==='pending'?'<span class="pill warn">Waiting</span>':'<span class="pill">Paused</span>'}
-   <br><span>${esc([c.city,c.country].filter(Boolean).join(', '))}${c.region?' · '+esc(c.region):''}</span><br><span>Email: ${esc(c.email||'')} · WhatsApp: ${esc(c.whatsapp||'')}</span>${c.about?`<br><span class="small">${esc(c.about)}</span>`:''}
+   <br><span>${esc([c.city,c.country].filter(Boolean).join(', '))}${c.region?' · '+esc(c.region):''}</span><br><span>Email: ${esc(c.email||'')} · WhatsApp: ${esc(c.whatsapp||'')}</span>${(()=>{const d=c.details||{};return [d.occupation?'Work: '+d.occupation:'',d.experience?'Experience: '+d.experience:'',(d.sectors||[]).length?'Industries: '+d.sectors.join(', '):'',(d.reach_by||[]).length?'Reaches businesses by: '+d.reach_by.join(', '):'',d.reach_per_month?'Monthly reach: '+d.reach_per_month:'',d.languages?'Languages: '+d.languages:'',d.profile?'Profile: '+d.profile:'',d.heard_from?'Heard from: '+d.heard_from:''].filter(Boolean).map(x=>`<br><span class="small">${esc(x)}</span>`).join('')})()}${c.about?`<br><span class="small">${esc(c.about)}</span>`:''}
    ${c.code?`<br><span><b>Code:</b> ${esc(c.code)} · <b>${mine.length}</b> registered · <b>${vet}</b> vetted</span><br><span class="small" style="word-break:break-all">${esc(refLink(c.code))}</span>`:''}</div>
    <div class="row" style="gap:6px">${c.status!=='approved'?`<input data-ccode="${c.id}" value="${esc(c.code||suggestCode(c.name))}" maxlength="20" style="width:110px" aria-label="Code for ${esc(c.name)}"><button class="btn pri small" data-capprove="${c.id}">Approve</button>`:`<button class="btn ghost small" data-copy="${esc(refLink(c.code))}">Copy link</button><button class="btn ghost small" data-cpause="${c.id}">Pause</button>`}</div></div>`};
  return `<div class="head"><div><span class="eyebrow">SAIS admin</span><h1>Regional coordinators</h1><p>Approve coordinators, give each one a code, and see how many businesses each has brought.</p></div></div>
@@ -1165,8 +1179,13 @@ document.addEventListener('submit',async e=>{
   if(v.title.length<5){$('#rqErr').textContent='Add a short title.';return}
   const r=await sb.from('requests').insert(v).select().single();if(r.error){$('#rqErr').textContent='Could not post: '+r.error.message;return}
   (S.reqs=S.reqs||[]).unshift(r.data);$('#dlg').close();toast('Request posted');render();return}
- if(f.id==='coordForm'){const v={user_id:S.user.id,email:S.user.email,name:$('#cd_name').value.trim(),whatsapp:$('#cd_wa').value.trim(),country:$('#cd_country').value,city:$('#cd_city').value.trim(),region:$('#cd_region').value.trim()||null,about:$('#cd_about').value.trim()||null};
-  const err=$('#cdErr');err.textContent='';if(v.name.length<3||!v.whatsapp||!v.country||!v.city){err.textContent='Please fill in your name, WhatsApp, country and city.';return}
+ if(f.id==='coordForm'){const val=id=>($(id)?$(id).value.trim():'');const picks=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value);
+  const v={user_id:S.user.id,email:S.user.email,name:val('#cd_name'),whatsapp:val('#cd_wa'),country:$('#cd_country').value,city:val('#cd_city'),region:val('#cd_region')||null,about:val('#cd_about')||null,
+   details:{occupation:val('#cd_occ'),experience:$('#cd_exp').value,profile:val('#cd_link'),languages:val('#cd_lang'),sectors:picks('cd_sec'),reach_by:picks('cd_how'),reach_per_month:$('#cd_reach').value,heard_from:val('#cd_heard'),agreed_rules:true}};
+  const err=$('#cdErr');err.textContent='';
+  if(v.name.length<3||!v.whatsapp||!v.country||!v.city||!v.region||!v.details.occupation||!v.details.experience||!v.details.reach_per_month||!v.about){err.textContent='Please fill in every required field.';return}
+  if(!v.details.sectors.length){err.textContent='Please tick at least one industry.';return}
+  if(!$('#cd_ok').checked){err.textContent='Please tick the box to agree to the SAIS rules.';return}
   const btn=f.querySelector('button.pri');btn.disabled=true;const r=await sb.from('coordinators').insert(v).select().single();btn.disabled=false;
   if(r.error){err.textContent='Could not send: '+r.error.message;return}
   S.coord=r.data;try{sessionStorage.removeItem('sais_join')}catch(x){}notify({event:'New regional coordinator application',email:v.email,company:v.name,whatsapp:v.whatsapp,city:v.city,country:v.country,markets:v.region||''});S.view='coord';toast('Application sent');render();return}
