@@ -64,3 +64,6 @@ end $$;
 drop trigger if exists companies_ref_guard on public.companies;
 create trigger companies_ref_guard before insert or update on public.companies
   for each row execute function public.companies_ref_guard();
+
+-- Fuller coordinator application (Dec 2026)
+alter table public.coordinators add column if not exists details jsonb not null default '{}'::jsonb;
