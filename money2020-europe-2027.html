@@ -51,6 +51,15 @@
   .list li{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:13px 16px;font-size:16px;color:var(--muted)}
   .list li b{display:block;color:var(--green);font-size:17px;margin-bottom:2px}
   .note{background:#FBF3DC;border:1px solid #EAD9A6;border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:18px 20px;font-size:16px;margin-top:22px}
+  .kf{background:var(--green);color:#fff;border-radius:16px;padding:18px 18px 20px;margin:0 0 20px}
+  .kf h3{color:var(--gold);font-size:14px;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 12px}
+  .kf ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:1fr}
+  @media(min-width:640px){.kf ul{grid-template-columns:1fr 1fr}}
+  .kf li{background:rgba(255,255,255,.08);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;font-size:15px;line-height:1.4}
+  .kf li b{display:block;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#BFD0C7}
+  .kf .kfa{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .kf .kfa a{flex:1 1 220px;text-align:center}
+  .opt-label small{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
   .formbox{background:var(--white);border:2px solid var(--gold);border-radius:16px;padding:20px}
   @media(min-width:700px){.formbox{padding:32px}}
   .part{font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-ink);margin:26px 0 4px}
@@ -368,6 +377,20 @@
   <div class="wrap">
     <h2>Register for Money20/20 Europe 2027 and get your SAIS discount code</h2>
     <p class="sub">Fill in all 3 parts. Your SAIS discount codes appear as soon as you submit, and we email them to you from info@saisevents.com.</p>
+    <div class="kf">
+      <h3>Key information at a glance</h3>
+      <ul>
+        <li><b>Event</b>Money20/20 Europe 2027, Europe's biggest fintech event</li>
+        <li><b>Dates and venue</b>8 to 10 June 2027, RAI Amsterdam, Netherlands</li>
+        <li><b>Who attends</b>7,400+ attendees: banks, fintechs, payment networks, investors and regulators</li>
+        <li><b>Early booking deadline</b>Save €900 per ticket when you book before 22 January 2027</li>
+        <li><b>Your SAIS discount</b>€100, €200 or €300 off with your SAIS code, shown after you register</li>
+        <li><b>7 ways to take part</b>Delegate pass, East Africa delegation, startup pod, kiosk or stand, SmartMeet, East Africa Pavilion, sponsorship</li>
+        <li><b>How you pay</b>Directly to Money20/20 (Informa). Never to a personal account</li>
+        <li><b>Your SAIS role</b>SAIS Events is the Official Sales Agent for East Africa. Money20/20 (Informa) organises the show</li>
+      </ul>
+      <div class="kfa"><a class="btn btn-gold" href="https://europe.money2020.com" target="_blank" rel="noopener">Visit the official Money20/20 Europe website</a><a class="btn btn-line" href="#options">See all 7 options and prices</a></div>
+    </div>
     <div class="formbox">
       <form id="regForm" name="money2020-europe-2027-registration" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="coordinator_ref" value="">
         <input type="hidden" name="form-name" value="money2020-europe-2027-registration">
@@ -435,10 +458,14 @@
         <fieldset>
           <legend>How would you like to take part? (choose all that apply)</legend>
           <div class="checks" data-group="participation" data-msg="Please choose how you would like to take part.">
-            <label><input type="checkbox" value="Attend as a delegate">Attend as a delegate</label>
-            <label><input type="checkbox" value="Exhibit in the East Africa pavilion">Exhibit in the East Africa pavilion</label>
-            <label><input type="checkbox" value="Sponsorship">Sponsorship</label>
-            <label><input type="checkbox" value="Not sure yet">Not sure yet</label>
+            <label class="opt-label"><input type="checkbox" value="Delegate pass"><span>Delegate pass<small>3 days of conference, exhibition and networking</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="East Africa delegation (3 or more people)"><span>East Africa delegation (3 or more people)<small>Travel and network as part of the East Africa team</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="Startup pod"><span>Startup pod<small>A small stand in the What's Next startup area</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="Kiosk or exhibition stand"><span>Kiosk or exhibition stand<small>Your own space on the exhibition floor</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="SmartMeet pre-arranged B2B meetings"><span>SmartMeet pre-arranged B2B meetings<small>Meetings booked for you before you arrive</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="East Africa Pavilion"><span>East Africa Pavilion<small>A shared space for 6 or more East African companies</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="Sponsorship, speaking or meeting room"><span>Sponsorship, speaking or meeting room<small>Lead the conversation and raise your brand</small></span></label>
+            <label class="opt-label"><input type="checkbox" value="Not sure yet"><span>Not sure yet<small>We will call you and help you choose</small></span></label>
           </div>
           <input type="hidden" name="participation" value="">
         </fieldset>
