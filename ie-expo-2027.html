@@ -33,6 +33,8 @@
   @media(min-width:700px){.hero{padding:64px 0 56px}.hero h1{font-size:46px}.facts{grid-template-columns:repeat(3,1fr)}}
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:16px 26px;font-size:17px;text-align:center;border:0;cursor:pointer;font-family:inherit}
   .btn-gold{background:var(--gold);color:var(--green)}
+  .btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
   .usd{display:inline-block;font-size:12px;font-weight:800;background:#04211A;color:#F0D28A;border-radius:6px;padding:2px 7px;margin-left:4px}
   .hint{display:block;font-size:13.5px;color:var(--muted);margin-top:5px;font-weight:400}
   .attach input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
@@ -141,10 +143,9 @@
       <li><b>Dates</b>20 to 22 April 2027</li>
       <li><b>Venue</b>Shanghai New International Expo Centre, China</li>
       <li><b>Who</b>Water, waste and environment buyers</li>
-      <li><b>Official site</b><a href="https://www.ie-expo.com/" target="_blank" rel="noopener" style="color:#F0D28A">www.ie-expo.com</a></li>
     </ul>
-    <div class="hb" style="background:rgba(255,255,255,.08);border-left:3px solid #d6a63c;border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 22px;max-width:640px"><b style="display:block;color:#F0D28A;margin-bottom:6px">Hosted buyer benefits</b><span style="display:block">3 nights hotel, bed and breakfast</span><span style="display:block">Transport during the expo</span><span style="display:block">Factory visits to Chinese manufacturers</span><span style="display:block">B2B matchmaking and the China-MENA International Environmental Cooperation Forum</span><span style="display:block">Hotel support for up to 2 representatives per company</span><small style="display:block;margin-top:8px;opacity:.85">Places are limited. The organiser selects hosted buyers.</small></div>
-    <a class="btn btn-gold" href="#register">Register now</a>
+    <div class="hb" style="background:rgba(255,255,255,.08);border-left:3px solid #d6a63c;border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 22px;max-width:640px"><b style="display:block;color:#F0D28A;margin-bottom:6px">Hosted buyer benefits</b><span style="display:block">3 nights hotel, bed and breakfast</span><span style="display:block">Transport during the expo</span><span style="display:block">Factory visits to Chinese manufacturers</span><span style="display:block">B2B matchmaking and the China-MENA International Environmental Cooperation Forum</span><span style="display:block">Hotel support for up to 2 representatives per company</span><small style="display:block;margin-top:8px;opacity:.85"><b>Applications close on 15 March 2027.</b> All applications are subject to organiser approval. SAIS Events coordinates the delegation; the organiser selects hosted buyers.</small></div>
+    <div class="cta-row"><a class="btn btn-gold" href="#register">Register now</a><a class="btn btn-line" href="https://www.ie-expo.com" target="_blank" rel="noopener">Visit the official IE expo website</a></div>
   </div>
 </section>
 
@@ -232,18 +233,22 @@
 
                 <p class="part">Part 3 of 3</p>
         <h3 class="ph">What you want to buy</h3>
+        <div class="field"><label for="business_type">Type of business</label><select id="business_type" name="business_type" required><option value="">Choose one</option><option>Factory or food processor (dairy, brewery, sugar, tea, textiles, leather)</option><option>Flower farm or large farm</option><option>Hospital or clinic</option><option>Hotel, mall or real estate developer</option><option>Mining or quarrying company</option><option>Water utility or water company</option><option>County or government agency</option><option>Waste management or recycling company</option><option>Engineering or construction firm</option><option>Importer or distributor of equipment</option><option>Supplier of treatment chemicals, filters or membranes</option><option>Biogas, waste to energy or water project developer</option><option>Investor or project financier</option><option>NGO or donor funded project</option><option>Other</option></select></div>
+        <div class="field" id="btype_other_wrap" hidden><label for="business_type_other">Your type of business</label><input type="text" id="business_type_other" name="business_type_other"></div>
         <fieldset>
-          <legend>Products you want to source at IE expo (choose at least one)</legend>
+          <legend>Products you want to source (choose all that apply)</legend>
           <div class="checks" data-group="interests" data-msg="Please choose at least one product you want to source.">
-            <label><input type="checkbox" value="Water treatment equipment">Water treatment equipment</label>
+            <label><input type="checkbox" value="Water and wastewater treatment plants">Water and wastewater treatment plants</label>
             <label><input type="checkbox" value="Pumps, pipes and valves">Pumps, pipes and valves</label>
             <label><input type="checkbox" value="Membranes and filtration">Membranes and filtration</label>
-            <label><input type="checkbox" value="Sewage and wastewater plants">Sewage and wastewater plants</label>
-            <label><input type="checkbox" value="Waste collection and sorting">Waste collection and sorting</label>
-            <label><input type="checkbox" value="Recycling machinery">Recycling machinery</label>
-            <label><input type="checkbox" value="Waste to energy">Waste to energy</label>
-            <label><input type="checkbox" value="Air quality and emission control">Air quality and emission control</label>
-            <label><input type="checkbox" value="Monitoring and testing equipment">Monitoring and testing equipment</label>
+            <label><input type="checkbox" value="Water quality monitoring">Water quality monitoring</label>
+            <label><input type="checkbox" value="Waste sorting lines, shredders and balers">Waste sorting lines, shredders and balers</label>
+            <label><input type="checkbox" value="Plastic, metal and paper recycling">Plastic, metal and paper recycling</label>
+            <label><input type="checkbox" value="Composting and biogas">Composting and biogas</label>
+            <label><input type="checkbox" value="Waste to energy systems">Waste to energy systems</label>
+            <label><input type="checkbox" value="Air pollution and emission control">Air pollution and emission control</label>
+            <label><input type="checkbox" value="Soil remediation">Soil remediation</label>
+            <label><input type="checkbox" value="Environmental monitoring instruments">Environmental monitoring instruments</label>
             <label><input type="checkbox" value="Other" data-other="interest_other_wrap">Other</label>
           </div>
           <div class="field" id="interest_other_wrap" hidden style="margin-top:10px"><label for="interest_other">Other products to source</label><input type="text" id="interest_other" name="interest_other"></div>
@@ -307,6 +312,8 @@
       if (cb.checked) i.focus(); else i.value = "";
     });
   });
+  var bt = document.getElementById("business_type"), btw = document.getElementById("btype_other_wrap"), bti = document.getElementById("business_type_other");
+  bt.addEventListener("change", function(){ var on = bt.value === "Other"; btw.hidden = !on; bti.required = on; if (on) bti.focus(); else bti.value = ""; });
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     err.textContent = "";
