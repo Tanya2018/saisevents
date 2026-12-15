@@ -400,7 +400,7 @@ async function loadAll(){
  // SAIS team admins without their own company work as SAIS Events (see supabase/step7-team-admins.sql)
  if(!S.me&&S.admin){const h=await sb.rpc('my_company');if(h.data){const r=await sb.from('companies').select('*').eq('id',h.data).maybeSingle();S.me=r.data||null}}
  const [cos,mt,cv,mg,dl]=await Promise.all([
-  sb.from('companies').select('*').order('created_at',{ascending:false}),
+  S.admin?sb.from('companies').select('*').order('created_at',{ascending:false}):sb.rpc('member_directory'),
   S.me?sb.from('matches').select('*').eq('for_company',S.me.id):Promise.resolve({data:[]}),
   sb.from('conversations').select('*'),
   sb.from('meetings').select('*').order('starts_at'),
@@ -415,6 +415,7 @@ async function loadAll(){
  if(S.admin){const od=await sb.from('organiser_deals').select('*').order('updated_at',{ascending:false});S.odeals=od.error?null:(od.data||[])}
  if(S.admin){const cp=await sb.from('campaigns').select('*').order('starts_on',{ascending:true,nullsFirst:false});S.camps=cp.error?null:(cp.data||[]);const ap=await sb.from('applications').select('campaign_id,stage');S.appCounts=ap.error?null:(ap.data||[]);const fu=await sb.from('applications').select('id,campaign_id,stage,next_follow_up,businesses(name)').lte('next_follow_up',todayISO()).not('stage','in','(declined,not_interested,attended)').order('next_follow_up');S.follow=fu.error?[]:(fu.data||[])}
  if(S.admin){const [u,rv,sc]=await Promise.all([sb.rpc('admin_users'),sb.from('company_reviews').select('*'),sb.from('company_scores').select('company_id,score,grade,gaps')]);S.users=u.error?null:(u.data||[]);S.reviews=new Map(((rv&&rv.data)||[]).map(r=>[r.company_id,r]));S.scores=new Map(((sc&&sc.data)||[]).map(r=>[r.company_id,r]))}
+ if(S.me&&!S.admin){const mh=await sb.rpc('my_hosted_checks');S.hchecks=new Map(((mh&&mh.data)||[]).map(x=>[S.me.id+'|'+x.expo,x]))}
  if(S.admin){const hc=await sb.from('hosted_checks').select('*');S.hchecks=hc.error?null:new Map((hc.data||[]).map(x=>[x.company_id+'|'+x.expo,x]))}
  if(S.admin){const en=await sb.from('campaign_enquiries').select('*').order('created_at',{ascending:false});S.enqs=en.error?[]:(en.data||[])}
  await loadLeads();
@@ -605,7 +606,8 @@ function go(v){closeMenu();S.view=v;if(v!=='messages')S.open=null;render();windo
 
 const webUrl=w=>{w=String(w||'').trim();if(!/[.]/.test(w))return '';return /^https?:\/\//i.test(w)?w:'https://'+w.replace(/^@/,'')};
 function maskContacts(t){return t.replace(/[A-Z0-9._%+-]+@(?!saisevents\.com)[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[contact hidden]').replace(/(wa\.me|api\.whatsapp\.com|t\.me)\/\S+/gi,'[contact hidden]').replace(/\+?\d(?:[\s().-]?\d){8,}/g,'[contact hidden]')}
-function coLinks(c){const u=webUrl(c.website);const parts=[];if(u)parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Website</a>`);if(c.profile_file)parts.push(`<button type="button" data-viewfile="${esc(c.profile_file)}">Company profile</button>`);return parts.length?`<div class="links">${parts.join('')}</div>`:''}
+function canSeeContacts(c){return !!(S.admin||S.lvip||(S.me&&c&&c.id===S.me.id))}
+function coLinks(c){if(!canSeeContacts(c))return `<div class="links vipnote"><span class="small muted">Website, WhatsApp and company profile are open to VIP members.</span><button type="button" data-go="membership">Become a VIP member</button></div>`;const u=webUrl(c.website);const parts=[];if(u)parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Website</a>`);if(c.profile_file)parts.push(`<button type="button" data-viewfile="${esc(c.profile_file)}">Company profile</button>`);return parts.length?`<div class="links">${parts.join('')}</div>`:''}
 /* ---------- views ---------- */
 function viewAuth(mode){
  return `${expoNote()}<div class="authbox card">
@@ -778,9 +780,12 @@ function viewDeals(){
  </article>`}).join(''):`<div class="card empty">No deals yet. Open a deal room from a conversation.</div>`}`;
 }
 
+function hbMine(){const m=S.me;if(!m)return '';const xs=EXPOS_ALL.filter(x=>x.hb&&(m.expos||[]).includes(x.n)&&new Date(x.end+'T23:59:59')>=new Date());if(!xs.length)return '';
+ return `<div class="card" style="margin-bottom:16px"><h2 class="h3" style="margin:0 0 4px">Hosted buyer readiness</h2><p class="muted small" style="margin:0 0 12px">Only you and the SAIS team can see this. Organisers check these points before they approve a hosted buyer. All places are subject to the organiser's approval.</p>${xs.map(x=>{const e=hbEval(m,x.n);const lab=e.status==='Ready to submit'?'Ready: SAIS will submit your application':e.status==='Not eligible'?'Not eligible for this programme':'Not ready yet';const cls=e.status==='Ready to submit'?'good':e.status==='Not eligible'?'bad':'warn';
+  return `<div style="border-top:1px solid rgba(0,0,0,.08);padding:12px 0"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(x.n)}</b><span><b style="font-size:20px">${e.total}</b><span class="muted small">/100</span> <span class="pill ${cls}">${lab}</span></span></div><div style="height:8px;border-radius:9px;background:rgba(0,0,0,.08);margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:${e.total}%;background:${cls==='good'?'#1f8a4c':cls==='bad'?'#c0392b':'#d6a63c'}"></i></div>${e.status!=='Not eligible'&&e.fixes.length?`<p class="small" style="margin:6px 0 4px"><b>Still needed:</b></p><ol class="small" style="margin:0;padding-left:20px">${e.fixes.map(f=>`<li>${esc(f.charAt(0).toUpperCase()+f.slice(1))}</li>`).join('')}</ol><p class="small muted" style="margin:8px 0 0">Update your profile below, and send documents to info@saisevents.com or WhatsApp +254 722 170 385.</p>`:''}</div>`}).join('')}</div>`}
 function viewProfile(){
  const m=S.me;
- return `<div class="head"><div><span class="eyebrow">Company profile</span><h1>${esc(m.name)}</h1><p>The matchmaker reads this profile. The more precise it is, the better your matches.</p></div><span class="pill ${m.status==='approved'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='approved'?'Vetted by SAIS':m.status==='declined'?'Not approved':'Waiting for vetting'}</span></div>${profileBanner().replace(/ <button class="link" data-go="profile">Complete my profile<\/button>/,'')}${coachCard()}${profileForm(m,false)}`;
+ return hbMine()+`<div class="head"><div><span class="eyebrow">Company profile</span><h1>${esc(m.name)}</h1><p>The matchmaker reads this profile. The more precise it is, the better your matches.</p></div><span class="pill ${m.status==='approved'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='approved'?'Vetted by SAIS':m.status==='declined'?'Not approved':'Waiting for vetting'}</span></div>${profileBanner().replace(/ <button class="link" data-go="profile">Complete my profile<\/button>/,'')}${coachCard()}${profileForm(m,false)}`;
 }
 
 function riskPill(r){if(!r||!r.risk)return '';const c=r.risk==='low'?'good':r.risk==='high'?'bad':'warn';return ` <span class="pill ${c}">${r.risk==='high'?'Scam risk: HIGH':'Scam risk: '+esc(r.risk)}</span>`}
