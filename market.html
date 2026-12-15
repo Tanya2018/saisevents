@@ -313,6 +313,7 @@ const SB_KEY='sb_publishable_G-a5q9AhRKqdAWIwDUonuA_BGVupI6s';
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 
 const ICON={
+ hosted:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
  organisers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>',
  matches:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg>',
  messages:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
@@ -399,7 +400,7 @@ async function loadAll(){
  // SAIS team admins without their own company work as SAIS Events (see supabase/step7-team-admins.sql)
  if(!S.me&&S.admin){const h=await sb.rpc('my_company');if(h.data){const r=await sb.from('companies').select('*').eq('id',h.data).maybeSingle();S.me=r.data||null}}
  const [cos,mt,cv,mg,dl]=await Promise.all([
-  sb.from('companies').select('*').order('created_at',{ascending:false}),
+  S.admin?sb.from('companies').select('*').order('created_at',{ascending:false}):sb.rpc('member_directory'),
   S.me?sb.from('matches').select('*').eq('for_company',S.me.id):Promise.resolve({data:[]}),
   sb.from('conversations').select('*'),
   sb.from('meetings').select('*').order('starts_at'),
@@ -414,6 +415,8 @@ async function loadAll(){
  if(S.admin){const od=await sb.from('organiser_deals').select('*').order('updated_at',{ascending:false});S.odeals=od.error?null:(od.data||[])}
  if(S.admin){const cp=await sb.from('campaigns').select('*').order('starts_on',{ascending:true,nullsFirst:false});S.camps=cp.error?null:(cp.data||[]);const ap=await sb.from('applications').select('campaign_id,stage');S.appCounts=ap.error?null:(ap.data||[]);const fu=await sb.from('applications').select('id,campaign_id,stage,next_follow_up,businesses(name)').lte('next_follow_up',todayISO()).not('stage','in','(declined,not_interested,attended)').order('next_follow_up');S.follow=fu.error?[]:(fu.data||[])}
  if(S.admin){const [u,rv,sc]=await Promise.all([sb.rpc('admin_users'),sb.from('company_reviews').select('*'),sb.from('company_scores').select('company_id,score,grade,gaps')]);S.users=u.error?null:(u.data||[]);S.reviews=new Map(((rv&&rv.data)||[]).map(r=>[r.company_id,r]));S.scores=new Map(((sc&&sc.data)||[]).map(r=>[r.company_id,r]))}
+ if(S.me&&!S.admin){const mh=await sb.rpc('my_hosted_checks');S.hchecks=new Map(((mh&&mh.data)||[]).map(x=>[S.me.id+'|'+x.expo,x]))}
+ if(S.admin){const hc=await sb.from('hosted_checks').select('*');S.hchecks=hc.error?null:new Map((hc.data||[]).map(x=>[x.company_id+'|'+x.expo,x]))}
  if(S.admin){const en=await sb.from('campaign_enquiries').select('*').order('created_at',{ascending:false});S.enqs=en.error?[]:(en.data||[])}
  await loadLeads();
  if(S.me){const ch=await sb.from('company_coach').select('*').eq('company_id',S.me.id).maybeSingle();S.coach=ch&&ch.data||null}
@@ -576,10 +579,10 @@ function coachFlag(id){const c=S.coachAll&&S.coachAll.get(id);if(!c)return '';co
 function navItems(){
  // Team admins without a company profile get the admin tabs only
  if(!S.me&&!S.admin&&S.coord)return [['coord','Coordinator']];
- if(S.admin&&!S.me)return [['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
+ if(S.admin&&!S.me)return [['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['hosted','Hosted buyers'],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
  const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['deals','Deals'],['profile','My company'],['membership','Membership']];
  if(S.coord)items.push(['coord','Coordinator']);
- if(S.admin)items.push(['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
+ if(S.admin)items.push(['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['hosted','Hosted buyers'],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
  return items;
 }
 function openMenu(){const m=$('#menuSheet');m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'))}
@@ -603,7 +606,8 @@ function go(v){closeMenu();S.view=v;if(v!=='messages')S.open=null;render();windo
 
 const webUrl=w=>{w=String(w||'').trim();if(!/[.]/.test(w))return '';return /^https?:\/\//i.test(w)?w:'https://'+w.replace(/^@/,'')};
 function maskContacts(t){return t.replace(/[A-Z0-9._%+-]+@(?!saisevents\.com)[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[contact hidden]').replace(/(wa\.me|api\.whatsapp\.com|t\.me)\/\S+/gi,'[contact hidden]').replace(/\+?\d(?:[\s().-]?\d){8,}/g,'[contact hidden]')}
-function coLinks(c){const u=webUrl(c.website);const parts=[];if(u)parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Website</a>`);if(c.profile_file)parts.push(`<button type="button" data-viewfile="${esc(c.profile_file)}">Company profile</button>`);return parts.length?`<div class="links">${parts.join('')}</div>`:''}
+function canSeeContacts(c){return !!(S.admin||S.lvip||(S.me&&c&&c.id===S.me.id))}
+function coLinks(c){if(!canSeeContacts(c))return `<div class="links vipnote"><span class="small muted">Website, WhatsApp and company profile are open to VIP members.</span><button type="button" data-go="membership">Become a VIP member</button></div>`;const u=webUrl(c.website);const parts=[];if(u)parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Website</a>`);if(c.profile_file)parts.push(`<button type="button" data-viewfile="${esc(c.profile_file)}">Company profile</button>`);return parts.length?`<div class="links">${parts.join('')}</div>`:''}
 /* ---------- views ---------- */
 function viewAuth(mode){
  return `${expoNote()}<div class="authbox card">
@@ -776,9 +780,12 @@ function viewDeals(){
  </article>`}).join(''):`<div class="card empty">No deals yet. Open a deal room from a conversation.</div>`}`;
 }
 
+function hbMine(){const m=S.me;if(!m)return '';const xs=EXPOS_ALL.filter(x=>x.hb&&(m.expos||[]).includes(x.n)&&new Date(x.end+'T23:59:59')>=new Date());if(!xs.length)return '';
+ return `<div class="card" style="margin-bottom:16px"><h2 class="h3" style="margin:0 0 4px">Hosted buyer readiness</h2><p class="muted small" style="margin:0 0 12px">Only you and the SAIS team can see this. Organisers check these points before they approve a hosted buyer. All places are subject to the organiser's approval.</p>${xs.map(x=>{const e=hbEval(m,x.n);const lab=e.status==='Ready to submit'?'Ready: SAIS will submit your application':e.status==='Not eligible'?'Not eligible for this programme':'Not ready yet';const cls=e.status==='Ready to submit'?'good':e.status==='Not eligible'?'bad':'warn';
+  return `<div style="border-top:1px solid rgba(0,0,0,.08);padding:12px 0"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(x.n)}</b><span><b style="font-size:20px">${e.total}</b><span class="muted small">/100</span> <span class="pill ${cls}">${lab}</span></span></div><div style="height:8px;border-radius:9px;background:rgba(0,0,0,.08);margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:${e.total}%;background:${cls==='good'?'#1f8a4c':cls==='bad'?'#c0392b':'#d6a63c'}"></i></div>${e.status!=='Not eligible'&&e.fixes.length?`<p class="small" style="margin:6px 0 4px"><b>Still needed:</b></p><ol class="small" style="margin:0;padding-left:20px">${e.fixes.map(f=>`<li>${esc(f.charAt(0).toUpperCase()+f.slice(1))}</li>`).join('')}</ol><p class="small muted" style="margin:8px 0 0">Update your profile below, and send documents to info@saisevents.com or WhatsApp +254 722 170 385.</p>`:''}</div>`}).join('')}</div>`}
 function viewProfile(){
  const m=S.me;
- return `<div class="head"><div><span class="eyebrow">Company profile</span><h1>${esc(m.name)}</h1><p>The matchmaker reads this profile. The more precise it is, the better your matches.</p></div><span class="pill ${m.status==='approved'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='approved'?'Vetted by SAIS':m.status==='declined'?'Not approved':'Waiting for vetting'}</span></div>${profileBanner().replace(/ <button class="link" data-go="profile">Complete my profile<\/button>/,'')}${coachCard()}${profileForm(m,false)}`;
+ return hbMine()+`<div class="head"><div><span class="eyebrow">Company profile</span><h1>${esc(m.name)}</h1><p>The matchmaker reads this profile. The more precise it is, the better your matches.</p></div><span class="pill ${m.status==='approved'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='approved'?'Vetted by SAIS':m.status==='declined'?'Not approved':'Waiting for vetting'}</span></div>${profileBanner().replace(/ <button class="link" data-go="profile">Complete my profile<\/button>/,'')}${coachCard()}${profileForm(m,false)}`;
 }
 
 function riskPill(r){if(!r||!r.risk)return '';const c=r.risk==='low'?'good':r.risk==='high'?'bad':'warn';return ` <span class="pill ${c}">${r.risk==='high'?'Scam risk: HIGH':'Scam risk: '+esc(r.risk)}</span>`}
@@ -970,6 +977,95 @@ function viewAdmin(){
  <div class="card"><h3 class="h3">All companies</h3>${searchBox('alllist','Search by company, email, country, product or status')}<div class="list" id="alllist">${S.cos.map(p=>`<div class="li" data-s="${sTxt(p,(em(p.owner)||'')+' '+p.status)}"><div class="t"><b>${esc(p.name)}</b><span>${esc(p.role)} · ${esc(p.country||'')}${em(p.owner)?' · '+esc(em(p.owner)):''}</span>${adminDetails(p)}<br>${scorePill(p.id,1)}${coachFlag(p.id)}${vipCtl(p)}</div><span class="pill ${p.status==='approved'?'good':p.status==='declined'?'bad':'warn'}">${p.status}</span>${(()=>{const r=S.reviews&&S.reviews.get(p.id);return r&&r.risk&&r.risk!=='low'?riskPill(r):''})()}${p.status!=='pending'?`<button class="btn ghost small" data-${p.status==='approved'?'decline':'approve'}="${p.id}">${p.status==='approved'?'Suspend':'Approve'}</button>`:''}</div>`).join('')}</div></div>`;
 }
 
+/* ---------- hosted buyer check ---------- */
+// Scores each registration against what organisers check before approving a hosted buyer.
+// 50 points come from the MatchMarket profile (automatic), 50 from the documents SAIS checks by hand.
+const HB_SECTOR={
+ 'AGROEXPO 2027':[/tractor|machin|livestock|poultry|cattle|dairy|milk|irrigat/i,/greenhouse|seed|fertil|feed|farm|agri|harvest|animal|crop|horticult/i],
+ 'AFROPLAST 2027':[/plastic|pvc|polymer|resin|extru|mould|mold|injection|blow|recycl|granul/i,/packag|rubber|bottle|film|bag/i],
+ 'IE expo China 2027':[/water|waste|sewage|membrane|filtrat|recycl|biogas|emission/i,/pump|pipe|valve|environment|sanitat|compost/i],
+ 'ALUMINIUM CHINA 2027':[/alumin|copper|magnesium|extru|profile/i,/metal|window|door|facade|fabricat/i],
+ 'PFP Expo 2027':[/print|label|packag|carton|corrug/i,/paper|ink|film|bottl/i],
+ 'ITB China 2027':[/travel|tour|mice|incentive/i,/hotel|event|airline|holiday/i],
+ 'Advantage Healthcare India 2027':[/hospital|clinic|medical|patient|health/i,/pharma|insur|wellness|nurs/i],
+};
+const HB_MANUAL=[
+ ['reg_cert',5,'Registration certificate received','your company registration certificate',0],
+ ['name_match',7,'Company name on the form matches the certificate','a form where the company name matches your registration certificate exactly',1],
+ ['regno_match',7,'Registration number on the form matches the certificate','the correct registration number, exactly as it appears on your certificate',1],
+ ['year_match',4,'Year established matches the certificate','the year established, exactly as it appears on your certificate',0],
+ ['signed',8,'Form signed by hand, dated and company stamped (typed "signed online" is not accepted)','the application form signed by hand, dated and stamped with your company stamp',1],
+ ['b2b',6,'B2B meetings commitment box ticked','the form with the B2B meetings commitment box ticked',1],
+ ['buyer_docs',6,'Business card and tax papers show buying or importing, not exporting','proof that your company buys or imports (your business card and tax papers must not show exporting only)',1],
+ ['tax',3,'Tax certificate received','your tax registration certificate',0],
+ ['card',2,'Business card received','your business card',0],
+ ['import_proof',2,'Proof of imports received (invoices, customs or supplier contracts)','proof of your imports, such as invoices, customs papers or supplier contracts',0],
+];
+const HB_DM=/ceo|owner|founder|director|managing|\bmd\b|general manager|\bgm\b|chair|president|partner|proprietor|procure|purchas|buyer|head of/i;
+function hbText(c,expo){const d=(c.expo_details||{})[expo]||{};const pv=c.private||{};return [c.wants,c.sells,c.about,pv.imported_products,...(d.a||[]),...(d.b||[]),d.a_other,d.b_other].filter(Boolean).join(' ')}
+function hbAuto(c,expo){
+ const pv=c.private||{},txt=hbText(c,expo),own=String(c.country||'').toLowerCase(),out=[];let red='';
+ const buyerRole=['Buyer','Importer'].includes(c.role);
+ if(!buyerRole){red='Registered on MatchMarket as '+c.role+'. Hosted buyer places are only for buyers and importers. Confirm they buy or import, then change the company type, or mark not eligible';out.push(['Buyer or importer',0,12,'Registered as '+c.role,'change your MatchMarket company type to Importer or Buyer, if your company buys from abroad'])}
+ else{const exp=/\bexport/i.test([c.about,c.sells].join(' '))&&!/\bimport/i.test([c.about,c.wants,c.sells].join(' '));
+  out.push(['Buyer or importer',exp?6:12,12,exp?'Profile describes exporting, not importing':'Registered as '+c.role,'a company description that explains what you buy or import'])}
+ const imp=String(pv.imports_2025||''),from=String(pv.imported_from||'').toLowerCase();
+ const noImp=!imp||/no imports/i.test(imp),localOnly=from&&own&&from.replace(/[^a-z]/g,'')===own.replace(/[^a-z]/g,'');
+ out.push(['Proof of import activity',noImp?0:(!from||localOnly)?5:10,10,noImp?'No imports given for 2025':localOnly?'Only buys in '+c.country:!from?'Countries imported from are missing':'Imports from '+pv.imported_from,noImp?'your 2025 imports and the countries you buy from':'the countries you import from, outside your own country']);
+ const jt=pv.job_title||'';out.push(['Decision maker',HB_DM.test(jt)?6:jt?3:0,6,jt||'No job title','the name and job title of the owner or senior manager who makes buying decisions']);
+ out.push(['Turnover given',pv.turnover_2025?6:0,6,pv.turnover_2025||'Missing','your annual turnover']);
+ const sec=HB_SECTOR[expo];let sp=0,sn='';
+ if(sec){sp=sec[0].test(txt)?8:sec[1].test(txt)?5:0;sn=sp===8?'Matches the organiser\'s priority sectors':sp?'Matches the show, not a priority sector':'Profile does not match this show'}
+ else{const d=(c.expo_details||{})[expo];sp=d?8:4;sn=d?'Categories chosen for this show':'No categories chosen for this show'}
+ out.push(['Fits the show',sp,8,sn,'what exactly you want to buy at this show']);
+ const y=parseInt(c.established,10),yr=new Date().getFullYear();
+ out.push(['Year established',y>1900&&y<=yr?4:0,4,y?String(y):'Missing','the year your company was established']);
+ out.push(['Website and WhatsApp',(/[.\/]/.test(c.website||'')?2:0)+(c.whatsapp?2:0),4,[c.website?'Website':'No website',c.whatsapp?'WhatsApp':'No WhatsApp'].join(' · '),'your website or social page and WhatsApp number']);
+ return {items:out,red};
+}
+function hbEval(c,expo){
+ const h=(S.hchecks&&S.hchecks.get(c.id+'|'+expo))||{},m=h.manual||{},a=hbAuto(c,expo);
+ const auto=a.items.reduce((s,i)=>s+i[1],0),man=HB_MANUAL.reduce((s,i)=>s+(m[i[0]]?i[1]:0),0),total=Math.round(auto+man);
+ const critOk=HB_MANUAL.filter(i=>i[4]).every(i=>m[i[0]]);
+ const ne=!!m.not_eligible;
+ const status=ne?'Not eligible':total>=85&&critOk&&!a.red?'Ready to submit':'Needs fixes';
+ const fixes=[...a.items.filter(i=>i[1]<i[2]).map(i=>i[4]),...HB_MANUAL.filter(i=>!m[i[0]]).map(i=>i[3])];
+ return {h,m,a,auto,man,total,status,fixes,red:a.red||(m.not_eligible?'Marked not eligible by SAIS':'')};
+}
+function hbMsg(c,expo,e){const pv=c.private||{},nm=pv.first_name||'';
+ return `Hello${nm?' '+nm:''}, thank you for applying for the ${expo} Hosted Buyer Programme with SAIS Events. To complete your application for ${c.name}, the organiser needs:\n${e.fixes.map((f,i)=>`${i+1}. ${f.charAt(0).toUpperCase()+f.slice(1)}.`).join('\n')}\nPlease send these by replying here or to info@saisevents.com. All places are subject to the organiser's approval. Thank you.\nSAIS Events`}
+function viewHosted(){
+ const hbx=EXPOS_ALL.filter(x=>x.hb&&new Date(x.end+'T23:59:59')>=new Date());
+ const expo=S.hExpo&&hbx.some(x=>x.n===S.hExpo)?S.hExpo:(hbx.find(x=>x.n==='AGROEXPO 2027')||hbx[0]||{}).n;S.hExpo=expo;
+ const rows=S.cos.filter(c=>(c.expos||[]).includes(expo)&&c.role!=='Organiser').map(c=>[c,hbEval(c,expo)]).sort((x,y)=>y[1].total-x[1].total);
+ const f=S.hF||'all',list=rows.filter(([c,e])=>f==='all'||e.status===f);
+ const cnt=s=>rows.filter(r=>r[1].status===s).length;
+ const pill=s=>`<span class="pill ${s==='Ready to submit'?'good':s==='Not eligible'?'bad':'warn'}">${s}</span>`;
+ if(S.hchecks===null)return `<div class="card"><p>Hosted buyer checks are not switched on yet.</p></div>`;
+ return `<div class="head"><div><span class="eyebrow">SAIS admin</span><h1>Hosted buyer check</h1><p>Each registration is scored out of 100 against what organisers check before approving a hosted buyer. 50 points come from the MatchMarket profile, 50 from the documents you check by hand. Ready to submit means 85 or more, every key document ticked, and no exporter flag.</p></div></div>
+ <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${hbx.map(x=>`<button class="btn ${x.n===expo?'pri':'ghost'} small" data-hexpo="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>
+ <div class="stats"><div class="stat"><b>${rows.length}</b><span>Registered</span></div><div class="stat"><b>${cnt('Ready to submit')}</b><span>Ready to submit</span></div><div class="stat"><b>${cnt('Needs fixes')}</b><span>Needs fixes</span></div><div class="stat"><b>${cnt('Not eligible')}</b><span>Not eligible</span></div></div>
+ <div class="row" style="flex-wrap:wrap;gap:6px;margin:12px 0">${[['all','All'],['Ready to submit','Ready'],['Needs fixes','Needs fixes'],['Not eligible','Not eligible']].map(([k,l])=>`<button class="btn ${f===k?'pri':'ghost'} small" data-hf="${esc(k)}">${l}</button>`).join('')}</div>
+ ${list.length?list.map(([c,e])=>`<div class="card hbc" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div style="min-width:0"><b style="font-size:17px">${esc(c.name)}</b><br><span class="muted small">${esc([c.city,c.country].filter(Boolean).join(', '))} · ${esc(c.role)}${(c.private||{}).job_title?' · '+esc([(c.private||{}).first_name,(c.private||{}).surname].filter(Boolean).join(' ')+', '+(c.private||{}).job_title):''}</span></div><div style="text-align:right"><b style="font-size:26px">${e.total}</b><span class="muted small">/100</span><br>${pill(e.status)}</div></div>
+  <div style="height:8px;border-radius:9px;background:rgba(0,0,0,.08);margin:10px 0;overflow:hidden"><i style="display:block;height:100%;width:${e.total}%;background:${e.status==='Ready to submit'?'#1f8a4c':e.status==='Not eligible'?'#c0392b':'#d6a63c'}"></i></div>
+  ${e.red?`<p class="small" style="color:#c0392b;margin:0 0 8px"><b>${esc(e.red)}</b></p>`:''}
+  <details><summary class="small"><b>Profile checks: ${Math.round(e.auto)}/50</b></summary><div class="list">${e.a.items.map(i=>`<div class="li"><div class="t"><b>${esc(i[0])}</b><span>${esc(i[3])}</span></div><span class="pill ${i[1]>=i[2]?'good':i[1]>0?'warn':'bad'}">${Math.round(i[1])}/${i[2]}</span></div>`).join('')}</div></details>
+  <details ${e.status==='Needs fixes'?'open':''}><summary class="small"><b>Document checks: ${e.man}/50</b> (tick what you have checked)</summary>
+   <div style="display:grid;gap:6px;margin:8px 0">${HB_MANUAL.map(i=>`<label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-hm="${i[0]}" data-hco="${c.id}" ${e.m[i[0]]?'checked':''}><span>${esc(i[2])} <b>(${i[1]})</b>${i[4]?' <span class="pill warn">key</span>':''}</span></label>`).join('')}
+   <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="checkbox" data-hm="not_eligible" data-hco="${c.id}" ${e.m.not_eligible?'checked':''}><span>Mark not eligible (for example, the organiser rejected it)</span></label></div>
+   <label class="small" style="display:block">Notes<textarea data-hnote="${c.id}" rows="2" style="display:block;width:100%;margin-top:4px">${esc(e.h.notes||'')}</textarea></label></details>
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn pri small" data-hsave="${c.id}">Save checks</button>${e.fixes.length&&e.status!=='Not eligible'?`<button class="btn ghost small" data-copy="${esc(hbMsg(c,expo,e))}">Copy fix list for WhatsApp</button>`:''}${e.h.updated_at?`<span class="muted small">Saved ${fmtTime(e.h.updated_at)}</span>`:''}</div></div>`).join(''):'<p class="empty card">No registrations in this group yet.</p>'}`;
+}
+async function hbSave(id){
+ const expo=S.hExpo,manual={};document.querySelectorAll(`[data-hco="${id}"]`).forEach(x=>{if(x.checked)manual[x.dataset.hm]=true});
+ const notes=(document.querySelector(`[data-hnote="${id}"]`)||{}).value||'';
+ const key=id+'|'+expo,prev=S.hchecks.get(key)||{};S.hchecks.set(key,{...prev,manual,notes});
+ const c=S.cos.find(x=>x.id===id),e=hbEval(c,expo);
+ const row={company_id:id,expo,manual,notes,score:e.total,status:e.status,updated_at:new Date().toISOString()};
+ const r=await sb.from('hosted_checks').upsert(row);if(r.error)return fail(r.error,'Could not save the checks');
+ S.hchecks.set(key,row);toast(c.name+': '+e.total+'/100, '+e.status);render();
+}
+
 /* ---------- coordinators ---------- */
 const SITE='https://saisevents.com';
 const refLink=(code,expo)=>SITE+'/market.html?'+(expo?'expo='+encodeURIComponent(expo)+'&':'')+'ref='+encodeURIComponent(code);
@@ -1041,8 +1137,8 @@ function render(){
  else if(!S.user)html=viewAuth(S.authMode||'signup');
  else if(!S.me&&!S.admin&&!S.coord)html=(S.view==='coordapply'||(JOIN==='coordinator'&&S.view!=='onboard'))?viewCoordApply():viewOnboard();
  else if(!S.me&&!S.admin)html=S.view==='onboard'?viewOnboard():viewCoord();
- else if(!S.me)html=({coords:viewCoords,coord:S.coord?viewCoord:viewCoords,notes:viewNotes,enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
- else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches}[S.view]||viewMatches)();
+ else if(!S.me)html=({hosted:viewHosted,coords:viewCoords,coord:S.coord?viewCoord:viewCoords,notes:viewNotes,enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
+ else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches,hosted:S.admin?viewHosted:viewMatches}[S.view]||viewMatches)();
  $('#view').innerHTML=html;
  applySearch();
  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
@@ -1097,7 +1193,10 @@ document.addEventListener('click',async e=>{
  else if('logout' in ds){await sb.auth.signOut()}
  else if('close' in ds){$('#dlg').close()}
  else if('enqf' in ds){S.enqF=ds.enqf;render()}
- else if(ds.copy){const t=ds.copy;try{await navigator.clipboard.writeText(t);toast('Link copied')}catch(x){prompt('Copy this link',t)}}
+ else if(ds.hexpo){S.hExpo=ds.hexpo;render()}
+ else if(ds.hf){S.hF=ds.hf;render()}
+ else if(ds.hsave){await hbSave(ds.hsave)}
+ else if(ds.copy){const t=ds.copy;try{await navigator.clipboard.writeText(t);toast(/^https?:/.test(t)?'Link copied':'Copied. Paste it into WhatsApp')}catch(x){prompt('Copy this',t)}}
  else if(ds.capprove){const id=ds.capprove;const code=String(($('[data-ccode="'+id+'"]')||{}).value||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(code.length<3)return toast('Give the coordinator a code of at least 3 letters');if((S.coords||[]).some(c=>c.code===code&&c.id!==id))return toast('That code is already taken');
   const r=await sb.from('coordinators').update({status:'approved',code,approved_at:new Date().toISOString()}).eq('id',id).select().single();if(r.error)return fail(r.error,'Could not approve');Object.assign(S.coords.find(c=>c.id===id),r.data);toast('Approved with code '+code);render()}
  else if(ds.cpause){const id=ds.cpause;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to pause';return}const r=await sb.from('coordinators').update({status:'paused'}).eq('id',id).select().single();if(r.error)return fail(r.error,'Could not pause');Object.assign(S.coords.find(c=>c.id===id),r.data);toast('Paused');render()}
