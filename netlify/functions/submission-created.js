@@ -166,6 +166,7 @@ const SHOWS = {
   "ie-expo-2027-registration": {
     expo: "IE expo 2027",
     campaign: "IE expo China 2027",
+    summary: true,
     when: "20 to 22 April 2027",
     where: "Shanghai New International Expo Centre, Shanghai, China",
     vet: "https://saisevents.com/market.html?expo=IE%20expo%20China%202027",
@@ -189,7 +190,8 @@ async function saveToPipeline(show, d) {
   if (!sk || show.type === "exhibitor") return;
   const pick = (k) => (d[k] == null ? "" : String(d[k]).slice(0, 600));
   const answers = {};
-  ["established", "activities", "activity_other", "products", "interests", "interest_other", "meetings", "turnover", "imports",
+  ["established", "activities", "activity_other", "products", "business_type", "business_type_other", "interests", "interest_other", "meetings", "turnover", "imports",
+   "buying_role", "residence", "attendees", "attendee2", "china_before", "budget", "buy_when", "quantities", "project", "commit_days", "commit_b2b", "speaker",
    "imported_from", "imported_products", "visa_letter", "description"].forEach((k) => { if (pick(k)) answers[k] = pick(k); });
   const body = { p: {
     campaign: show.campaign || show.expo, company: pick("company"), country: pick("country"), city: pick("city"), website: pick("website"),
@@ -348,6 +350,7 @@ ${show.type === "visitor" ? `<ol>
 <li>Our team reviews your registration and submits your application to the organisers, who make the final decision.</li>
 <li>We will contact you about your visa and flights.</li>
 </ol>`}
+${show.summary && (d.business_type || d.interests) ? `<p><b>Your registration</b><br>Type of business: ${esc([d.business_type, d.business_type_other].filter(Boolean).join(": "))}<br>Products you want to source: ${esc([d.interests, d.interest_other].filter(Boolean).join(", "))}</p>` : ""}
 <p>${show.perks}</p>
 ${show.passport ? `<p>Please keep your passport valid until at least ${show.passport}.</p>` : ""}
 <p>If you have any questions, simply reply to this email or WhatsApp us on +254 722 170 385.</p>
@@ -367,9 +370,12 @@ ${show.passport ? `<p>Please keep your passport valid until at least ${show.pass
       ["Company", d.company], ["Contact", d.name], ["Job title", d.jobtitle], ["Email", d.email],
       ["WhatsApp", d.whatsapp], ["Country", d.country], ["City", d.city], ["Website", d.website],
       ["Established", d.established], ["Activities", [d.activities, d.activity_other].filter(Boolean).join(", ")],
-      ["Makes or sells", d.products], ["Wants to source", [d.interests, d.interest_other].filter(Boolean).join(", ")],
+      ["Makes or sells", d.products], ["Type of business", [d.business_type, d.business_type_other].filter(Boolean).join(": ")], ["Wants to source", [d.interests, d.interest_other].filter(Boolean).join(", ")],
       ["Meetings", d.meetings], ["Stand", d.stand], ["Booking timing", d.budget_ready], ["Turnover 2025", d.turnover], ["Imports 2025", d.imports],
       ["Imported from", d.imported_from], ["Imported products", d.imported_products], ["Visa letter", d.visa_letter],
+      ["Buying role", d.buying_role], ["Lives and works in", d.residence], ["Travellers", d.attendees], ["Second traveller", d.attendee2],
+      ["Been to China", d.china_before], ["Budget 2027", d.budget], ["Buying when", d.buy_when], ["Quantities", d.quantities], ["Project", d.project],
+      ["Attends 2 days", d.commit_days], ["B2B and forum", d.commit_b2b], ["Wants to speak", d.speaker],
     ].map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
     await send(key, {
       from: FROM,

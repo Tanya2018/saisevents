@@ -33,6 +33,8 @@
   @media(min-width:700px){.hero{padding:64px 0 56px}.hero h1{font-size:46px}.facts{grid-template-columns:repeat(3,1fr)}}
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:16px 26px;font-size:17px;text-align:center;border:0;cursor:pointer;font-family:inherit}
   .btn-gold{background:var(--gold);color:var(--green)}
+  .btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
   .usd{display:inline-block;font-size:12px;font-weight:800;background:#04211A;color:#F0D28A;border-radius:6px;padding:2px 7px;margin-left:4px}
   .hint{display:block;font-size:13.5px;color:var(--muted);margin-top:5px;font-weight:400}
   .attach input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
@@ -142,8 +144,8 @@
       <li><b>Venue</b>Shanghai New International Expo Centre, China</li>
       <li><b>Who</b>Water, waste and environment buyers</li>
     </ul>
-    <div class="hb" style="background:rgba(255,255,255,.08);border-left:3px solid #d6a63c;border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 22px;max-width:640px"><b style="display:block;color:#F0D28A;margin-bottom:6px">Hosted buyer benefits</b><span style="display:block">3 nights hotel, bed and breakfast</span><span style="display:block">Transport during the expo</span><span style="display:block">Factory visits to Chinese manufacturers</span><small style="display:block;margin-top:8px;opacity:.85">Places are limited. The organiser selects hosted buyers.</small></div>
-    <a class="btn btn-gold" href="#register">Register now</a>
+    <div class="hb" style="background:rgba(255,255,255,.08);border-left:3px solid #d6a63c;border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 22px;max-width:640px"><b style="display:block;color:#F0D28A;margin-bottom:6px">Hosted buyer benefits</b><span style="display:block">3 nights hotel, bed and breakfast</span><span style="display:block">Transport during the expo</span><span style="display:block">Factory visits to Chinese manufacturers</span><span style="display:block">B2B matchmaking and the China-MENA International Environmental Cooperation Forum</span><span style="display:block">Hotel support for up to 2 representatives per company</span><small style="display:block;margin-top:8px;opacity:.85"><b>Applications close on 15 March 2027.</b> All applications are subject to organiser approval. SAIS Events coordinates the delegation; the organiser selects hosted buyers.</small></div>
+    <div class="cta-row"><a class="btn btn-gold" href="#register">Register now</a><a class="btn btn-line" href="https://www.ie-expo.com" target="_blank" rel="noopener">Visit the official IE expo website</a></div>
   </div>
 </section>
 
@@ -176,7 +178,7 @@
 <section id="register">
   <div class="wrap">
     <h2>Register for IE expo 2027</h2>
-    <p class="sub">Fill in all 3 parts. You will get a confirmation email from info@saisevents.com.</p>
+    <p class="sub">Fill in all 3 parts. Official event website: <a href="https://www.ie-expo.com/" target="_blank" rel="noopener">www.ie-expo.com</a>. You will get a confirmation email from info@saisevents.com.</p>
     <div class="formbox">
       <form id="regForm" name="ie-expo-2027-registration" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="coordinator_ref" value="">
         <input type="hidden" name="form-name" value="ie-expo-2027-registration">
@@ -217,28 +219,50 @@
           <div class="field"><label for="jobtitle">Job title</label><input type="text" id="jobtitle" name="jobtitle" autocomplete="organization-title" placeholder="For example: Director, Procurement Manager" required></div>
           <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" required></div>
           <div class="field"><label for="whatsapp">WhatsApp number</label><input type="tel" id="whatsapp" name="whatsapp" placeholder="+254 7XX XXX XXX" autocomplete="tel" required></div>
+          <div class="field"><label for="buying_role">Your role in purchasing</label><select id="buying_role" name="buying_role" required><option value="">Choose one</option><option>I make the final buying decision</option><option>I recommend and approve purchases</option><option>I manage procurement</option><option>I advise on technical specifications</option></select></div>
+          <div class="field"><label for="residence">Country where you live and work</label><input type="text" id="residence" name="residence" placeholder="For example: Kenya" required></div>
         </div>
+        <h3 class="ph" style="margin-top:22px">Who will travel</h3>
+        <div class="grid2">
+          <div class="field"><label for="attendees">Number of people from your company</label><select id="attendees" name="attendees" required><option value="">Choose one</option><option>1 person</option><option>2 people</option><option>3 or more people</option></select></div>
+          <div class="field"><label for="attendee2">Second traveller: full name and job title (if any)</label><input type="text" id="attendee2" name="attendee2" placeholder="For example: Jane Wanjiru, Operations Manager"></div>
+          <div class="field"><label for="china_before">Have you visited China before?</label><select id="china_before" name="china_before" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
+          <div class="field"><label for="visa_letter">Do you need a China visa invitation letter?</label><select id="visa_letter" name="visa_letter" required><option value="">Choose one</option><option>Yes</option><option>No, I already have a valid visa</option><option>No, my passport does not need a visa</option></select></div>
+        </div>
+        <p class="lock">Hotel support covers up to 2 representatives per company. Everyone who travels must work in the environment sector and live outside Mainland China.</p>
 
                 <p class="part">Part 3 of 3</p>
         <h3 class="ph">What you want to buy</h3>
+        <div class="field"><label for="business_type">Type of business</label><select id="business_type" name="business_type" required><option value="">Choose one</option><option>Factory or food processor (dairy, brewery, sugar, tea, textiles, leather)</option><option>Flower farm or large farm</option><option>Hospital or clinic</option><option>Hotel, mall or real estate developer</option><option>Mining or quarrying company</option><option>Water utility or water company</option><option>County or government agency</option><option>Waste management or recycling company</option><option>Engineering or construction firm</option><option>Importer or distributor of equipment</option><option>Supplier of treatment chemicals, filters or membranes</option><option>Biogas, waste to energy or water project developer</option><option>Investor or project financier</option><option>NGO or donor funded project</option><option>Other</option></select></div>
+        <div class="field" id="btype_other_wrap" hidden><label for="business_type_other">Your type of business</label><input type="text" id="business_type_other" name="business_type_other"></div>
         <fieldset>
-          <legend>Products you want to source at IE expo (choose at least one)</legend>
+          <legend>Products you want to source (choose all that apply)</legend>
           <div class="checks" data-group="interests" data-msg="Please choose at least one product you want to source.">
-            <label><input type="checkbox" value="Water treatment equipment">Water treatment equipment</label>
+            <label><input type="checkbox" value="Water and wastewater treatment plants">Water and wastewater treatment plants</label>
             <label><input type="checkbox" value="Pumps, pipes and valves">Pumps, pipes and valves</label>
             <label><input type="checkbox" value="Membranes and filtration">Membranes and filtration</label>
-            <label><input type="checkbox" value="Sewage and wastewater plants">Sewage and wastewater plants</label>
-            <label><input type="checkbox" value="Waste collection and sorting">Waste collection and sorting</label>
-            <label><input type="checkbox" value="Recycling machinery">Recycling machinery</label>
-            <label><input type="checkbox" value="Waste to energy">Waste to energy</label>
-            <label><input type="checkbox" value="Air quality and emission control">Air quality and emission control</label>
-            <label><input type="checkbox" value="Monitoring and testing equipment">Monitoring and testing equipment</label>
+            <label><input type="checkbox" value="Water quality monitoring">Water quality monitoring</label>
+            <label><input type="checkbox" value="Waste sorting lines, shredders and balers">Waste sorting lines, shredders and balers</label>
+            <label><input type="checkbox" value="Plastic, metal and paper recycling">Plastic, metal and paper recycling</label>
+            <label><input type="checkbox" value="Composting and biogas">Composting and biogas</label>
+            <label><input type="checkbox" value="Waste to energy systems">Waste to energy systems</label>
+            <label><input type="checkbox" value="Air pollution and emission control">Air pollution and emission control</label>
+            <label><input type="checkbox" value="Soil remediation">Soil remediation</label>
+            <label><input type="checkbox" value="Environmental monitoring instruments">Environmental monitoring instruments</label>
             <label><input type="checkbox" value="Other" data-other="interest_other_wrap">Other</label>
           </div>
           <div class="field" id="interest_other_wrap" hidden style="margin-top:10px"><label for="interest_other">Other products to source</label><input type="text" id="interest_other" name="interest_other"></div>
           <input type="hidden" name="interests" value="">
         </fieldset>
         <div class="field"><label for="meetings">Who do you want to meet, and what do you plan to buy?</label><textarea id="meetings" name="meetings" placeholder="For example: a 500 m3 per day water treatment plant and plastic recycling lines" required></textarea></div>
+        <h3 class="ph" style="margin-top:22px">Your procurement plan</h3>
+        <p class="sub" style="margin:0 0 12px">The organiser asks every buyer company for a procurement plan. It is used to book your B2B meetings with the right exhibitors.</p>
+        <div class="grid2">
+          <div class="field"><label for="budget">Planned purchase budget for 2027 <span class="usd">US$</span></label><select id="budget" name="budget" required><option value="">Choose one</option><option>Below US$50,000</option><option>US$50,000 to 250,000</option><option>US$250,000 to 1 million</option><option>US$1 million to 5 million</option><option>Above US$5 million</option></select></div>
+          <div class="field"><label for="buy_when">When do you plan to buy?</label><select id="buy_when" name="buy_when" required><option value="">Choose one</option><option>At or soon after the expo</option><option>Within 6 months of the expo</option><option>Within 12 months</option><option>Still researching</option></select></div>
+          <div class="field"><label for="quantities">Main products, quantities or capacity you need</label><input type="text" id="quantities" name="quantities" placeholder="For example: 20 dosing pumps, 2 tonnes per hour shredder" required></div>
+          <div class="field"><label for="project">Is this purchase for a specific project?</label><input type="text" id="project" name="project" placeholder="For example: county water supply upgrade, or no"></div>
+        </div>
         <h3 class="ph" style="margin-top:22px">Trade figures for 2025</h3>
         <div class="grid2">
           <div class="field"><label for="turnover">Company turnover in 2025 <span class="usd">US$</span></label>
@@ -250,6 +274,9 @@
         </div>
         <p class="lock"><b>Travel and visa.</b> We will request your passport details for the China visa invitation letter once the organiser confirms your place.</p>
 
+<label class="consent"><input type="checkbox" id="commit_days" name="commit_days" value="Yes" required><span>If selected, my company will attend the expo in person for at least 2 of the 3 days.</span></label>
+        <label class="consent"><input type="checkbox" id="commit_b2b" name="commit_b2b" value="Yes" required><span>My company will take part in the B2B matchmaking meetings and the China-MENA International Environmental Cooperation Forum.</span></label>
+        <label class="consent"><input type="checkbox" id="speaker" name="speaker" value="Yes"><span>Optional: I am a senior leader (CEO, director or government official) and would like to be considered as a speaker at the forum.</span></label>
 <label class="consent"><input type="checkbox" id="consent_share" name="consent_share" value="Yes" required><span>I confirm my details are correct, and I agree that SAIS Events may share them with the IE expo organisers for my buyer registration.</span></label>
         <label class="consent"><input type="checkbox" id="consent_terms" name="consent_terms" value="Yes" required><span>I understand the organisers make the final decision on buyer places, and I accept the SAIS Events <a href="terms.html" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
 
@@ -285,6 +312,8 @@
       if (cb.checked) i.focus(); else i.value = "";
     });
   });
+  var bt = document.getElementById("business_type"), btw = document.getElementById("btype_other_wrap"), bti = document.getElementById("business_type_other");
+  bt.addEventListener("change", function(){ var on = bt.value === "Other"; btw.hidden = !on; bti.required = on; if (on) bti.focus(); else bti.value = ""; });
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     err.textContent = "";
@@ -294,7 +323,7 @@
       var empty = el.type === "checkbox" ? !el.checked : !String(el.value).trim();
       if (empty) bad = el;
     });
-    if (bad && bad.type === "checkbox") msg = "Please tick both boxes at the end of the form.";
+    if (bad && bad.type === "checkbox") msg = "Please tick all the required boxes at the end of the form.";
     Array.prototype.forEach.call(form.querySelectorAll("[data-group]"), function(g){
       if (!bad && !g.querySelector("input:checked")) { bad = g.querySelector("input"); msg = g.getAttribute("data-msg"); }
     });
