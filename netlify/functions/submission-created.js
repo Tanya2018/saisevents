@@ -318,10 +318,37 @@ async function profileTips(key, d) {
   if (!r.ok) console.log("profile tips email failed", r.status, await r.text());
 }
 
+async function helpQuestion(key, d) {
+  if (!key) return;
+  const name = String(d.name || "").trim();
+  const first = name.split(/\s+/)[0] || "there";
+  const email = String(d.email || "").trim();
+  const rows = [["Name", d.name], ["Email", d.email], ["WhatsApp", d.whatsapp], ["Question", d.question], ["Asked on page", d.page], ["Coordinator code", d.coordinator_ref]]
+    .map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
+  await send(key, {
+    from: FROM, to: [ADMIN], reply_to: email || ADMIN,
+    subject: `New website question from ${name.slice(0, 60) || "a visitor"}`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>A visitor asked a question through the Help button on saisevents.com.</p><table>${rows}</table><p>Reply to this email to answer them, or message them on WhatsApp.</p></div>`,
+  });
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    await send(key, {
+      from: FROM, to: [email], reply_to: ADMIN,
+      subject: "We have your question: SAIS Events",
+      html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0D1411;max-width:560px">
+<p>Dear ${esc(first)},</p>
+<p>Thank you for reaching out to SAIS Events. We have received your question and will reply on WhatsApp or email, usually within 24 hours.</p>
+<p><b>Your question</b><br>${esc(d.question)}</p>
+<p>While you wait, you can create your free company profile on SAIS MatchMarket: <a href="https://saisevents.com/market.html">saisevents.com/market.html</a></p>
+<p>Warm regards,<br>Catherine Kinyanjui<br>SAIS Events, MICE, International Trade &amp; Business Events<br><a href="https://saisevents.com">saisevents.com</a></p></div>`,
+    });
+  }
+}
+
 exports.handler = async (event) => {
   try {
     const key = process.env.RESEND_API_KEY;
     const payload = JSON.parse(event.body || "{}").payload || {};
+    if (payload.form_name === "help-question") { await helpQuestion(key, payload.data || {}); return { statusCode: 200, body: "ok" }; }
     if (payload.form_name === "matchmarket-signups") { await profileTips(process.env.RESEND_API_KEY, payload.data || {}); return { statusCode: 200, body: "ok" }; }
     const show = SHOWS[payload.form_name];
     if (!show) return { statusCode: 200, body: "skipped" };
