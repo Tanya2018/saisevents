@@ -783,9 +783,50 @@ function viewDeals(){
 function hbMine(){const m=S.me;if(!m)return '';const xs=EXPOS_ALL.filter(x=>x.hb&&(m.expos||[]).includes(x.n)&&new Date(x.end+'T23:59:59')>=new Date());if(!xs.length)return '';
  return `<div class="card" style="margin-bottom:16px"><h2 class="h3" style="margin:0 0 4px">Hosted buyer readiness</h2><p class="muted small" style="margin:0 0 12px">Only you and the SAIS team can see this. Organisers check these points before they approve a hosted buyer. All places are subject to the organiser's approval.</p>${xs.map(x=>{const e=hbEval(m,x.n);const lab=e.status==='Ready to submit'?'Ready: SAIS will submit your application':e.status==='Not eligible'?'Not eligible for this programme':'Not ready yet';const cls=e.status==='Ready to submit'?'good':e.status==='Not eligible'?'bad':'warn';
   return `<div style="border-top:1px solid rgba(0,0,0,.08);padding:12px 0"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(x.n)}</b><span><b style="font-size:20px">${e.total}</b><span class="muted small">/100</span> <span class="pill ${cls}">${lab}</span></span></div><div style="height:8px;border-radius:9px;background:rgba(0,0,0,.08);margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:${e.total}%;background:${cls==='good'?'#1f8a4c':cls==='bad'?'#c0392b':'#d6a63c'}"></i></div>${e.status!=='Not eligible'&&e.fixes.length?`<p class="small" style="margin:6px 0 4px"><b>Still needed:</b></p><ol class="small" style="margin:0;padding-left:20px">${e.fixes.map(f=>`<li>${esc(f.charAt(0).toUpperCase()+f.slice(1))}</li>`).join('')}</ol><p class="small muted" style="margin:8px 0 0">Update your profile below, and send documents to info@saisevents.com or WhatsApp +254 722 170 385.</p>`:''}</div>`}).join('')}</div>`}
+/* "We'll be there" share card: an approved member picks one of their expos and gets a branded image to post. */
+function goExpos(){const m=S.me;if(!m||m.status!=='approved')return [];const now=new Date();return EXPOS_ALL.filter(x=>(m.expos||[]).includes(x.n)&&new Date(x.end+'T23:59:59')>=now)}
+function goingCard(){const xs=goExpos();if(!xs.length)return '';setTimeout(drawGoing,0);
+ return `<div class="card" id="goCard" style="margin-bottom:16px"><h2 class="h3" style="margin:0 0 4px">Tell your network you will be there</h2><p class="muted small" style="margin:0 0 12px">Post this card on WhatsApp Status, LinkedIn or Facebook. Buyers and suppliers who want to meet you can find you on SAIS MatchMarket.</p>
+ ${xs.length>1?`<label class="f" style="max-width:360px">Expo<select id="goExpo">${xs.map(x=>`<option>${esc(x.n)}</option>`).join('')}</select></label>`:''}
+ <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px"><canvas id="goCanvas" width="1080" height="1350" style="width:min(100%,280px);height:auto;border-radius:12px;box-shadow:0 4px 14px rgba(4,33,26,.2)"></canvas>
+ <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px"><button type="button" class="btn" data-gshare="1">Share card</button><button type="button" class="btn ghost" data-gsave="1">Download image</button><button type="button" class="btn ghost" data-gcopy="1">Copy caption</button><p class="small muted" id="goCap" style="margin:4px 0 0"></p></div></div></div>`}
+function goPick(){const xs=goExpos(),s=document.getElementById('goExpo');return xs.find(x=>s&&x.n===s.value)||xs[0]}
+function goLink(x){const o=ORG_EXPOS.find(e=>e.n===x.n);return 'https://saisevents.com/'+(o&&o.u?o.u:'market.html')}
+function goCaption(x){return `We will be at ${x.n}, ${x.d}, ${x.p}. Want to meet ${S.me.name} there? Connect with us on SAIS MatchMarket: ${goLink(x)}`}
+function goImg(src,cors){return new Promise(r=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function goWrap(c,txt,max){const w=String(txt).split(/\s+/),out=[];let l='';w.forEach(x=>{const t=l?l+' '+x:x;if(c.measureText(t).width>max&&l){out.push(l);l=x}else l=t});if(l)out.push(l);return out}
+async function drawGoing(){const cv=document.getElementById('goCanvas');if(!cv)return;const x=goPick();if(!x)return;const m=S.me,c=cv.getContext('2d'),W=1080,H=1350;
+ try{await Promise.all(['700 80px Fraunces','600 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#04211A');g.addColorStop(1,'#0B3A2C');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(217,180,73,.55)';c.lineWidth=4;c.strokeRect(40,40,W-80,H-80);
+ const sais=await goImg('/sais-events-logo-full-light.png');if(sais){const h=110,w=sais.width*h/sais.height;c.drawImage(sais,(W-w)/2,90,w,h)}
+ let y=300;const lg=m.logo_url?await goImg(m.logo_url,true):null;
+ c.textAlign='center';
+ if(lg){const s=200;c.fillStyle='#fff';c.beginPath();c.arc(W/2,y+s/2,s/2+14,0,Math.PI*2);c.fill();c.save();c.beginPath();c.arc(W/2,y+s/2,s/2,0,Math.PI*2);c.clip();const r=Math.min(s/lg.width,s/lg.height);c.drawImage(lg,W/2-lg.width*r/2,y+s/2-lg.height*r/2,lg.width*r,lg.height*r);c.restore();y+=s+70}
+ else y+=30;
+ c.fillStyle='#F6F0E2';c.font='700 56px Fraunces, Georgia, serif';goWrap(c,m.name,W-200).slice(0,2).forEach(l=>{c.fillText(l,W/2,y+50);y+=66});
+ y+=40;c.fillStyle='#D9B449';c.font='700 34px "DM Sans", Arial, sans-serif';c.fillText('WE WILL BE AT',W/2,y+30);y+=60;
+ c.fillStyle='#F6F0E2';c.font='700 84px Fraunces, Georgia, serif';goWrap(c,x.n,W-180).slice(0,2).forEach(l=>{c.fillText(l,W/2,y+80);y+=96});
+ y+=30;c.font='600 40px "DM Sans", Arial, sans-serif';c.fillStyle='#F6F0E2';c.fillText(x.d,W/2,y+40);y+=56;c.fillText(x.p,W/2,y+40);y+=90;
+ c.fillStyle='#D9B449';const bw=760,bh=96;c.beginPath();c.roundRect?c.roundRect((W-bw)/2,y,bw,bh,48):c.rect((W-bw)/2,y,bw,bh);c.fill();
+ c.fillStyle='#04211A';c.font='700 38px "DM Sans", Arial, sans-serif';c.fillText('Meet us there. Book a B2B meeting',W/2,y+60);
+ c.fillStyle='rgba(246,240,226,.85)';c.font='600 32px "DM Sans", Arial, sans-serif';c.fillText('saisevents.com  ·  SAIS MatchMarket',W/2,H-100);
+ const cap=document.getElementById('goCap');if(cap)cap.textContent=goCaption(x)}
+function goBlob(){return new Promise(r=>{try{document.getElementById('goCanvas').toBlob(b=>r(b),'image/png')}catch(e){r(null)}})}
+function goFile(){const x=goPick();return (x.n+' '+S.me.name).replace(/[^A-Za-z0-9 ]+/g,'').replace(/\s+/g,' ').trim()+'.png'}
+document.addEventListener('change',e=>{if(e.target.id==='goExpo')drawGoing()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;const x=goPick();if(!x||!(ds.gshare||ds.gsave||ds.gcopy))return;
+ const cap=goCaption(x);
+ if(ds.gcopy){try{await navigator.clipboard.writeText(cap);toast('Caption copied')}catch(err){toast('Copy did not work. Select the caption text instead.')}return}
+ const blob=await goBlob();
+ if(ds.gshare){const f=blob&&new File([blob],goFile(),{type:'image/png'});
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap});return}catch(err){if(err&&err.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(cap),'_blank','noopener');toast('Download the image too, and attach it to your post');return}
+ if(ds.gsave){if(!blob){toast('Your logo blocked the download. Try again without a logo, or take a screenshot.');return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=goFile();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+});
 function viewProfile(){
  const m=S.me;
- return hbMine()+`<div class="head"><div><span class="eyebrow">Company profile</span><h1>${esc(m.name)}</h1><p>The matchmaker reads this profile. The more precise it is, the better your matches.</p></div><span class="pill ${m.status==='approved'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='approved'?'Vetted by SAIS':m.status==='declined'?'Not approved':'Waiting for vetting'}</span></div>${profileBanner().replace(/ <button class="link" data-go="profile">Complete my profile<\/button>/,'')}${coachCard()}${profileForm(m,false)}`;
+ return hbMine()+goingCard()+`<div class="head"><div><span class="eyebrow">Company profile</span><h1>${esc(m.name)}</h1><p>The matchmaker reads this profile. The more precise it is, the better your matches.</p></div><span class="pill ${m.status==='approved'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='approved'?'Vetted by SAIS':m.status==='declined'?'Not approved':'Waiting for vetting'}</span></div>${profileBanner().replace(/ <button class="link" data-go="profile">Complete my profile<\/button>/,'')}${coachCard()}${profileForm(m,false)}`;
 }
 
 function riskPill(r){if(!r||!r.risk)return '';const c=r.risk==='low'?'good':r.risk==='high'?'bad':'warn';return ` <span class="pill ${c}">${r.risk==='high'?'Scam risk: HIGH':'Scam risk: '+esc(r.risk)}</span>`}
