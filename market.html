@@ -803,7 +803,7 @@ async function drawGoing(){const cv=document.getElementById('goCanvas');if(!cv)r
  let y=300;const lg=m.logo_url?await goImg(m.logo_url,true):null;
  c.textAlign='center';
  if(lg){const s=200;c.fillStyle='#fff';c.beginPath();c.arc(W/2,y+s/2,s/2+14,0,Math.PI*2);c.fill();c.save();c.beginPath();c.arc(W/2,y+s/2,s/2,0,Math.PI*2);c.clip();const r=Math.min(s/lg.width,s/lg.height);c.drawImage(lg,W/2-lg.width*r/2,y+s/2-lg.height*r/2,lg.width*r,lg.height*r);c.restore();y+=s+70}
- else y+=30;
+ else y+=120;
  c.fillStyle='#F6F0E2';c.font='700 56px Fraunces, Georgia, serif';goWrap(c,m.name,W-200).slice(0,2).forEach(l=>{c.fillText(l,W/2,y+50);y+=66});
  y+=40;c.fillStyle='#D9B449';c.font='700 34px "DM Sans", Arial, sans-serif';c.fillText('WE WILL BE AT',W/2,y+30);y+=60;
  c.fillStyle='#F6F0E2';c.font='700 84px Fraunces, Georgia, serif';goWrap(c,x.n,W-180).slice(0,2).forEach(l=>{c.fillText(l,W/2,y+80);y+=96});
