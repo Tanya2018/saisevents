@@ -58,7 +58,7 @@ var panel=el(`<section id="sh-panel" role="dialog" aria-label="SAIS Events help"
 <p class="sh-err" hidden></p>
 <button class="sh-go" type="submit">Send my question</button>
 </form>
-<a class="sh-wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Or chat with us on WhatsApp</a>
+<a class="sh-wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hello SAIS Events, I found you on saisevents.com and I have a question about ")}" target="_blank" rel="noopener">Or chat with us on WhatsApp</a>
 </div></div></section>`);
 document.body.appendChild(panel);document.body.appendChild(btn);
 var list=panel.querySelector('.sh-list'),search=panel.querySelector('.sh-search input'),lbl=panel.querySelector('.sh-lbl');
