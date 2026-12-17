@@ -11,7 +11,7 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'total', (select count(*) from c),
     'countries', (select count(distinct country) from c where coalesce(country,'') <> ''),
-    'top_countries', coalesce((select jsonb_agg(jsonb_build_object('c', country, 'n', n)) from (select country, count(*) n from c where coalesce(country,'') <> '' group by country order by n desc, country limit 6) t), '[]'::jsonb),
+    'top_countries', coalesce((select jsonb_agg(jsonb_build_object('c', country, 'n', n)) from (select country, count(*) n from c where coalesce(country,'') <> '' group by country order by n desc, country limit 40) t), '[]'::jsonb),
     'roles', coalesce((select jsonb_agg(jsonb_build_object('r', role, 'n', n)) from (select role, count(*) n from c where coalesce(role,'') <> '' group by role order by n desc limit 5) t), '[]'::jsonb)
   )
 $$;
