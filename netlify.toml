@@ -30,3 +30,6 @@
 
 [functions."intent-hunter"]
   schedule = "30 1-23/3 * * *"
+
+[functions."expo-alerts"]
+  schedule = "0 6 * * *"
