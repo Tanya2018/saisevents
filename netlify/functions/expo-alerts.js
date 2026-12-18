@@ -17,6 +17,27 @@ const hdr = () => ({ apikey: sk(), ...(sk().startsWith("sb_") ? {} : { Authoriza
 const rest = (p, o = {}) => fetch(`${SB}/rest/v1/${p}`, { ...o, headers: { ...hdr(), ...(o.headers || {}) } });
 async function get(p) { const r = await rest(p); if (!r.ok) throw new Error(`${p} ${r.status} ${await r.text()}`); return r.json(); }
 
+// What a member must say they want for an expo to fit. Curated by hand: generic words like
+// "packaging", "value" or "natural" alone matched the wrong companies in the first test run.
+// An expo with no list here is never alerted.
+const KEYS = {
+  "AFROPLAST 2027": ["plastic", "polymer", "resin", "injection", "extrusion", "blow mould", "blow mold", "moulding", "molding", "preform", "pet ", "hdpe", "pvc", "rubber", "recycling machine", "granulator"],
+  "AGROEXPO 2027": ["tractor", "irrigation", "greenhouse", "seed", "fertiliser", "fertilizer", "agro", "farm machinery", "farm equipment", "harvest", "livestock", "dairy", "poultry", "feed", "premix", "sprayer", "pesticide"],
+  "Advantage Healthcare India 2027": ["hospital", "medical", "clinic", "healthcare", "patient", "pharma", "diagnostic"],
+  "IE expo China 2027": ["recycling", "water treatment", "wastewater", "waste management", "shredder", "environmental", "solid waste"],
+  "ALUMINIUM CHINA 2027": ["aluminium", "aluminum", "copper", "magnesium", "extrusion", "metal recycling", "profiles"],
+  "World of Coffee Dubai 2027": ["coffee", "roast", "espresso", "barista", "green beans"],
+  "Expo West 2027": ["organic", "natural food", "health food", "supplement", "superfood", "plant based", "gluten free", "wellness"],
+  "India Mattresstech Expo 2027": ["mattress", "foam", "bedding", "spring", "quilting"],
+  "HOTELEX Shanghai 2027": ["hotel", "restaurant", "catering", "kitchen equipment", "hospitality", "bakery equipment", "baking equipment", "linen", "amenities"],
+  "Inter FoodTech 2027": ["food processing", "processing machine", "packaging machine", "filling machine", "sorting", "grading", "washing machine", "conveyor", "bakery equipment", "baking equipment"],
+  "SIAL Canada 2027": ["food and beverage", "fmcg", "supermarket", "retail", "grocery", "food service", "wholesale food"],
+  "Fi Africa 2027": ["ingredient", "flavour", "flavor", "additive", "emulsifier", "stabiliser", "stabilizer", "sweetener", "cocoa", "premix"],
+  "PFP Expo 2027": ["printing", "label", "printer", "carton", "corrugated", "packaging material", "flexible packaging"],
+  "ProPak China 2027": ["packaging machine", "packing machine", "filling machine", "processing machine", "sealing", "labelling machine", "bottling"],
+  "Cosmoprof Las Vegas 2027": ["cosmetic", "beauty", "skin care", "skincare", "hair care", "nail", "salon"],
+  "Money20/20 Europe 2027": ["fintech", "payment", "banking", "mobile money", "digital wallet", "remittance"],
+};
 // The expo list lives in market.html, so alerts always match what members see there.
 async function expos() {
   const h = await (await fetch(`${SITE}/market.html`)).text();
@@ -24,12 +45,16 @@ async function expos() {
   const org = JSON.parse(h.match(/const ORG_EXPOS=(\[.*?\])\.filter/s)[1]);
   const page = (n) => { const o = org.find((e) => e.n === n || (n === "IE expo China 2027" && e.n === "IE expo 2027")); return o ? `${SITE}/${o.u}` : `${SITE}/market.html`; };
   const soon = Date.now() + 14 * 864e5; // skip expos less than 2 weeks away
-  return all.filter((e) => new Date(e.end + "T00:00:00Z").getTime() > soon).map((e) => ({ ...e, url: page(e.n), words: words(e.s) }));
+  return all.filter((e) => new Date(e.end + "T00:00:00Z").getTime() > soon).map((e) => ({ ...e, url: page(e.n) }));
 }
 function words(s) { return [...new Set(String(s).toLowerCase().replace(/[^a-z ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.replace(/s$/, "")))]; }
 function fits(c, e) {
-  const t = ` ${[c.sells, c.wants].join(" ").toLowerCase().replace(/[^a-z ]/g, " ")} `;
-  return e.words.filter((w) => t.includes(" " + w)).slice(0, 3);
+  const k = KEYS[e.n]; if (!k) return [];
+  const norm = (s) => ` ${String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ")} `;
+  const want = norm(c.wants), sell = norm(c.sells);
+  const hw = k.filter((w) => want.includes(" " + w.trim())), hs = k.filter((w) => sell.includes(" " + w.trim()));
+  // Strong fit only: 2 different hits in what they want to buy, or 1 there that also shows in what they sell.
+  return hw.length >= 2 || (hw.length >= 1 && hs.length >= 1) ? [...new Set([...hw, ...hs])].slice(0, 3).map((w) => w.trim()) : [];
 }
 async function email(id) {
   const r = await fetch(`${SB}/auth/v1/admin/users/${id}`, { headers: hdr() });
