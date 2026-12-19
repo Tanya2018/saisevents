@@ -356,9 +356,9 @@ async function chinaBuyer(key, d) {
 <p>Dear ${esc(first)},</p>
 <p>Thank you for applying to join our buyer delegations to China in 2027. We appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
 <p>Our team will contact you on WhatsApp within 24 hours with the programme options, dates and benefits for what you are sourcing.</p>
-<p style="background:#FFF4E6;border-left:4px solid #ff8a2a;padding:12px 14px"><b>Mandatory next step:</b> registration on SAIS MatchMarket is mandatory for every buyer interested in our hosted buyer programmes. We vet every company there before we can recommend it for hosted benefits or lock in a slot. It is free and takes about 5 minutes.</p>
+<p style="background:#0E2A3D;color:#FFFFFF;border-left:5px solid #ff8a2a;border-radius:0 8px 8px 0;padding:14px 16px"><b style="color:#ffb05c">Mandatory next step:</b> registration on SAIS MatchMarket is mandatory for every buyer interested in our hosted buyer programmes. We vet every company there before we can recommend it for hosted benefits or lock in a slot. It is free and takes about 5 minutes.</p>
 <p><a href="https://saisevents.com/market.html" style="display:inline-block;background:#ff8a2a;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Create my free profile</a></p>
-<p>Approved buyers can receive free accommodation, ground transport, factory visits, meal vouchers, meetings directly with manufacturers and visa invitation letters. Benefits are subject to approval.</p>
+<p>Approved buyers can receive free accommodation, ground transport, factory visits, meal vouchers, meetings directly with manufacturers, visa invitation letters and flight refunds on selected trips. Benefits are subject to approval.</p>
 <p>Get new buyer trips and trade expo updates first by following our WhatsApp channel, Global Trade Expos Africa:</p>
 <p><a href="https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b" style="display:inline-block;background:#25D366;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Follow on WhatsApp</a></p>
 <p>See all our buyer trips and trade expos for 2027 at <a href="https://saisevents.com/#expos">saisevents.com</a>.</p>
