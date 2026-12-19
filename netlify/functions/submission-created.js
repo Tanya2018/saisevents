@@ -340,14 +340,14 @@ async function chinaBuyer(key, d) {
   const rows = [["Name", name], ["Company", company], ["Country", d.country], ["WhatsApp", d.whatsapp], ["Email", email], ["Wants to buy", wants], ["Came from", d.source]]
     .map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   await send(key, {
-    from: FROM, to: [ADMIN, "cindy@saisevents.com"], reply_to: email || ADMIN,
+    from: FROM, to: ["cindy@saisevents.com"], cc: [ADMIN], reply_to: email || "cindy@saisevents.com",
     subject: `New China buyers sign-up: ${company.slice(0, 60) || name}`,
     html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>A new buyer signed up on saisevents.com/china-buyers.</p><table>${rows}</table><p>They are saved in the prospects list. Reply on WhatsApp within 24 hours with the programme options.</p></div>`,
   });
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     const first = name.split(/\s+/)[0] || "there";
     await send(key, {
-      from: FROM, to: [email], reply_to: [ADMIN, "cindy@saisevents.com"],
+      from: FROM, to: [email], cc: [ADMIN], reply_to: ["cindy@saisevents.com", ADMIN],
       subject: "Welcome to the SAIS Events China buyer delegation",
       html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0D1411;max-width:560px">
 <p>Dear ${esc(first)},</p>
@@ -359,7 +359,7 @@ async function chinaBuyer(key, d) {
 <p>Get new buyer trips and trade expo updates first by following our WhatsApp channel, Global Trade Expos Africa:</p>
 <p><a href="https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b" style="display:inline-block;background:#25D366;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Follow on WhatsApp</a></p>
 <p>See all our buyer trips and trade expos for 2027 at <a href="https://saisevents.com/#expos">saisevents.com</a>.</p>
-<p>Warm regards,<br>Kate<br>Cindy Wambui, Head of Marketing<br>SAIS Events<br><a href="https://saisevents.com">saisevents.com</a> | info@saisevents.com | cindy@saisevents.com</p></div>`,
+<p>Warm regards,<br>Cindy<br>Head of Marketing<br>SAIS Events<br><a href="https://saisevents.com">saisevents.com</a> | cindy@saisevents.com</p></div>`,
     });
   }
 }
