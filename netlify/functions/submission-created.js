@@ -318,6 +318,32 @@ async function profileTips(key, d) {
   if (!r.ok) console.log("profile tips email failed", r.status, await r.text());
 }
 
+async function organiserApp(key, d) {
+  if (!key) return;
+  const email = String(d.email || "").trim();
+  const rows = [["Name", d.name], ["Job title", d.jobtitle], ["Company", d.company], ["Country", d.country], ["Email", d.email], ["WhatsApp", d.whatsapp], ["Event", d.event], ["Dates and city", d.when], ["Event website", d.website], ["Buyer regions", d.regions], ["Buyer categories", d.categories]]
+    .map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
+  await send(key, {
+    from: FROM, to: [ADMIN], reply_to: email || ADMIN,
+    subject: `VIP Organiser Access application: ${String(d.event || d.company || "new organiser").slice(0, 70)}`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>An organiser applied for VIP Organiser Access (USD 1,000 per event).</p><table>${rows}</table><p>Verify them first: company registration, event website and a letter on letterhead. Then send the invoice.</p></div>`,
+  });
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const first = String(d.name || "").trim().split(/\s+/)[0] || "there";
+    await send(key, {
+      from: FROM, to: [email], reply_to: ADMIN,
+      subject: "We have your VIP Organiser Access application: SAIS Events",
+      html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0D1411;max-width:560px">
+<p>Dear ${esc(first)},</p>
+<p>Thank you for applying for VIP Organiser Access for ${esc(d.event || "your event")}. We appreciate you choosing SAIS Events to bring buyers to your show.</p>
+<p>Before we market any event, we verify the organiser. Please reply to this email with:</p>
+<ol><li>Your company registration certificate</li><li>A letter on official letterhead confirming the event name, venue and dates</li><li>Your list of exhibitor categories</li></ol>
+<p>Once you are verified, we send your invoice for USD 1,000 and a short agreement, then start your buyer campaign.</p>
+<p>Warm regards,<br>Kate<br>SAIS Events<br><a href="https://saisevents.com">saisevents.com</a></p></div>`,
+    });
+  }
+}
+
 async function helpQuestion(key, d) {
   if (!key) return;
   const name = String(d.name || "").trim();
@@ -348,6 +374,7 @@ exports.handler = async (event) => {
   try {
     const key = process.env.RESEND_API_KEY;
     const payload = JSON.parse(event.body || "{}").payload || {};
+    if (payload.form_name === "vip-organiser") { await organiserApp(key, payload.data || {}); return { statusCode: 200, body: "ok" }; }
     if (payload.form_name === "help-question") { await helpQuestion(key, payload.data || {}); return { statusCode: 200, body: "ok" }; }
     if (payload.form_name === "matchmarket-signups") { await profileTips(process.env.RESEND_API_KEY, payload.data || {}); return { statusCode: 200, body: "ok" }; }
     const show = SHOWS[payload.form_name];

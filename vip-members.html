@@ -108,7 +108,13 @@
   .paysteps{margin:18px 0 0;padding-left:20px;color:var(--ink);font-size:15.5px}
   .paysteps li{margin-bottom:6px}
   #paydetails{margin-top:20px}
-  #pay,#register{scroll-margin-top:84px}
+  #pay,#register,#organisers{scroll-margin-top:84px}
+  .orgbox{background:var(--white);border:2px solid var(--gold);border-radius:16px;padding:22px}
+  @media(min-width:700px){.orgbox{padding:30px}}
+  .orgprice{font-size:30px;font-weight:800;color:var(--green);line-height:1;margin:6px 0 4px}
+  .orgprice small{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:6px}
+  .orgform{margin-top:22px;border-top:1px solid #EAD9A6;padding-top:20px}
+  .orglink{display:inline-block;margin-top:10px;color:#F0D28A;font-weight:700}
   .paywarn{background:#FBF3DC;border:1px solid #EAD9A6;border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;font-size:14.5px;margin-top:14px;color:var(--ink)}
   footer{background:var(--green);color:#C9D6CF;padding:30px 0 34px;font-size:15px}
   footer a{color:#F0D28A;text-decoration:none}
@@ -138,6 +144,7 @@
     </ul>
     <a class="btn btn-gold" href="#register">Apply for VIP membership</a> <a class="btn btn-ghost" href="#pay">Pay now</a>
     <p style="margin:14px 0 0;font-size:15px"><a href="terms.html#vip" target="_blank" rel="noopener" style="color:#F0D28A">Terms and conditions</a></p>
+    <a class="orglink" href="#organisers">Event organiser? See VIP Organiser Access</a>
   </div>
 </section>
 
@@ -158,6 +165,53 @@
       <li><b>First to hear about new expos.</b> New hosted buyer places go to members before anyone else.</li>
     </ul>
     <div class="note"><b>Places on every delegation are limited.</b> Members are recommended first. Companies that wait usually find the hosted buyer places already gone.</div>
+  </div>
+</section>
+
+<section class="tint" id="organisers">
+  <div class="wrap">
+    <h2>VIP Organiser Access</h2>
+    <p class="sub">For expo and event organisers with no hosted buyer incentives who want to reach our buyers directly. Your event goes in front of vetted importers, distributors and wholesalers across Africa and the Middle East.</p>
+    <div class="orgbox">
+      <span class="flag" style="background:#FBF3DC;color:var(--green)">One event campaign</span>
+      <div class="orgprice">USD 1,000<small>Paid once per event. Buyers database access for 12 months</small></div>
+      <ul class="list vip">
+        <li><b>Buyers database access.</b> Open the VIP section of SAIS MatchMarket and see vetted buyer profiles with contacts, what they buy, their volumes and countries.</li>
+        <li><b>Verified organiser profile.</b> Your event listed on SAIS MatchMarket with a verified badge, so buyers know it is real.</li>
+        <li><b>Matched buyer alerts.</b> We email your event to MatchMarket buyers whose products fit your categories.</li>
+        <li><b>Promotion across our channels.</b> Your event shared on our WhatsApp channel and business communities of over 3,000 professionals.</li>
+        <li><b>Dedicated registration link.</b> A tracked link, so you see every buyer who registers through us.</li>
+        <li><b>Vetted buyer shortlist.</b> We shortlist buyers for your categories and target countries, and help set up B2B meetings with your exhibitors.</li>
+        <li><b>One on one pitching.</b> Our team and regional coordinators pitch your event to qualified buyers in our network.</li>
+        <li><b>Buyer report.</b> A full list of the buyers we brought, sent to you when registration closes.</li>
+      </ul>
+      <div class="note"><b>Verification first.</b> Before we market any event, we verify the organiser: company registration, official event website and a letter on letterhead confirming the event. Once you are verified, we send your invoice and sign a short agreement. Buyers decide for themselves to attend and cover their own travel. Buyer contacts are for inviting buyers to your event only, never for resale. <a href="terms.html#vip" target="_blank" rel="noopener">Terms and conditions</a></div>
+
+      <div class="orgform">
+        <h3 style="margin:0 0 6px">Apply for VIP Organiser Access</h3>
+        <p class="sub" style="margin-bottom:14px">Tell us about your event. We reply on email or WhatsApp within 24 hours.</p>
+        <form id="orgForm" name="vip-organiser" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="vip-organiser">
+          <p class="hp" aria-hidden="true"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="new-password"></label></p>
+          <div class="grid2">
+            <div class="field"><label for="o_name">Full name</label><input type="text" id="o_name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="o_jobtitle">Job title</label><input type="text" id="o_jobtitle" name="jobtitle" autocomplete="organization-title" required></div>
+            <div class="field"><label for="o_company">Organising company</label><input type="text" id="o_company" name="company" autocomplete="organization" required></div>
+            <div class="field"><label for="o_country">Country</label><input type="text" id="o_country" name="country" autocomplete="country-name" required></div>
+            <div class="field"><label for="o_email">Official company email</label><input type="email" id="o_email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="o_whatsapp">WhatsApp number</label><input type="tel" id="o_whatsapp" name="whatsapp" autocomplete="tel" placeholder="+971 5X XXX XXXX" required></div>
+            <div class="field"><label for="o_event">Event name</label><input type="text" id="o_event" name="event" required></div>
+            <div class="field"><label for="o_when">Event dates and city</label><input type="text" id="o_when" name="when" placeholder="For example: 10 to 12 Feb 2027, New Delhi" required></div>
+            <div class="field"><label for="o_site">Event website</label><input type="text" id="o_site" name="website" placeholder="yourevent.com" required></div>
+            <div class="field"><label for="o_regions">Buyer countries or regions you want</label><input type="text" id="o_regions" name="regions" placeholder="For example: East Africa, Gulf" required></div>
+          </div>
+          <div class="field"><label for="o_cats">Buyer categories you want</label><textarea id="o_cats" name="categories" rows="3" placeholder="For example: rice importers, spice distributors, supermarket buyers" required></textarea></div>
+          <p id="orgErr" class="err" role="alert" style="color:#A33;font-weight:600"></p>
+          <button class="btn btn-gold" id="orgBtn" type="submit">Send application</button>
+        </form>
+        <div id="orgThanks" hidden><h3>Thank you. We have your application.</h3><p id="orgThanksText">Our team will reply on email or WhatsApp within 24 hours with the verification steps.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -423,6 +477,25 @@
     fetch("/", {method:"POST", body: body})
       .then(function(r){ done(r.ok); })
       .catch(function(){ done(false); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var f = document.getElementById("orgForm"); if (!f) return;
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = document.getElementById("orgErr"); err.textContent = "";
+    var bad = null;
+    Array.prototype.forEach.call(f.querySelectorAll("[required]"), function(el){ if (!bad && !el.value.trim()) bad = el; });
+    if (!bad && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements["email"].value.trim())) bad = f.elements["email"];
+    if (bad) { err.textContent = "Please fill in every field, with a valid email."; bad.focus(); return; }
+    var b = document.getElementById("orgBtn"); b.disabled = true; b.textContent = "Sending...";
+    function done(ok){ f.hidden = true; var t = document.getElementById("orgThanks"); t.hidden = false;
+      if (!ok) document.getElementById("orgThanksText").textContent = "We could not send your details. Please email info@saisevents.com.";
+      t.scrollIntoView({behavior:"smooth", block:"center"}); }
+    fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){ done(r.ok); }).catch(function(){ done(false); });
   });
 })();
 </script>
