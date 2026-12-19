@@ -339,10 +339,13 @@ async function chinaBuyer(key, d) {
   if (!key) return;
   const rows = [["Name", name], ["Company", company], ["Country", d.country], ["WhatsApp", d.whatsapp], ["Email", email], ["Wants to buy", wants], ["Came from", d.source]]
     .map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
+  const waNum = pick("whatsapp", 40).replace(/\D/g, "");
+  const waText = `Hello ${name.split(/\s+/)[0] || ""}, this is Cindy from SAIS Events. Thank you for applying to join our buyer delegations to China in 2027.\n\nYour next step is mandatory: register your company on SAIS MatchMarket. Every buyer interested in our hosted buyer programmes must be registered and vetted there before we can recommend them or lock in a slot. It is free and takes about 5 minutes:\nhttps://saisevents.com/market.html\n\nOnce you are registered, I will share the trip options, dates and benefits for what you are sourcing.\n\nFollow our WhatsApp channel for new trips: https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b`;
+  const waLink = waNum.length >= 8 ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : "";
   await send(key, {
     from: FROM, to: ["cindy@saisevents.com"], cc: [ADMIN], reply_to: email || "cindy@saisevents.com",
     subject: `New China buyers sign-up: ${company.slice(0, 60) || name}`,
-    html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>A new buyer signed up on saisevents.com/china-buyers.</p><table>${rows}</table><p>They are saved in the prospects list. Reply on WhatsApp within 24 hours with the programme options.</p></div>`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p>A new buyer signed up on saisevents.com/china-buyers.</p><table>${rows}</table><p>They are saved in the prospects list. Send the WhatsApp welcome within 24 hours.</p>${waLink ? `<p><a href="${waLink}" style="display:inline-block;background:#25D366;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Send WhatsApp welcome</a></p><p style="color:#46524D;font-size:13px">Tap the button on your phone. WhatsApp opens with the welcome message ready. Check it and press send.</p>` : "<p>No valid WhatsApp number was given.</p>"}</div>`,
   });
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     const first = name.split(/\s+/)[0] || "there";
@@ -353,7 +356,7 @@ async function chinaBuyer(key, d) {
 <p>Dear ${esc(first)},</p>
 <p>Thank you for applying to join our buyer delegations to China in 2027. We appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
 <p>Our team will contact you on WhatsApp within 24 hours with the programme options, dates and benefits for what you are sourcing.</p>
-<p><b>Your next step:</b> create your free company profile on SAIS MatchMarket. Every buyer is vetted there before we lock in their slot.</p>
+<p style="background:#FFF4E6;border-left:4px solid #ff8a2a;padding:12px 14px"><b>Mandatory next step:</b> registration on SAIS MatchMarket is mandatory for every buyer interested in our hosted buyer programmes. We vet every company there before we can recommend it for hosted benefits or lock in a slot. It is free and takes about 5 minutes.</p>
 <p><a href="https://saisevents.com/market.html" style="display:inline-block;background:#ff8a2a;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Create my free profile</a></p>
 <p>Approved buyers can receive free accommodation, ground transport, factory visits, meal vouchers, meetings directly with manufacturers and visa invitation letters. Benefits are subject to approval.</p>
 <p>Get new buyer trips and trade expo updates first by following our WhatsApp channel, Global Trade Expos Africa:</p>
