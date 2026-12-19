@@ -8,7 +8,7 @@
 <meta name="description" content="Join the SAIS Events buyer delegation to Guangzhou, March 2027. Free accommodation, ground transport, factory visits and meetings directly with manufacturers, for approved buyers from Africa and the Middle East.">
 <link rel="icon" href="sais-globe-icon.png">
 <meta property="og:title" content="Source direct from China's factories">
-<meta property="og:description" content="Buyer delegation to Guangzhou, March 2027. Free accommodation, transport, factory visits and meetings with manufacturers for approved buyers.">
+<meta property="og:description" content="Buyer trips to Guangzhou and Shanghai, March to July 2027. Free accommodation, transport, factory visits and meetings with manufacturers for approved buyers.">
 <meta property="og:image" content="https://saisevents.com/china-buyers-trip-2027.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +30,15 @@
   .ben{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
   .ben li{background:rgba(255,255,255,.08);border-left:5px solid var(--orange);border-radius:0 10px 10px 0;padding:13px 14px;font-weight:800;font-size:15px}
   .ben li.w{grid-column:1/-1}
+  .ben li.hot{border-left-color:var(--teal);color:var(--teal)}
   .extra{margin:14px 0 0;background:rgba(63,217,226,.10);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--soft);font-weight:600} .extra b{color:var(--teal)}
   .lab{font-weight:800;font-size:13px;letter-spacing:2.5px;color:var(--orange2);margin:24px 0 10px}
+  .trips{display:grid;gap:10px}
+  .trip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .trip b{display:block;font-size:16px;font-weight:900;color:var(--orange2)}
+  .trip span{display:block;font-size:13.5px;color:var(--soft);margin-top:3px}
+  .trip em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:6px}
+  .trip.hot{border-color:rgba(63,217,226,.6)} .trip.hot b{color:var(--teal)}
   .cats{display:flex;flex-wrap:wrap;gap:8px}
   .cats span{border:1.5px solid rgba(63,217,226,.5);border-radius:30px;padding:7px 13px;font-weight:700;font-size:13.5px;color:#e8f1f5}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
@@ -66,17 +73,25 @@
     <section>
       <span class="tag">BUYER DELEGATION</span>
       <h1>Source direct from China's factories</h1>
-      <p class="sub">Guangzhou, <span>March 2027</span></p>
+      <p class="sub">Guangzhou and Shanghai, <span>March to July 2027</span></p>
       <a class="btn jump" href="#apply">Apply free</a>
       <ul class="ben">
         <li>Free accommodation</li><li>Free ground transport</li>
         <li>Free factory visits</li><li>Meal vouchers</li>
         <li class="w">Free pre-arranged meetings directly with manufacturers</li>
         <li class="w">Visa invitation letters</li>
+        <li class="w hot">Flight reimbursement on selected Shanghai trips</li>
       </ul>
       <p class="extra"><b>At extra fee:</b> visa processing, discounted flights, extra hotel nights and local support</p>
+      <p class="lab">CHOOSE YOUR TRIP</p>
+      <div class="trips">
+        <div class="trip"><b>Guangzhou, March 2027</b><span>Printing, labels, packaging, food machinery, building materials, beauty, health, retail and coffee shop buyers</span><em>Free accommodation, ground transport, factory visits, meal vouchers, meetings with manufacturers</em></div>
+        <div class="trip"><b>Shanghai, April 2027</b><span>Water treatment, recycling, waste and environmental technology buyers</span><em>Free hotel with breakfast, transport, factory visits</em></div>
+        <div class="trip hot"><b>Shanghai, May 2027</b><span>Tour operators, travel agents, MICE and corporate travel buyers</span><em>Flight reimbursement, 4 or 5 star hotel, airport transfer, pre-arranged meetings</em></div>
+        <div class="trip"><b>Shanghai, July 2027</b><span>Aluminium, metals, windows, doors and construction buyers</span><em>Hotel with breakfast, shuttle, lunch vouchers, airport pickup for groups, B2B matchmaking</em></div>
+      </div>
       <p class="lab">WE ARE LOOKING FOR BUYERS OF</p>
-      <div class="cats"><span>Printing machines</span><span>Labels</span><span>Packaging and packaging machines</span><span>Food processing machines</span><span>Windows, doors and facades</span><span>Building materials</span><span>Beauty and cosmetics</span><span>Health and nutrition products</span><span>Vending and retail equipment</span><span>Coffee shop supplies</span></div>
+      <div class="cats"><span>Printing machines</span><span>Labels</span><span>Packaging and packaging machines</span><span>Food processing machines</span><span>Windows, doors and facades</span><span>Building materials</span><span>Beauty and cosmetics</span><span>Health and nutrition products</span><span>Vending and retail equipment</span><span>Coffee shop supplies</span><span>Water treatment and recycling</span><span>Travel and tourism</span><span>Aluminium and metals</span></div>
     </section>
     <section class="card" id="apply">
       <form id="cbForm" name="china-buyers" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -89,11 +104,10 @@
         <div class="f"><label for="cb_company">Company name</label><input id="cb_company" name="company" autocomplete="organization" required></div>
         <div class="two">
           <div class="f"><label for="cb_country">Country</label><select id="cb_country" name="country" required><option value="">Choose</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>South Sudan</option><option>Somalia</option><option>Burundi</option><option>DR Congo</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Malawi</option><option>Botswana</option><option>Namibia</option><option>Angola</option><option>Nigeria</option><option>Ghana</option><option>Côte d'Ivoire</option><option>Senegal</option><option>Cameroon</option><option>Egypt</option><option>Morocco</option><option>Algeria</option><option>Tunisia</option><option>Libya</option><option>Sudan</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Oman</option><option>Qatar</option><option>Kuwait</option><option>Bahrain</option><option>Jordan</option><option>Iraq</option><option>Lebanon</option><option>Yemen</option><option>Other</option></select></div>
-        <div class="f" id="cbOtherBox" hidden><label for="cb_other">What are you sourcing from China?</label><textarea id="cb_other" name="buy_other" rows="3" placeholder="For example: solar panels, car spare parts, furniture"></textarea></div>
           <div class="f"><label for="cb_whatsapp">WhatsApp number</label><input id="cb_whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="With country code" required></div>
         </div>
         <div class="f"><label for="cb_email">Email address</label><input id="cb_email" name="email" type="email" autocomplete="email" required></div>
-        <div class="f"><label for="cb_buy">What do you want to buy?</label><select id="cb_buy" name="buy" required><option value="">Choose one</option><option>Printing and packaging</option><option>Food processing machines</option><option>Windows, doors and building materials</option><option>Beauty, health and nutrition</option><option>Vending, retail and coffee shop supplies</option><option>Other</option></select></div>
+        <div class="f"><label for="cb_buy">What do you want to buy?</label><select id="cb_buy" name="buy" required><option value="">Choose one</option><option>Printing and packaging</option><option>Food processing machines</option><option>Windows, doors and building materials</option><option>Beauty, health and nutrition</option><option>Vending, retail and coffee shop supplies</option><option>Water treatment, recycling and waste</option><option>Travel, tourism and MICE</option><option>Aluminium, metals and windows</option><option>Other</option></select></div>
         <div class="f" id="cbOtherBox" hidden><label for="cb_other">What are you sourcing from China?</label><textarea id="cb_other" name="buy_other" rows="3" placeholder="For example: solar panels, car spare parts, furniture"></textarea></div>
         <label class="chk"><input type="checkbox" id="cb_ok" name="consent" value="yes"> I am a buyer or importer, and I agree to SAIS Events contacting me on WhatsApp and email about this trip.</label>
         <p class="err" id="cbErr" role="alert"></p>
@@ -107,6 +121,8 @@
         <a href="market.html">Create my free profile</a>
         <p style="margin-top:22px">Get new buyer trips and trade expo updates first. Follow our WhatsApp channel, Global Trade Expos Africa.</p>
         <a href="https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b" target="_blank" rel="noopener" style="background:#25D366;color:#07131f">Follow on WhatsApp</a>
+        <p style="margin-top:22px">See all our buyer trips and trade expos for 2027 on our website.</p>
+        <a href="index.html#expos" style="background:transparent;color:var(--orange2);border:2px solid var(--orange2)">Visit saisevents.com</a>
       </div>
     </section>
   </div>

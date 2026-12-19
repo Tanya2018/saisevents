@@ -351,13 +351,14 @@ async function chinaBuyer(key, d) {
       subject: "Welcome to the SAIS Events China buyer delegation",
       html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0D1411;max-width:560px">
 <p>Dear ${esc(first)},</p>
-<p>Thank you for applying to join our buyer delegation to Guangzhou in March 2027. We appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
+<p>Thank you for applying to join our buyer delegations to China in 2027. We appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
 <p>Our team will contact you on WhatsApp within 24 hours with the programme options, dates and benefits for what you are sourcing.</p>
 <p><b>Your next step:</b> create your free company profile on SAIS MatchMarket. Every buyer is vetted there before we lock in their slot.</p>
 <p><a href="https://saisevents.com/market.html" style="display:inline-block;background:#ff8a2a;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Create my free profile</a></p>
 <p>Approved buyers can receive free accommodation, ground transport, factory visits, meal vouchers, meetings directly with manufacturers and visa invitation letters. Benefits are subject to approval.</p>
 <p>Get new buyer trips and trade expo updates first by following our WhatsApp channel, Global Trade Expos Africa:</p>
 <p><a href="https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b" style="display:inline-block;background:#25D366;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Follow on WhatsApp</a></p>
+<p>See all our buyer trips and trade expos for 2027 at <a href="https://saisevents.com/#expos">saisevents.com</a>.</p>
 <p>Warm regards,<br>Kate<br>SAIS Events<br><a href="https://saisevents.com">saisevents.com</a></p></div>`,
     });
   }
