@@ -158,7 +158,9 @@ exports.handler = async () => {
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.RESEND_API_KEY) return { statusCode: 200, body: "missing keys" };
   try {
     // Up to 10 leads a day, shared fairly between campaigns (best score first within each)
-    const pool = await sbGet("leads?select=*&status=eq.new&digest_sent_at=is.null&analyst_pass=is.true&order=score.desc.nullslast,created_at.asc&limit=200");
+    // Closed or finished campaigns get no more calls or emails.
+    const shut = new Set((await sbGet("campaigns?select=name&status=in.(closed,done)").catch(() => [])).map((c) => c.name));
+    const pool = (await sbGet("leads?select=*&status=eq.new&digest_sent_at=is.null&analyst_pass=is.true&order=score.desc.nullslast,created_at.asc&limit=200")).filter((l) => !shut.has(l.expo));
     if (!pool.length) return { statusCode: 200, body: "no new leads" };
     // Buyers with a public buying signal go first, then by score
     pool.sort((x, y) => (y.buying_signal ? 1 : 0) - (x.buying_signal ? 1 : 0) || (y.score || 0) - (x.score || 0));

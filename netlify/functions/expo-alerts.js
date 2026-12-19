@@ -45,7 +45,9 @@ async function expos() {
   const org = JSON.parse(h.match(/const ORG_EXPOS=(\[.*?\])\.filter/s)[1]);
   const page = (n) => { const o = org.find((e) => e.n === n || (n === "IE expo China 2027" && e.n === "IE expo 2027")); return o ? `${SITE}/${o.u}` : `${SITE}/market.html`; };
   const soon = Date.now() + 14 * 864e5; // skip expos less than 2 weeks away
-  return all.filter((e) => new Date(e.end + "T00:00:00Z").getTime() > soon).map((e) => ({ ...e, url: page(e.n) }));
+  // Campaigns marked closed or done in the campaigns table are never alerted.
+  const shut = new Set((await get("campaigns?select=name&status=in.(closed,done)").catch(() => [])).map((c) => c.name));
+  return all.filter((e) => !shut.has(e.n) && new Date(e.end + "T00:00:00Z").getTime() > soon).map((e) => ({ ...e, url: page(e.n) }));
 }
 function words(s) { return [...new Set(String(s).toLowerCase().replace(/[^a-z ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.replace(/s$/, "")))]; }
 function fits(c, e) {
