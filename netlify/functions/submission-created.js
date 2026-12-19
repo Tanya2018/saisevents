@@ -321,13 +321,14 @@ async function profileTips(key, d) {
 async function chinaBuyer(key, d) {
   const pick = (k, n = 200) => String(d[k] == null ? "" : d[k]).trim().slice(0, n);
   const company = pick("company", 160), email = pick("email", 160), name = pick("name", 120);
+  const wants = pick("buy", 120) === "Other" && pick("buy_other", 500) ? "Other: " + pick("buy_other", 500) : pick("buy", 120);
   const sk = process.env.SUPABASE_SERVICE_ROLE_KEY;
   // Save into the prospects list (leads). The welcome email below counts as the invite, so the MatchMarket reminder follows automatically.
   if (sk && company) {
     const nk = company.toLowerCase().replace(/\b(ltd|limited|plc|co|company|group|industries|industry|products|enterprises|international|the)\b/g, "").replace(/[^a-z0-9]/g, "") || ("ad" + Date.now());
-    const row = { name: company, name_key: nk, country: pick("country", 80), sector: pick("buy", 120), expo: "China Buyers Trip March 2027",
+    const row = { name: company, name_key: nk, country: pick("country", 80), sector: wants.slice(0, 200), expo: "China Buyers Trip March 2027",
       email, whatsapp: pick("whatsapp", 40), phone: pick("whatsapp", 40), source_url: "saisevents.com/china-buyers (" + pick("source", 60) + ")",
-      analyst_note: `Ad sign-up. Contact: ${name}. Wants: ${pick("buy", 120)}.`, status: "new", invite_sent_at: new Date().toISOString() };
+      analyst_note: `Ad sign-up. Contact: ${name}. Wants: ${wants}.`, status: "new", invite_sent_at: new Date().toISOString() };
     const r = await fetch("https://hbobppslyikleonzvzxp.supabase.co/rest/v1/leads?on_conflict=name_key", {
       method: "POST",
       headers: { apikey: sk, ...(sk.startsWith("sb_") ? {} : { Authorization: `Bearer ${sk}` }), "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
@@ -336,7 +337,7 @@ async function chinaBuyer(key, d) {
     if (!r.ok) console.log("china buyer save failed", r.status, (await r.text()).slice(0, 300));
   }
   if (!key) return;
-  const rows = [["Name", name], ["Company", company], ["Country", d.country], ["WhatsApp", d.whatsapp], ["Email", email], ["Wants to buy", d.buy], ["Came from", d.source]]
+  const rows = [["Name", name], ["Company", company], ["Country", d.country], ["WhatsApp", d.whatsapp], ["Email", email], ["Wants to buy", wants], ["Came from", d.source]]
     .map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#46524D;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   await send(key, {
     from: FROM, to: [ADMIN], reply_to: email || ADMIN,
@@ -351,7 +352,7 @@ async function chinaBuyer(key, d) {
       html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0D1411;max-width:560px">
 <p>Dear ${esc(first)},</p>
 <p>Thank you for applying to join our buyer delegation to Guangzhou in March 2027. We appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
-<p>Our team will contact you on WhatsApp within 24 hours with the programme options, dates and benefits for ${esc(d.buy || "your sector")}.</p>
+<p>Our team will contact you on WhatsApp within 24 hours with the programme options, dates and benefits for what you are sourcing.</p>
 <p><b>Your next step:</b> create your free company profile on SAIS MatchMarket. Every buyer is vetted there before we lock in their slot.</p>
 <p><a href="https://saisevents.com/market.html" style="display:inline-block;background:#ff8a2a;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Create my free profile</a></p>
 <p>Approved buyers can receive free accommodation, ground transport, factory visits, meal vouchers, meetings directly with manufacturers and visa invitation letters. Benefits are subject to approval.</p>
