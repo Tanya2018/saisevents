@@ -352,17 +352,60 @@ async function chinaBuyer(key, d) {
     await send(key, {
       from: FROM, to: [email], cc: [ADMIN], reply_to: ["cindy@saisevents.com", ADMIN],
       subject: "Welcome to the SAIS Events China buyer delegation",
-      html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0D1411;max-width:560px">
-<p>Dear ${esc(first)},</p>
-<p>Thank you for applying to join our buyer delegations to China in 2027. We appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
-<p>Our team will contact you on WhatsApp within 24 hours with the programme options, dates and benefits for what you are sourcing.</p>
-<p style="background:#0E2A3D;color:#FFFFFF;border-left:5px solid #ff8a2a;border-radius:0 8px 8px 0;padding:14px 16px"><b style="color:#ffb05c">Mandatory next step:</b> registration on SAIS MatchMarket is mandatory for every buyer interested in our hosted buyer programmes. We vet every company there before we can recommend it for hosted benefits or lock in a slot. It is free and takes about 5 minutes.</p>
-<p><a href="https://saisevents.com/market.html" style="display:inline-block;background:#ff8a2a;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Create my free profile</a></p>
-<p>Approved buyers can receive free accommodation, ground transport, factory visits, meal vouchers, meetings directly with manufacturers, visa invitation letters and flight refunds on selected trips. Benefits are subject to approval.</p>
-<p>Get new buyer trips and trade expo updates first by following our WhatsApp channel, Global Trade Expos Africa:</p>
-<p><a href="https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b" style="display:inline-block;background:#25D366;color:#07131f;font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:8px">Follow on WhatsApp</a></p>
-<p>See all our buyer trips and trade expos for 2027 at <a href="https://saisevents.com/#expos">saisevents.com</a>.</p>
-<p>Warm regards,<br>Cindy<br>Head of Marketing<br>SAIS Events<br><a href="https://saisevents.com">saisevents.com</a> | cindy@saisevents.com</p></div>`,
+      html: `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#F6F0E2">
+<div style="display:none;max-height:0;overflow:hidden">Your next step: register on SAIS MatchMarket. Free accommodation, factory visits and meetings with manufacturers await approved buyers.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F0E2"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E8DDBF">
+<tr><td align="center" style="background:#04211A;padding:34px 24px 26px">
+<img src="https://saisevents.com/sais-events-logo-full-light.png" width="190" alt="SAIS Events" style="display:block;width:190px;max-width:70%;height:auto;border:0">
+<div style="width:64px;height:2px;background:#D9B449;margin:22px auto 18px;line-height:2px;font-size:0">&nbsp;</div>
+<div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:3px;color:#D9B449;text-transform:uppercase">Buyer delegations to China, 2027</div>
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;color:#FFFFFF;margin-top:12px">Welcome to the delegation</div>
+</td></tr>
+<tr><td style="padding:34px 34px 8px;font-family:Arial,sans-serif;font-size:16px;line-height:1.7;color:#1C2A24">
+<p style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#04211A">Dear ${esc(first)},</p>
+<p style="margin:0 0 16px">Thank you for applying to join our buyer delegations to China in 2027. We truly appreciate your interest in sourcing direct from China's factories with SAIS Events.</p>
+<p style="margin:0 0 4px">Our team will contact you on WhatsApp within 24 hours with the trip options, dates and benefits for what you are sourcing.</p>
+</td></tr>
+<tr><td style="padding:18px 34px 6px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A2F24;border-radius:12px;border-left:4px solid #D9B449"><tr><td style="padding:22px 22px;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;color:#E9EFE9">
+<div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2.5px;color:#D9B449;text-transform:uppercase;margin-bottom:8px">Mandatory next step</div>
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#FFFFFF;margin-bottom:10px">Register on SAIS MatchMarket</div>
+Registration on SAIS MatchMarket is mandatory for every buyer interested in our hosted buyer programmes. We vet every company there before we can recommend it for hosted benefits or lock in a slot. It is free and takes about 5 minutes.
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr><td style="background:#D9B449;border-radius:8px"><a href="https://saisevents.com/market.html" style="display:inline-block;padding:14px 26px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.5px;color:#04211A;text-decoration:none">Create my free profile</a></td></tr></table>
+</td></tr></table>
+</td></tr>
+<tr><td style="padding:30px 34px 6px">
+<div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2.5px;color:#7A6320;text-transform:uppercase;margin-bottom:4px">What approved buyers can receive</div>
+<div style="width:40px;height:2px;background:#D9B449;line-height:2px;font-size:0;margin-bottom:10px">&nbsp;</div>
+</td></tr>
+<tr><td style="padding:0 28px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Free accommodation</td></tr></table></td><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Free ground transport</td></tr></table></td></tr><tr><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Free factory visits</td></tr></table></td><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Meal vouchers</td></tr></table></td></tr><tr><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Meetings directly with manufacturers</td></tr></table></td><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Visa invitation letters</td></tr></table></td></tr><tr><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; Flight refunds on selected trips</td></tr></table></td><td width="50%" valign="top" style="padding:6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #E8DDBF;border-radius:10px"><tr><td style="padding:14px 14px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#04211A;line-height:1.35"><span style="color:#D9B449;font-size:13px">&#9670;</span>&nbsp; VIP lounge access</td></tr></table></td></tr></table>
+<p style="margin:10px 6px 0;font-family:Arial,sans-serif;font-size:12.5px;color:#6B7570">Benefits are subject to approval.</p>
+</td></tr>
+<tr><td style="padding:30px 34px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E8DDBF"><tr><td style="padding-top:24px;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;color:#1C2A24">
+Get new buyer trips and trade expo updates first. Follow our WhatsApp channel, <b style="color:#04211A">Global Trade Expos Africa</b>.
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0 6px"><tr>
+<td style="background:#04211A;border-radius:8px;border:1px solid #D9B449"><a href="https://whatsapp.com/channel/0029VbB97FCISTkRZscbs42b" style="display:inline-block;padding:13px 22px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#D9B449;text-decoration:none">Follow on WhatsApp</a></td>
+<td width="10" style="font-size:0">&nbsp;</td>
+<td style="border-radius:8px;border:1px solid #7A6320"><a href="https://saisevents.com/#expos" style="display:inline-block;padding:13px 22px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#04211A;text-decoration:none">Visit saisevents.com</a></td>
+</tr></table>
+</td></tr></table>
+</td></tr>
+<tr><td style="padding:22px 34px 34px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1C2A24">
+Warm regards,<br>
+<span style="font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#04211A">Cindy</span><br>
+<span style="color:#7A6320;font-size:13px;letter-spacing:1px;text-transform:uppercase">Head of Marketing, SAIS Events</span>
+</td></tr>
+<tr><td align="center" style="background:#04211A;padding:22px 24px;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.7;color:#BFCBC4">
+<span style="color:#D9B449;letter-spacing:2px;text-transform:uppercase;font-size:11px">MICE, International Trade and Business Events</span><br>
+<a href="https://saisevents.com" style="color:#FFFFFF;text-decoration:none">saisevents.com</a> &nbsp;<span style="color:#D9B449">|</span>&nbsp; <a href="mailto:cindy@saisevents.com" style="color:#FFFFFF;text-decoration:none">cindy@saisevents.com</a>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`,
     });
   }
 }
