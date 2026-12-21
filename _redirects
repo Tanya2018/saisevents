@@ -6,6 +6,11 @@
 /google  https://share.google/6xV3ntUeaj8woGdCS  302
 /group  https://www.facebook.com/groups/saiseventstradenetwork  302
 /china  /china-buyers  302
+# Affiliate and coordinator short links (any username works)
+/v/:code  /vip-members.html?ref=:code  302
+/c/:code  /china-buyers?ref=:code  302
+/join/:team  /affiliates.html?team=:team  302
+
 /mm  /market.html  302
 /foodafrica  /market.html?expo=Food%20Africa%202026  301
 /foodafrica/  /market.html?expo=Food%20Africa%202026  301
