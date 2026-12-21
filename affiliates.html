@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>VIP Affiliate Dashboard | SAIS Events</title>
+<link rel="icon" href="sais-globe-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#04211A;--green2:#0B3A2E;--gold:#d6a63c;--gold-ink:#7A5A0E;--cream:#F7F2E6;--soft:#F1ECDD;--ink:#0D1411;--muted:#46524D;--line:#E2D8BF;--white:#FFFDF8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header{background:var(--green);padding:12px 0;border-bottom:1px solid rgba(214,166,60,.35)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:40px;display:block}
+header a.join{background:var(--gold);color:var(--green);font-weight:700;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.hero{background:var(--green);color:#fff;padding:34px 0 70px}
+.eyebrow{display:inline-block;border:1px solid rgba(214,166,60,.6);color:#F0D28A;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:32px;line-height:1.15;margin:16px 0 8px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#DCE7E1;margin:0;max-width:620px}
+.updated{font-size:13px;color:#BFD0C7;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-44px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:0 6px 20px rgba(4,33,26,.07)}
+.kpi b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi span{display:block;font-family:"Fraunces",Georgia,serif;font-size:34px;line-height:1.15;color:var(--green);margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi.hl{background:var(--green);border-color:var(--green)}
+.kpi.hl b{color:#BFD0C7}.kpi.hl span{color:var(--gold)}
+@media(min-width:760px){h1{font-size:44px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+section{margin:34px 0}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:24px;color:var(--green);margin:0 0 4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) 64px 84px;align-items:center;gap:8px;padding:13px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.head{background:var(--green);color:#F0D28A;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 16px}
+.rank{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--green)}
+.row:nth-child(2) .rank{background:var(--gold);color:var(--green)}
+.who{min-width:0}.who strong{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.num.sales{text-align:center}
+.empty{padding:22px 16px;color:var(--muted);text-align:center}
+.chart{padding:20px 16px 12px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;max-width:56px;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px;transition:height .6s ease}
+.bar em{font-style:normal;font-weight:700;font-size:13px;color:var(--green);margin-bottom:4px}
+.labels{display:flex;gap:10px;margin-top:8px}.labels div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.rules{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:760px){.rules{grid-template-columns:repeat(3,1fr)}}
+.rule{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px;font-size:14.5px}
+.rule b{display:block;color:var(--green);margin-bottom:2px}
+.note{background:#FFF5D9;border:1px solid #EBD38E;color:var(--gold-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:14px}
+footer{background:var(--green);color:#BFD0C7;font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom));margin-top:40px}
+footer a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://saisevents.com"><img src="sais-events-logo-full-light.png" alt="SAIS Events"></a><a class="join" href="vip-members.html">VIP membership</a></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="eyebrow">VIP Affiliate Programme</span>
+<h1>Team results, <em>live</em></h1>
+<p>VIP members sold by the West Africa team, and the commission each affiliate has earned. Updates by itself as sales are confirmed.</p>
+<div class="updated" id="updated">Loading the latest numbers...</div>
+</div></div>
+
+<main class="wrap">
+<div class="kpis">
+<div class="kpi hl"><b>VIP sold this month</b><span id="k-month">-</span></div>
+<div class="kpi"><b>VIP sold all time</b><span id="k-all">-</span></div>
+<div class="kpi"><b>Active affiliates</b><span id="k-aff">-</span></div>
+<div class="kpi"><b>Sales value</b><span id="k-value">-</span></div>
+<div class="kpi"><b>Commission owed</b><span id="k-owed">-</span></div>
+<div class="kpi"><b>Commission paid</b><span id="k-paid">-</span></div>
+</div>
+<div class="note" id="note" hidden></div>
+
+<section>
+<h2>Leaderboard</h2>
+<p class="sub">Top 10 affiliates by VIP members sold.</p>
+<div class="card" id="board"><div class="row head"><div>#</div><div>Affiliate</div><div class="num sales">Sold</div><div class="num">Earned</div></div><div class="empty">Loading...</div></div>
+</section>
+
+<section>
+<h2>VIP sold by month</h2>
+<p class="sub">The last 6 months.</p>
+<div class="card chart"><div class="bars" id="bars"></div><div class="labels" id="labels"></div></div>
+</section>
+
+<section>
+<h2>How you earn</h2>
+<p class="sub">10% of every VIP membership sold with your code, paid monthly.</p>
+<div class="rules">
+<div class="rule"><b>Paid monthly</b>After the buyer's payment clears and they are verified on SAIS MatchMarket.</div>
+<div class="rule"><b>Never promise approval</b>Hosted buyer places are always subject to the organiser's approval.</div>
+<div class="rule"><b>Your code, your link</b>Share saisevents.com/vip-members.html?ref=YOURCODE one to one. No spam.</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">SAIS Events &middot; MICE, International Trade and Business Events &middot; <a href="https://saisevents.com">saisevents.com</a><br>Questions about your commission? Ask your team lead.</div></footer>
+
+<script>
+// Published CSV of the "Dashboard" tab only (File > Share > Publish to web)
+const CSV_URL = '';
+
+const DEMO = [
+ ['SAIS VIP Affiliate Dashboard'],[''],[''],
+ ['VIP sold this month','VIP sold all time','Active affiliates'],['4','11','6'],[''],
+ ['Sales value (USD)','Commission owed (USD)','Commission paid (USD)'],['$3,300','$120','$210'],[''],
+ ['Leaderboard'],['Code','Name','VIP sales','Earned (USD)','Owed (USD)'],
+ ['DAVID-SAMPLE1','Sample affiliate one','4','$120','$60'],['DAVID-SAMPLE2','Sample affiliate two','3','$90','$30'],['DAVID-SAMPLE3','Sample affiliate three','2','$60','$30'],['DAVID','Team lead','2','$0','$0'],
+ [''],[''],[''],[''],[''],[''],[''],[''],
+ ['VIP sales by month'],['Month','VIP sold','Sales value (USD)'],
+ ['Jul 2026','0','$0'],['Aug 2026','0','$0'],['Sep 2026','1','$300'],['Oct 2026','2','$600'],['Nov 2026','4','$1,200'],['Dec 2026','4','$1,200']
+];
+
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);rows.push(r)}return rows}
+const g=(d,r,c)=>((d[r]||[])[c]||'').trim();
+const money=v=>{v=String(v||'').trim();if(!v)return '$0';if(v.startsWith('$'))return v;const n=parseFloat(v.replace(/,/g,''));return isNaN(n)?v:'$'+n.toLocaleString('en-US',{maximumFractionDigits:0})};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(d,live){
+ const set=(id,v)=>document.getElementById(id).textContent=v||'0';
+ set('k-month',g(d,4,0));set('k-all',g(d,4,1));set('k-aff',g(d,4,2));
+ set('k-value',money(g(d,7,0)));set('k-owed',money(g(d,7,1)));set('k-paid',money(g(d,7,2)));
+ let rows='';let n=0;
+ for(let r=11;r<21;r++){const code=g(d,r,0);if(!code||/^example/i.test(g(d,r,1))||/EXAMPLE/.test(code))continue;n++;
+  rows+=`<div class="row"><div><span class="rank">${n}</span></div><div class="who"><strong>${esc(g(d,r,1)||code)}</strong><small>${esc(code)}</small></div><div class="num sales">${esc(g(d,r,2)||'0')}</div><div class="num">${esc(money(g(d,r,3)))}</div></div>`}
+ document.getElementById('board').innerHTML='<div class="row head"><div>#</div><div>Affiliate</div><div class="num sales">Sold</div><div class="num">Earned</div></div>'+(rows||'<div class="empty">No sales yet. The first name on this board could be yours.</div>');
+ const months=[];for(let r=25;r<31;r++){if(g(d,r,0))months.push([g(d,r,0),parseFloat(g(d,r,1))||0])}
+ const max=Math.max(1,...months.map(m=>m[1]));
+ document.getElementById('bars').innerHTML=months.map(m=>`<div class="bar"><em>${m[1]}</em><i style="height:${Math.round(m[1]/max*85)}%"></i></div>`).join('');
+ document.getElementById('labels').innerHTML=months.map(m=>`<div>${esc(m[0].split(' ')[0])}</div>`).join('');
+ const now=new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ document.getElementById('updated').textContent=live?'Last checked '+now:'Preview with sample numbers';
+ const note=document.getElementById('note');
+ if(!live){note.hidden=false;note.textContent='Preview: these are sample numbers, not real sales.'}else note.hidden=true;
+}
+
+async function load(){
+ if(!CSV_URL){render(DEMO,false);return}
+ try{const res=await fetch(CSV_URL+(CSV_URL.includes('?')?'&':'?')+'t='+Date.now());if(!res.ok)throw 0;render(parseCSV(await res.text()),true)}
+ catch(e){document.getElementById('updated').textContent='Could not load the latest numbers. Please refresh in a minute.'}
+}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
