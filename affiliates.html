@@ -224,7 +224,7 @@ var sb=window.supabase.createClient("https://hbobppslyikleonzvzxp.supabase.co","
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var usd=function(n){return '$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0})};
-var linkFor=function(c){return 'https://saisevents.com/vip-members.html?ref='+c};
+var linkFor=function(c){return 'https://saisevents.com/v/'+c};
 var back=location.origin+location.pathname;
 var team=null;
 function msg(el,t){el.textContent=String(t||'Something went wrong. Please try again.').replace(/^.*?: /,'');el.hidden=false}
