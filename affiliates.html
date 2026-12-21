@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SAIS VIP Affiliates | SAIS Events</title>
+<link rel="icon" href="sais-globe-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#04211A;--green2:#0B3A2E;--gold:#d6a63c;--gold-ink:#7A5A0E;--cream:#F7F2E6;--soft:#F1ECDD;--ink:#0D1411;--muted:#46524D;--line:#E2D8BF;--white:#FFFDF8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header{background:var(--green);padding:12px 0;border-bottom:1px solid rgba(214,166,60,.35)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:40px;display:block}
+header a.join{background:var(--gold);color:var(--green);font-weight:700;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.hero{background:var(--green);color:#fff;padding:34px 0 70px}
+.eyebrow{display:inline-block;border:1px solid rgba(214,166,60,.6);color:#F0D28A;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:32px;line-height:1.15;margin:16px 0 8px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#DCE7E1;margin:0;max-width:620px}
+.updated{font-size:13px;color:#BFD0C7;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-44px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:0 6px 20px rgba(4,33,26,.07)}
+.kpi b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi span{display:block;font-family:"Fraunces",Georgia,serif;font-size:34px;line-height:1.15;color:var(--green);margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi.hl{background:var(--green);border-color:var(--green)}
+.kpi.hl b{color:#BFD0C7}.kpi.hl span{color:var(--gold)}
+@media(min-width:760px){h1{font-size:44px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+section{margin:34px 0}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:24px;color:var(--green);margin:0 0 4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) 64px 84px;align-items:center;gap:8px;padding:13px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.head{background:var(--green);color:#F0D28A;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 16px}
+.rank{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--green)}
+.row:nth-child(2) .rank{background:var(--gold);color:var(--green)}
+.who{min-width:0}.who strong{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.num.cnt{text-align:center}
+.empty{padding:22px 16px;color:var(--muted);text-align:center}
+.chart{padding:20px 16px 12px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;max-width:56px;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px;transition:height .6s ease}
+.bar em{font-style:normal;font-weight:700;font-size:13px;color:var(--green);margin-bottom:4px}
+.labels{display:flex;gap:10px;margin-top:8px}.labels div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.rules{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:760px){.rules{grid-template-columns:repeat(3,1fr)}}
+.rule{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px;font-size:14.5px}
+.rule b{display:block;color:var(--green);margin-bottom:2px}
+.note{background:#FFF5D9;border:1px solid #EBD38E;color:var(--gold-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:14px}
+.form{padding:20px 18px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--green)}
+.form input,.form select{font:inherit;font-weight:400;font-size:16px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.form .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:13.5px}
+.form .tick input{width:20px;height:20px;margin-top:2px;flex:none}
+.btn{font:inherit;font-weight:700;font-size:16px;background:var(--gold);color:var(--green);border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.err{color:#9B2C1F;font-size:14px;margin:0}
+.done{padding:20px 18px;text-align:center}
+.done b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.done .code{font-family:"Fraunces",Georgia,serif;font-size:34px;color:var(--green);margin:4px 0 14px;letter-spacing:1px}
+.done .link{font-size:14px;word-break:break-all;background:var(--soft);border-radius:8px;padding:10px;margin:6px 0 14px}
+.done .sub{margin:14px 0 0}
+.dash-h{margin:40px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--white);color:var(--green);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chips button.on{background:var(--green);color:var(--gold);border-color:var(--green)}
+.kpis{margin-top:0}
+.vmembers{padding:46px 0 40px;background:var(--green);color:#fff;overflow:hidden}
+.vmembers h2{color:#fff;margin:0 0 6px}
+.vmembers .sub{color:#BFD0C7;margin:0 0 22px}
+.vm-track{display:flex;width:max-content;margin-bottom:12px;animation:vmscroll 70s linear infinite}
+.vm-track.rev{animation-direction:reverse;animation-duration:80s}
+.vm-track:hover{animation-play-state:paused}
+.vm-row{display:flex;gap:10px;list-style:none;margin:0;padding:0 10px 0 0}
+.vm{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(214,166,60,.35);border-radius:999px;padding:8px 16px 8px 10px;white-space:nowrap}
+.vm img{border-radius:3px;flex:none}
+.vm b{display:block;font-size:14px;color:#fff;line-height:1.2}
+.vm small{display:block;font-size:11.5px;color:#F0D28A;letter-spacing:.3px}
+  @keyframes vmscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.vm-flags{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.vm-flags li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#DCE7E1;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 10px}
+.vm-flags b{color:#F0D28A}
+  @media (prefers-reduced-motion:reduce){.vm-track{animation:none;overflow-x:auto;width:auto}}
+.vmembers .wrap{max-width:980px}
+footer{background:var(--green);color:#BFD0C7;font-size:13px;border-top:1px solid rgba(214,166,60,.25);padding:22px 0 calc(22px + env(safe-area-inset-bottom));margin-top:40px}
+footer a{color:var(--gold);text-decoration:none}
+.lift{margin-top:-44px}
+.panel{padding:20px 18px}
+.panel h2{margin-bottom:2px}
+.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:10px;cursor:pointer}
+.tabs button.on{background:var(--green);color:var(--gold)}
+.me-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.me-top .team{font-size:13px;color:var(--muted)}
+.signout{font:inherit;font-size:13px;background:none;border:0;color:var(--gold-ink);text-decoration:underline;cursor:pointer;padding:0}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.mini{background:var(--soft);border-radius:10px;padding:12px}
+.mini b{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.mini span{font-family:"Fraunces",Georgia,serif;font-size:26px;color:var(--green)}
+@media(min-width:760px){.minis{grid-template-columns:repeat(4,1fr)}}
+.sales{margin-top:8px;border-top:1px solid var(--line)}
+.sale{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sale em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--gold-ink)}
+.ok{background:#E8F3EC;border:1px solid #BFDCC9;color:#14532D;border-radius:10px;padding:12px 14px;font-size:14.5px}
+.hint{font-weight:400;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://saisevents.com"><img src="sais-events-logo-full-light.png" alt="SAIS Events"></a><a class="join" href="vip-members.html">VIP membership</a></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="eyebrow">SAIS VIP Affiliate Programme</span>
+<h1>Share SAIS VIP. <em>Earn 10%</em> on every sale.</h1>
+<p>Open to everyone. Pick a username, get your own referral link, and track every sale and payout in your dashboard.</p>
+</div></div>
+
+<main class="wrap">
+
+<div class="card panel lift" id="me" hidden>
+<div class="me-top"><div><b class="hint">YOUR CODE</b><div class="code" id="m-code" style="font-family:Fraunces,Georgia,serif;font-size:30px;color:var(--green)"></div><div class="team" id="m-team"></div></div><button class="signout" id="m-out">Sign out</button></div>
+<div class="link" id="m-link" style="font-size:14px;word-break:break-all;background:var(--soft);border-radius:8px;padding:10px;margin:12px 0 10px"></div>
+<button class="btn" type="button" id="m-copy">Copy my link</button>
+<div class="minis">
+<div class="mini"><b>VIP sold</b><span id="m-sold">0</span></div>
+<div class="mini"><b>Earned</b><span id="m-earned">$0</span></div>
+<div class="mini"><b>Owed to you</b><span id="m-owed">$0</span></div>
+<div class="mini"><b>Paid to you</b><span id="m-paid">$0</span></div>
+</div>
+<p class="sub" id="m-pending" hidden></p>
+<b class="hint">YOUR SALES</b>
+<div class="sales" id="m-sales"></div>
+</div>
+
+<div class="card panel lift" id="auth">
+<div class="tabs"><button class="on" data-t="join">Join free</button><button data-t="signin">Sign in</button></div>
+
+<form id="jf" class="form" style="padding:0" novalidate>
+<label>Choose a username <span class="hint">This becomes your referral code. 3 to 16 letters or numbers, no spaces.</span><input id="f-user" maxlength="16" autocapitalize="characters" autocomplete="off" required></label>
+<label>Full name <span class="hint">Private. Never shown in public.</span><input id="f-name" autocomplete="name" maxlength="80" required></label>
+<label>Email <span class="hint">We send your sign-in link here.</span><input id="f-email" type="email" autocomplete="email" required></label>
+<label>WhatsApp number, with country code<input id="f-wa" type="tel" autocomplete="tel" placeholder="+254 712 345 678" required></label>
+<label>Country<input id="f-country" autocomplete="country-name"></label>
+<label>Who invited you?<select id="f-coord"><option value="">Nobody, I found SAIS myself</option></select></label>
+<label class="tick"><input type="checkbox" id="f-ok"> I agree to the affiliate rules: no spam, no prices or organiser names in public posts, and never promising approval.</label>
+<button class="btn" type="submit" id="f-btn">Get my referral code</button>
+<p class="err" id="f-err" hidden></p>
+</form>
+
+<div class="done" id="done" hidden style="padding:0">
+<b>Your referral code</b>
+<div class="code" id="d-code"></div>
+<b>Your personal VIP link</b>
+<div class="link" id="d-link"></div>
+<button class="btn" type="button" id="d-copy">Copy my link</button>
+<p class="ok" id="d-mail" style="margin-top:14px">We have sent a sign-in link to your email. Open it to see your dashboard.</p>
+</div>
+
+<form id="sf" class="form" style="padding:0" hidden novalidate>
+<label>Your email<input id="s-email" type="email" autocomplete="email" required></label>
+<button class="btn" type="submit" id="s-btn">Send me a sign-in link</button>
+<p class="sub" style="margin:0">No password needed. Tap the link in your email to open your dashboard.</p>
+<p class="ok" id="s-ok" hidden>Sign-in link sent. Check your email, and your spam folder too.</p>
+<p class="err" id="s-err" hidden></p>
+</form>
+</div>
+
+<h2 class="dash-h">Team results, live</h2>
+<div class="chips" id="chips"><button class="on" data-id="">All teams</button></div>
+<div class="kpis">
+<div class="kpi hl"><b>VIP sold this month</b><span id="k-month">-</span></div>
+<div class="kpi"><b>VIP sold all time</b><span id="k-all">-</span></div>
+<div class="kpi"><b>Active affiliates</b><span id="k-aff">-</span></div>
+<div class="kpi"><b>Sales value</b><span id="k-value">-</span></div>
+<div class="kpi"><b>Commission owed</b><span id="k-owed">-</span></div>
+<div class="kpi"><b>Commission paid</b><span id="k-paid">-</span></div>
+</div>
+
+<section>
+<h2>Leaderboard</h2>
+<p class="sub">Top 10 affiliates by VIP members sold. <span id="updated"></span></p>
+<div class="card" id="board"><div class="empty">Loading...</div></div>
+</section>
+
+<section>
+<h2>VIP sold by month</h2>
+<p class="sub">The last 6 months.</p>
+<div class="card chart"><div class="bars" id="bars"></div><div class="labels" id="labels"></div></div>
+</section>
+
+<section>
+<h2>How you earn</h2>
+<p class="sub">10% of every VIP membership sold with your code, paid monthly.</p>
+<div class="rules">
+<div class="rule"><b>Paid monthly</b>After the buyer's payment clears and SAIS verifies them on SAIS MatchMarket.</div>
+<div class="rule"><b>Never promise approval</b>Hosted buyer places are always subject to the organiser's approval.</div>
+<div class="rule"><b>Who pays you</b>Your team lead pays your 10% each month. If nobody invited you, SAIS pays you directly.</div>
+</div>
+</section>
+</main>
+<section class="vmembers" aria-labelledby="vm-h">
+  <div class="wrap">
+    <h2 id="vm-h">VIP members already on board</h2>
+    <p class="sub">72 businesses from 12 countries have joined SAIS VIP.</p>
+  </div>
+  <div class="vm-track"><ul class="vm-row"><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>CoastTraders20</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>CoastWorks62</b><small>UAE</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>CoastHub49</b><small>China</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>NovaTraders72</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>BrightTraders93</b><small>China</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>IronLine85</b><small>Egypt</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>PackGroup85</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>HarvestMart42</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>FreshLink44</b><small>Palestine</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>PackGroup63</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>GlobalCo13</b><small>Palestine</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>PrimeTraders23</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>UnityGroup74</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>SummitLine57</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>DeltaHub42</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>PrimeMart69</b><small>Palestine</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>MetroImports40</b><small>UAE</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>PeakMart90</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>BrightWorks82</b><small>China</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>GlobalGroup62</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>PeakLine88</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshGroup46</b><small>Kenya</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>OasisGroup31</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshLink57</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>TradeLine51</b><small>Kenya</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>AgroBuyer69</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>BrightCo21</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>OasisTraders34</b><small>Kenya</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>GlobalHub14</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>GreenGroup66</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>IronLine53</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>MetroTraders35</b><small>China</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>AlphaSource94</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>HarvestSupply53</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>DeltaTraders42</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>TradeBuyer90</b><small>Nigeria</small></span></li></ul><ul class="vm-row" aria-hidden="true"><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>CoastTraders20</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>CoastWorks62</b><small>UAE</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>CoastHub49</b><small>China</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>NovaTraders72</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>BrightTraders93</b><small>China</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>IronLine85</b><small>Egypt</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>PackGroup85</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>HarvestMart42</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>FreshLink44</b><small>Palestine</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>PackGroup63</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>GlobalCo13</b><small>Palestine</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>PrimeTraders23</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>UnityGroup74</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>SummitLine57</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>DeltaHub42</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>PrimeMart69</b><small>Palestine</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>MetroImports40</b><small>UAE</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>PeakMart90</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>BrightWorks82</b><small>China</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>GlobalGroup62</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>PeakLine88</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshGroup46</b><small>Kenya</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>OasisGroup31</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshLink57</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>TradeLine51</b><small>Kenya</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>AgroBuyer69</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>BrightCo21</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>OasisTraders34</b><small>Kenya</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>GlobalHub14</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>GreenGroup66</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>IronLine53</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>MetroTraders35</b><small>China</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>AlphaSource94</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>HarvestSupply53</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>DeltaTraders42</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>TradeBuyer90</b><small>Nigeria</small></span></li></ul></div>
+  <div class="vm-track rev"><ul class="vm-row"><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>CrestLine42</b><small>Kenya</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>AlphaCo34</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>CoastLine25</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/za.svg" width="24" height="18" alt="South Africa" loading="lazy"><span><b>OasisLine76</b><small>South Africa</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>StarCo64</b><small>UAE</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>RoyalMart27</b><small>Egypt</small></span></li><li class="vm"><img src="flags/za.svg" width="24" height="18" alt="South Africa" loading="lazy"><span><b>SwiftSupply93</b><small>South Africa</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshImports86</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>LakeImports88</b><small>Kenya</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>BuildMart85</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>TradeMart95</b><small>China</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>AgroWorks13</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>BrightLink58</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>GreenCo19</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>AgroWorks63</b><small>China</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>ImportSource27</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>GreenGroup44</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>OasisImports38</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>CoastGroup78</b><small>China</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>SwiftBuyer26</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>PeakTraders49</b><small>Egypt</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>IronWorks94</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>BrightLink69</b><small>Palestine</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>PackLink20</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshSource53</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>PeakSupply61</b><small>Kenya</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>GreenHub22</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>AtlasBuyer51</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>LakeSupply42</b><small>UAE</small></span></li><li class="vm"><img src="flags/za.svg" width="24" height="18" alt="South Africa" loading="lazy"><span><b>AtlasBuyer35</b><small>South Africa</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>SkySupply37</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>CrestSupply44</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>NovaWorks39</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>RoyalGroup77</b><small>Uganda</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>SkySource74</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/dz.svg" width="24" height="18" alt="Algeria" loading="lazy"><span><b>RoyalSource43</b><small>Algeria</small></span></li></ul><ul class="vm-row" aria-hidden="true"><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>CrestLine42</b><small>Kenya</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>AlphaCo34</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>CoastLine25</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/za.svg" width="24" height="18" alt="South Africa" loading="lazy"><span><b>OasisLine76</b><small>South Africa</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>StarCo64</b><small>UAE</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>RoyalMart27</b><small>Egypt</small></span></li><li class="vm"><img src="flags/za.svg" width="24" height="18" alt="South Africa" loading="lazy"><span><b>SwiftSupply93</b><small>South Africa</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshImports86</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>LakeImports88</b><small>Kenya</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>BuildMart85</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>TradeMart95</b><small>China</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>AgroWorks13</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>BrightLink58</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>GreenCo19</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>AgroWorks63</b><small>China</small></span></li><li class="vm"><img src="flags/pk.svg" width="24" height="18" alt="Pakistan" loading="lazy"><span><b>ImportSource27</b><small>Pakistan</small></span></li><li class="vm"><img src="flags/et.svg" width="24" height="18" alt="Ethiopia" loading="lazy"><span><b>GreenGroup44</b><small>Ethiopia</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>OasisImports38</b><small>Kenya</small></span></li><li class="vm"><img src="flags/cn.svg" width="24" height="18" alt="China" loading="lazy"><span><b>CoastGroup78</b><small>China</small></span></li><li class="vm"><img src="flags/ng.svg" width="24" height="18" alt="Nigeria" loading="lazy"><span><b>SwiftBuyer26</b><small>Nigeria</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>PeakTraders49</b><small>Egypt</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>IronWorks94</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/ps.svg" width="24" height="18" alt="Palestine" loading="lazy"><span><b>BrightLink69</b><small>Palestine</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>PackLink20</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>FreshSource53</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>PeakSupply61</b><small>Kenya</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>GreenHub22</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>AtlasBuyer51</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ae.svg" width="24" height="18" alt="UAE" loading="lazy"><span><b>LakeSupply42</b><small>UAE</small></span></li><li class="vm"><img src="flags/za.svg" width="24" height="18" alt="South Africa" loading="lazy"><span><b>AtlasBuyer35</b><small>South Africa</small></span></li><li class="vm"><img src="flags/eg.svg" width="24" height="18" alt="Egypt" loading="lazy"><span><b>SkySupply37</b><small>Egypt</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>CrestSupply44</b><small>Uganda</small></span></li><li class="vm"><img src="flags/ke.svg" width="24" height="18" alt="Kenya" loading="lazy"><span><b>NovaWorks39</b><small>Kenya</small></span></li><li class="vm"><img src="flags/ug.svg" width="24" height="18" alt="Uganda" loading="lazy"><span><b>RoyalGroup77</b><small>Uganda</small></span></li><li class="vm"><img src="flags/tz.svg" width="24" height="18" alt="Tanzania" loading="lazy"><span><b>SkySource74</b><small>Tanzania</small></span></li><li class="vm"><img src="flags/dz.svg" width="24" height="18" alt="Algeria" loading="lazy"><span><b>RoyalSource43</b><small>Algeria</small></span></li></ul></div>
+  <div class="wrap"><ul class="vm-flags"><li><img src="flags/ke.svg" width="22" height="16" alt="" loading="lazy">Kenya <b>17</b></li><li><img src="flags/ug.svg" width="22" height="16" alt="" loading="lazy">Uganda <b>7</b></li><li><img src="flags/tz.svg" width="22" height="16" alt="" loading="lazy">Tanzania <b>6</b></li><li><img src="flags/ng.svg" width="22" height="16" alt="" loading="lazy">Nigeria <b>6</b></li><li><img src="flags/ps.svg" width="22" height="16" alt="" loading="lazy">Palestine <b>4</b></li><li><img src="flags/dz.svg" width="22" height="16" alt="" loading="lazy">Algeria <b>1</b></li><li><img src="flags/eg.svg" width="22" height="16" alt="" loading="lazy">Egypt <b>7</b></li><li><img src="flags/ae.svg" width="22" height="16" alt="" loading="lazy">UAE <b>4</b></li><li><img src="flags/za.svg" width="22" height="16" alt="" loading="lazy">South Africa <b>3</b></li><li><img src="flags/et.svg" width="22" height="16" alt="" loading="lazy">Ethiopia <b>6</b></li><li><img src="flags/pk.svg" width="22" height="16" alt="" loading="lazy">Pakistan <b>4</b></li><li><img src="flags/cn.svg" width="22" height="16" alt="" loading="lazy">China <b>7</b></li></ul></div>
+</section>
+
+<footer><div class="wrap">SAIS Events &middot; MICE, International Trade and Business Events &middot; <a href="https://saisevents.com">saisevents.com</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var sb=window.supabase.createClient("https://hbobppslyikleonzvzxp.supabase.co","sb_publishable_G-a5q9AhRKqdAWIwDUonuA_BGVupI6s");
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var usd=function(n){return '$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0})};
+var linkFor=function(c){return 'https://saisevents.com/vip-members.html?ref='+c};
+var back=location.origin+location.pathname;
+var team=null;
+function msg(el,t){el.textContent=String(t||'Something went wrong. Please try again.').replace(/^.*?: /,'');el.hidden=false}
+function copy(btn,el){var t=el.textContent,done=function(){btn.textContent='Copied'};
+  try{navigator.clipboard.writeText(t).then(done,sel)}catch(x){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}}
+
+document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+  var j=b.dataset.t==='join';$('sf').hidden=j;$('jf').hidden=!j||joined;$('done').hidden=!j||!joined};
+var joined=false;
+
+sb.rpc('affiliate_coordinators').then(function(r){
+  var list=r.data||[];
+  $('f-coord').innerHTML='<option value="">Nobody, I found SAIS myself</option>'+list.map(function(c){return '<option value="'+c.id+'">'+esc(c.username)+'</option>'}).join('');
+  $('chips').innerHTML='<button class="on" data-id="">All teams</button><button data-id="SAIS">SAIS team</button>'+list.map(function(c){return '<button data-id="'+c.id+'">'+esc(c.username)+' team</button>'}).join('');
+  var q=(new URLSearchParams(location.search).get('team')||'').toUpperCase();
+  var m=list.find(function(c){return c.username.toUpperCase()===q});if(m)$('f-coord').value=m.id;
+});
+$('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});team=b.dataset.id||null;load()};
+
+$('f-user').oninput=function(){var p=this.selectionStart;this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');this.setSelectionRange(p,p)};
+
+$('jf').onsubmit=function(e){
+  e.preventDefault();var err=$('f-err');err.hidden=true;
+  if(!$('f-ok').checked)return msg(err,'Please tick to agree to the affiliate rules.');
+  var email=$('f-email').value.trim();
+  $('f-btn').disabled=true;$('f-btn').textContent='Making your code...';
+  sb.rpc('affiliate_signup',{p_username:$('f-user').value,p_full_name:$('f-name').value,p_email:email,p_whatsapp:$('f-wa').value,p_country:$('f-country').value||null,p_coordinator:$('f-coord').value||null}).then(function(r){
+    $('f-btn').disabled=false;$('f-btn').textContent='Get my referral code';
+    if(r.error)return msg(err,r.error.message);
+    $('d-code').textContent=r.data.code;$('d-link').textContent=linkFor(r.data.code);
+    if(r.data.existing)$('d-mail').textContent='This email is already signed up, so here is your code. We have sent you a sign-in link to open your dashboard.';
+    joined=true;$('jf').hidden=true;$('done').hidden=false;load();
+    sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:back}}).then(function(a){if(a.error)$('d-mail').textContent='Your code is ready. To open your dashboard later, use Sign in with this email.'});
+  });
+};
+$('d-copy').onclick=function(){copy(this,$('d-link'))};
+$('m-copy').onclick=function(){copy(this,$('m-link'))};
+
+$('sf').onsubmit=function(e){
+  e.preventDefault();$('s-err').hidden=true;$('s-ok').hidden=true;
+  var email=$('s-email').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg($('s-err'),'Please enter a valid email.');
+  $('s-btn').disabled=true;
+  sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:back}}).then(function(r){$('s-btn').disabled=false;
+    if(r.error)return msg($('s-err'),r.error.message);$('s-ok').hidden=false});
+};
+$('m-out').onclick=function(){sb.auth.signOut().then(function(){$('me').hidden=true;$('auth').hidden=false})};
+
+function mine(){
+  sb.rpc('my_affiliate').then(function(r){
+    var d=r.data;
+    if(!d){$('auth').hidden=false;$('me').hidden=true;
+      sb.auth.getSession().then(function(x){if(x.data.session){document.querySelector('.tabs button').click();msg($('f-err'),'You are signed in, but this email has no affiliate account yet. Join below with the same email.');$('f-email').value=x.data.session.user.email||''}});return}
+    $('auth').hidden=true;$('me').hidden=false;
+    $('m-code').textContent=d.code;$('m-team').textContent=(d.team==='SAIS'?'SAIS team':d.team+' team')+(d.status!=='active'?' (account '+d.status+')':'');
+    $('m-link').textContent=linkFor(d.code);
+    $('m-sold').textContent=d.sold;$('m-earned').textContent=usd(d.earned);$('m-owed').textContent=usd(d.owed);$('m-paid').textContent=usd(d.paid);
+    if(d.pending>0){$('m-pending').hidden=false;$('m-pending').textContent=d.pending+' sale'+(d.pending>1?'s are':' is')+' waiting for SAIS verification. Commission shows once verified.'}
+    $('m-sales').innerHTML=(d.sales||[]).length?d.sales.map(function(x){return '<div class="sale"><span>'+esc(x.date)+' &middot; '+usd(x.amount)+'</span><em>'+esc(x.status)+'</em></div>'}).join(''):'<p class="sub" style="margin:10px 0 0">No sales yet. Share your link one to one to get your first.</p>';
+  });
+}
+sb.auth.onAuthStateChange(function(ev,session){if(session)mine()});
+sb.auth.getSession().then(function(x){if(x.data.session)mine()});
+
+function load(){
+  sb.rpc('affiliate_dashboard',{p_team:team}).then(function(r){
+    if(r.error||!r.data){$('updated').textContent='Could not load the latest numbers. Please refresh.';return}
+    var d=r.data;
+    $('k-month').textContent=d.month;$('k-all').textContent=d.all;$('k-aff').textContent=d.affiliates;
+    $('k-value').textContent=usd(d.value);$('k-owed').textContent=usd(d.owed);$('k-paid').textContent=usd(d.paid);
+    var b=d.board||[];
+    $('board').innerHTML='<div class="row head"><div>#</div><div>Affiliate</div><div class="num cnt">Sold</div><div class="num">Earned</div></div>'+(b.length?b.map(function(a,i){return '<div class="row"><div><span class="rank">'+(i+1)+'</span></div><div class="who"><strong>'+esc(a.name)+'</strong><small>'+(a.team==='SAIS'?'SAIS team':esc(a.team)+' team')+'</small></div><div class="num cnt">'+a.sold+'</div><div class="num">'+usd(a.earned)+'</div></div>'}).join(''):'<div class="empty">No affiliates yet. The first name on this board could be yours.</div>');
+    var ms=d.months||[],max=Math.max.apply(null,[1].concat(ms.map(function(m){return m.n})));
+    $('bars').innerHTML=ms.map(function(m){return '<div class="bar"><em>'+m.n+'</em><i style="height:'+Math.round(m.n/max*85)+'%"></i></div>'}).join('');
+    $('labels').innerHTML=ms.map(function(m){return '<div>'+esc(m.m)+'</div>'}).join('');
+    $('updated').textContent='Last checked '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'.';
+  });
+}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
