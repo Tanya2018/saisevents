@@ -8,46 +8,15 @@
 
 const crypto = require("crypto");
 
-const SB = "https://hbobppslyikleonzvzxp.supabase.co";
-const SITE = "https://saisevents.com";
-const ADMIN = "info@saisevents.com";
-const FROM = "SAIS Events <info@saisevents.com>";
+const { ADMIN, FROM, esc, send, wrap, sendWelcome, recordSale } = require("../lib/vip");
 const KES_PER_USD = 135; // KES 40,500 = USD 300
 // Prices that count as VIP when the payment page cannot be told apart (amounts in main units)
 const VIP_PRICES = { KES: [40500, 31050], USD: [300, 230] };
-
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-function sbFetch(path, opts = {}) {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return fetch(`${SB}/rest/v1/${path}`, {
-    ...opts,
-    headers: { apikey: key, ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }), "Content-Type": "application/json", ...(opts.headers || {}) },
-  });
-}
-
-async function send(msg) {
-  if (!process.env.RESEND_API_KEY) return;
-  await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify(msg),
-  }).catch(() => {});
-}
 
 function field(meta, re) {
   const list = (meta && Array.isArray(meta.custom_fields) && meta.custom_fields) || [];
   const f = list.find((x) => re.test(`${x.display_name || ""} ${x.variable_name || ""}`));
   return f ? String(f.value || "").trim() : "";
-}
-
-function wrap(inner) {
-  return `<div style="background:#F7F2E6;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#0D1411">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background-color:#FFFDF8;border:1px solid #E2D8BF;border-radius:12px">
-<tr><td bgcolor="#04211A" style="background-color:#04211A;padding:18px 24px;border-radius:12px 12px 0 0;color:#d6a63c;font-size:13px;letter-spacing:2px;font-weight:bold">SAIS EVENTS &middot; VIP MEMBERSHIP</td></tr>
-<tr><td style="padding:24px;font-size:15px;line-height:1.6">${inner}</td></tr>
-<tr><td style="padding:14px 24px;border-top:1px solid #E2D8BF;font-size:12px;color:#46524D">SAIS Events &middot; MICE, International Trade and Business Events &middot; <a href="${SITE}" style="color:#7A5A0E">saisevents.com</a></td></tr>
-</table></div>`;
 }
 
 exports.handler = async (event) => {
@@ -81,41 +50,19 @@ exports.handler = async (event) => {
   const usd = currency === "USD" ? paid : Math.round((paid / KES_PER_USD) * 100) / 100;
   const name = [d.customer && d.customer.first_name, d.customer && d.customer.last_name].filter(Boolean).join(" ").trim();
 
-  const ins = await sbFetch("vip_sales?on_conflict=paystack_ref", {
-    method: "POST",
-    headers: { Prefer: "resolution=ignore-duplicates,return=representation" },
-    body: JSON.stringify([{
+  let res;
+  try {
+    res = await recordSale({
       sale_date: (d.paid_at || d.created_at || new Date().toISOString()).slice(0, 10),
       buyer_company: company || name || null, buyer_email: email || null,
       buyer_phone: (d.customer && d.customer.phone) || null, country: country || null,
       ref_code: ref, amount_usd: usd, currency, amount_paid: paid,
       paystack_ref: d.reference, source: "paystack",
-    }]),
-  });
-  if (!ins.ok) return { statusCode: 500, body: "Could not save" };
-  const rows = await ins.json();
-  if (!rows.length) return { statusCode: 200, body: "Already recorded" };
-
-  // The database links the sale to MatchMarket right after saving, so read it back to see if it matched
-  const back = await sbFetch(`vip_sales?paystack_ref=eq.${encodeURIComponent(d.reference)}&select=company_id`);
-  const sale = (back.ok && (await back.json())[0]) || rows[0];
-  const onMM = !!sale.company_id;
-  const first = (d.customer && d.customer.first_name) || "";
-
-  if (email) {
-    const next = onMM
-      ? `<p>Your VIP badge is now live on your SAIS MatchMarket company profile. You can sign in any time to see your VIP section.</p><p><a href="${SITE}/market.html" style="display:inline-block;background-color:#d6a63c;color:#04211A;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:999px">Open SAIS MatchMarket</a></p>`
-      : `<p><b>Your next step:</b> register your company on SAIS MatchMarket using this same email, <b>${esc(email)}</b>. Your VIP badge will appear on your profile by itself once you register.</p><p><a href="${SITE}/market.html" style="display:inline-block;background-color:#d6a63c;color:#04211A;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:999px">Register on SAIS MatchMarket</a></p>`;
-    await send({
-      from: FROM, to: [email], reply_to: ADMIN,
-      subject: "Welcome to SAIS VIP membership",
-      html: wrap(`<p>Dear ${esc(first || "VIP member")},</p>
-<p>Thank you for joining SAIS VIP. We appreciate your trust in SAIS Events, and we look forward to helping your business buy better at the source.</p>
-<p>We have received your payment (reference ${esc(d.reference)}).</p>${next}
-<p>Our team will vet your company and be in touch about your first supplier search and the upcoming trips. Hosted buyer places are always subject to the organiser's approval.</p>
-<p>Warm regards,<br>SAIS Events</p>`),
     });
-  }
+  } catch { return { statusCode: 500, body: "Could not save" }; }
+  if (!res) return { statusCode: 200, body: "Already recorded" };
+  const onMM = res.onMM;
+  await sendWelcome({ email, firstName: (d.customer && d.customer.first_name) || "", reference: d.reference, onMM });
 
   await send({
     from: FROM, to: [ADMIN],

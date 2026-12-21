@@ -115,6 +115,14 @@
   .orgprice small{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:6px}
   .orgform{margin-top:22px;border-top:1px solid #EAD9A6;padding-top:20px}
   .orglink{display:inline-block;margin-top:10px;color:#F0D28A;font-weight:700}
+  .usdt-h{font-size:18px;color:var(--green);margin:18px 0 4px}
+  .wal{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;word-break:break-all;background:var(--white);border:1px dashed var(--line);border-radius:8px;padding:9px 10px;margin-bottom:8px;color:var(--ink)}
+  .cp{font:inherit;font-size:14px;font-weight:700;background:var(--green);color:#F0D28A;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .usdtform{margin-top:8px;background:#FDFBF5;border:1.5px solid var(--line);border-radius:12px;padding:16px}
+  .hint2{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+  .u-msg{margin:12px 0 0;font-size:15px;border-radius:10px;padding:11px 13px}
+  .u-msg.ok{background:#E8F3EC;border:1px solid #BFDCC9;color:#14532D}
+  .u-msg.bad{background:#FBE9E6;border:1px solid #EBC3BC;color:#8A2416}
   .paywarn{background:#FBF3DC;border:1px solid #EAD9A6;border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;font-size:14.5px;margin-top:14px;color:var(--ink)}
   footer{background:var(--green);color:#C9D6CF;padding:30px 0 34px;font-size:15px}
   footer a{color:#F0D28A;text-decoration:none}
@@ -354,9 +362,30 @@
         <div class="paybtns">
           <a class="btn btn-gold" href="https://paystack.shop/pay/sais-vip-membership" target="_blank" rel="noopener">Pay KES 40,500 online</a>
           <button type="button" class="btn btn-line-dark" id="payBtn" aria-expanded="false" aria-controls="paydetails">Pay by bank transfer</button>
+          <button type="button" class="btn btn-line-dark" id="usdtBtn" aria-expanded="false" aria-controls="usdtbox">Pay with USDT</button>
         </div>
       </div>
-      <p class="cardnote">Secure online payment by Visa, Mastercard or M-Pesa through Paystack, in the name SAIS EXPO COORDINATORS. International clients can also pay USD 300 by bank transfer.</p>
+      <p class="cardnote">Secure online payment by Visa, Mastercard or M-Pesa through Paystack, in the name SAIS EXPO COORDINATORS. International clients can also pay USD 300 by bank transfer, or 300 USDT.</p>
+      <div id="usdtbox" hidden>
+        <h4 class="usdt-h">Pay 300 USDT</h4>
+        <p class="cardnote" style="margin-top:4px">Send exactly 300 USDT to one of these SAIS Events wallets. Use the same network you choose in your wallet, or the payment can be lost. TRC20 and BEP20 have the lowest fees.</p>
+        <div class="paygrid">
+          <div class="acct"><h5>USDT on TRC20 (Tron)</h5><div class="wal" id="w-trc">TP32hfZ1bJTMf6ofWbDyU4rTgexERVaX5E</div><button type="button" class="cp" data-cp="w-trc">Copy address</button></div>
+          <div class="acct"><h5>USDT on BEP20 (BNB Smart Chain)</h5><div class="wal" id="w-bep">0x9bffcdcafdbb0254916d1813344cc5e8c87bc77f</div><button type="button" class="cp" data-cp="w-bep">Copy address</button></div>
+          <div class="acct"><h5>USDT on ERC20 (Ethereum)</h5><div class="wal" id="w-erc">0x9bffcdcafdbb0254916d1813344cc5e8c87bc77f</div><button type="button" class="cp" data-cp="w-erc">Copy address</button></div>
+        </div>
+        <form id="usdtForm" class="usdtform" novalidate>
+          <h4 class="usdt-h">After you pay, tell us here</h4>
+          <div class="field"><label for="u-co">Company name</label><input type="text" id="u-co" required maxlength="120"></div>
+          <div class="field"><label for="u-email">Email <span class="hint2">Use the same email you register on SAIS MatchMarket with</span></label><input type="email" id="u-email" required></div>
+          <div class="field"><label for="u-wa">WhatsApp number</label><input type="tel" id="u-wa" placeholder="+254 712 345 678"></div>
+          <div class="field"><label for="u-net">Network you used</label><select id="u-net" required><option value="TRC20">TRC20 (Tron)</option><option value="BEP20">BEP20 (BNB Smart Chain)</option><option value="ERC20">ERC20 (Ethereum)</option></select></div>
+          <div class="field"><label for="u-tx">Transaction ID (TxID or hash)</label><input type="text" id="u-tx" required maxlength="100" autocomplete="off"></div>
+          <div class="field"><label for="u-ref">Referral code <span class="hint2">If someone referred you</span></label><input type="text" id="u-ref" name="coordinator_ref" maxlength="20" autocapitalize="characters"></div>
+          <button type="submit" class="btn btn-gold" id="u-btn">Send payment details</button>
+          <p class="u-msg" id="u-msg" hidden></p>
+        </form>
+      </div>
       <div id="paydetails" hidden>
         <div class="paygrid">
             <div class="acct"><h5>USD account</h5><dl>
@@ -384,7 +413,7 @@
               <dt>Account name</dt><dd>SAIS EXPO COORDINATORS</dd>
             </dl></div>
           </div>
-          <p class="paywarn"><b>Stay safe.</b> SAIS Events only receives payments into the accounts above and through our Paystack page at paystack.shop/pay/sais-vip-membership, all in the name SAIS EXPO COORDINATORS. If anyone gives you different payment details, do not pay. Call or WhatsApp +254 722 170 385 first.</p>
+          <p class="paywarn"><b>Stay safe.</b> SAIS Events only receives payments into the accounts above and through our Paystack page at paystack.shop/pay/sais-vip-membership, all in the name SAIS EXPO COORDINATORS, and into the USDT wallets shown under Pay with USDT. If anyone gives you different payment details, do not pay. Call or WhatsApp +254 722 170 385 first.</p>
         <ol class="paysteps">
           <li>Pay online by card or M-Pesa, or by bank transfer using the details above.</li>
           <li>Use your company name as the payment reference.</li>
@@ -418,6 +447,31 @@
   if (location.hash === "#pay") openPay(true);
   window.addEventListener("hashchange", function(){ if (location.hash === "#pay") openPay(true); });
 })();
+(function(){
+  var b=document.getElementById("usdtBtn"),box=document.getElementById("usdtbox");
+  b.addEventListener("click",function(){box.hidden=false;b.setAttribute("aria-expanded","true");box.scrollIntoView({behavior:"smooth",block:"start"})});
+  if(location.hash==="#usdt"){box.hidden=false;}
+  Array.prototype.forEach.call(document.querySelectorAll(".cp"),function(c){c.addEventListener("click",function(){
+    var el=document.getElementById(c.dataset.cp),t=el.textContent.trim(),done=function(){c.textContent="Copied"};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(el);var x=getSelection();x.removeAllRanges();x.addRange(r)};
+    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+  })});
+  var f=document.getElementById("usdtForm"),m=document.getElementById("u-msg"),btn=document.getElementById("u-btn");
+  var show=function(t,ok){m.textContent=t;m.className="u-msg "+(ok?"ok":"bad");m.hidden=false};
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim()};
+    if(!v("u-co")||!/^\S+@\S+\.\S+$/.test(v("u-email"))||v("u-tx").length<10)return show("Please fill in your company, a valid email and the transaction ID.",false);
+    btn.disabled=true;btn.textContent="Sending...";
+    fetch("/.netlify/functions/vip-usdt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({company:v("u-co"),email:v("u-email"),whatsapp:v("u-wa"),network:v("u-net"),tx:v("u-tx"),ref:v("u-ref")})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){btn.disabled=false;btn.textContent="Send payment details";
+        if(!x.ok)return show(x.j.error||"Something went wrong. Please WhatsApp +254 722 170 385.",false);
+        f.reset();show("Thank you. We have your payment details. Once we confirm the USDT in our wallet, you will get your VIP welcome email.",true)})
+      .catch(function(){btn.disabled=false;btn.textContent="Send payment details";show("Could not send. Please check your connection and try again.",false)});
+  });
+})();
+
 (function(){
   var form = document.getElementById("vipForm");
   var err = document.getElementById("err");

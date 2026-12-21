@@ -1040,6 +1040,7 @@ function viewAdmin(){
  <div class="card"><h3 class="h3">Interest by expo</h3><div class="bars">${(()=>{const c=EXPOS.map(e=>[e.n,S.cos.filter(x=>(x.expos||[]).includes(e.n)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...c.map(x=>x[1]));return c.length?c.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><em>${v}</em></div>`).join(''):'<p class="muted small">No expo choices yet.</p>'})()}</div></div>
  <div class="card"><h3 class="h3">Vetted members by type</h3><div class="bars">${counts.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${v/max*100}%"></i><em>${v}</em></div>`).join('')}</div></div>
  ${revAdmin()}
+ ${vipPayCard()}
  <div class="card"><h3 class="h3">All companies</h3>${searchBox('alllist','Search by company, email, country, product or status')}<div class="list" id="alllist">${S.cos.map(p=>`<div class="li" data-s="${sTxt(p,(em(p.owner)||'')+' '+p.status)}"><div class="t"><b>${esc(p.name)}</b><span>${esc(p.role)} · ${esc(p.country||'')}${em(p.owner)?' · '+esc(em(p.owner)):''}</span>${adminDetails(p)}<br>${scorePill(p.id,1)}${coachFlag(p.id)}${vipCtl(p)}</div><span class="pill ${p.status==='approved'?'good':p.status==='declined'?'bad':'warn'}">${p.status}</span>${(()=>{const r=S.reviews&&S.reviews.get(p.id);return r&&r.risk&&r.risk!=='low'?riskPill(r):''})()}${p.status!=='pending'?`<button class="btn ghost small" data-${p.status==='approved'?'decline':'approve'}="${p.id}">${p.status==='approved'?'Suspend':'Approve'}</button>`:''}</div>`).join('')}</div></div>`;
 }
 
@@ -1195,6 +1196,34 @@ function viewCoords(){
  <div class="card"><p class="small muted">New coordinators apply at <b>${SITE}/market.html?join=coordinator</b></p>${L.length?searchBox('coordlist','Search by name, country or code')+`<div class="list" id="coordlist">${L.map(row).join('')}</div>`:'<p class="empty">No coordinator applications yet.</p>'}</div>`;
 }
 
+
+// VIP payments: USDT claims to confirm, and M-Pesa, cash or bank payments added by hand
+async function vipApi(body){const t=(await sb.auth.getSession()).data.session;return fetch('/.netlify/functions/vip-admin',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(t&&t.access_token)},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>({error:'Could not reach the server'}))}
+async function vipLoad(){vipLoad.busy=1;const r=await vipApi({action:'list'});vipLoad.busy=0;S.vpay=r&&r.ok?r:{claims:[],sales:[],err:r&&r.error};render()}
+function vipPayCard(){
+ if(!S.admin)return'';
+ if(!S.vpay){if(!vipLoad.busy)vipLoad();return '<div class="card"><h3 class="h3">VIP payments</h3><p class="muted small">Loading...</p></div>'}
+ const c=S.vpay.claims||[],sl=S.vpay.sales||[];
+ const exp=x=>x.network==='TRC20'?'https://tronscan.org/#/transaction/'+x.tx_id:x.network==='BEP20'?'https://bscscan.com/tx/'+x.tx_id:'https://etherscan.io/tx/'+x.tx_id;
+ return `<div class="card" id="vippay"><h3 class="h3">VIP payments</h3>
+ ${S.vpay.err?`<p class="muted small">${esc(S.vpay.err)}</p>`:''}
+ <p class="muted small"><b>USDT to confirm (${c.length}).</b> Check the payment reached your wallet, then tap Confirm. The buyer becomes VIP on MatchMarket and gets the welcome email.</p>
+ ${c.length?`<div class="list">${c.map(x=>`<div class="li"><div class="t"><b>${esc(x.company)}</b><span>${esc(x.email)} · ${esc(x.network)} · ${esc(String(x.amount_usd))} USDT${x.ref_code?' · Ref '+esc(x.ref_code):''}</span><br><a class="small" href="${exp(x)}" target="_blank" rel="noopener">Check transaction</a></div><button class="btn small" data-vpconfirm="${x.id}">Confirm</button><button class="btn ghost small" data-vpreject="${x.id}">Reject</button></div>`).join('')}</div>`:'<p class="muted small">Nothing waiting.</p>'}
+ <p style="margin:14px 0 6px"><button class="btn ghost small" data-vpadd="1">${S.vpAdd?'Close':'Add a payment (M-Pesa, cash, bank, USDT)'}</button></p>
+ ${S.vpAdd?`<div class="vpform" style="display:grid;gap:8px;max-width:520px">
+  <select id="vp-m"><option value="MPESA">M-Pesa</option><option value="USDT">USDT</option><option value="CASH">Cash</option><option value="BANK">Bank transfer</option><option value="CARD">Card</option></select>
+  <input id="vp-co" placeholder="Company name">
+  <input id="vp-em" type="email" placeholder="Email they use on MatchMarket">
+  <input id="vp-wa" placeholder="WhatsApp (optional)">
+  <input id="vp-amt" type="number" min="1" step="1" value="300" placeholder="Amount in USD">
+  <input id="vp-dt" type="date" value="${todayISO()}">
+  <input id="vp-ref" placeholder="M-Pesa code or transaction ID">
+  <input id="vp-code" placeholder="Referral code (optional)">
+  <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vp-wel" checked style="width:auto"> Send the VIP welcome email</label>
+  <button class="btn small" data-vpsave="1">Save payment</button></div>`:''}
+ <p class="muted small" style="margin-top:14px"><b>Latest VIP payments</b></p>
+ ${sl.length?`<div class="list">${sl.map(x=>`<div class="li"><div class="t"><b>${esc(x.buyer_company||x.buyer_email||'Unknown')}</b><span>${esc(x.sale_date)} · USD ${esc(String(x.amount_usd))} · ${esc(x.source)}${x.ref_code?' · Ref '+esc(x.ref_code):''}</span></div><span class="pill ${x.company_id?'good':'warn'}">${x.company_id?'VIP on MatchMarket':'Waiting to register'}</span></div>`).join('')}</div>`:'<p class="muted small">No VIP payments recorded yet.</p>'}
+ </div>`}
 function render(){
  renderNav();
  let html;
@@ -1267,6 +1296,9 @@ document.addEventListener('click',async e=>{
   const r=await sb.from('coordinators').update({status:'approved',code,approved_at:new Date().toISOString()}).eq('id',id).select().single();if(r.error)return fail(r.error,'Could not approve');Object.assign(S.coords.find(c=>c.id===id),r.data);toast('Approved with code '+code);render()}
  else if(ds.cpause){const id=ds.cpause;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to pause';return}const r=await sb.from('coordinators').update({status:'paused'}).eq('id',id).select().single();if(r.error)return fail(r.error,'Could not pause');Object.assign(S.coords.find(c=>c.id===id),r.data);toast('Paused');render()}
  else if(ds.leadcsv){leadsCsv()}
+ else if(ds.vpconfirm||ds.vpreject){b.disabled=true;const r=await vipApi({action:ds.vpconfirm?'confirm':'reject',id:ds.vpconfirm||ds.vpreject});if(!r.ok){b.disabled=false;return toast(r.error||'That did not work')}toast(ds.vpconfirm?(r.onMM?'Confirmed. VIP badge added on MatchMarket.':'Confirmed. VIP badge will show when they register.'):'Payment rejected');S.vpay=null;render()}
+ else if(ds.vpadd){S.vpAdd=!S.vpAdd;render()}
+ else if(ds.vpsave){const v=id=>($('#'+id)||{}).value||'';b.disabled=true;const r=await vipApi({action:'add',method:v('vp-m'),company:v('vp-co'),email:v('vp-em'),whatsapp:v('vp-wa'),amount_usd:Number(v('vp-amt')),date:v('vp-dt'),reference:v('vp-ref'),ref:v('vp-code'),welcome:!!($('#vp-wel')||{}).checked});b.disabled=false;if(!r.ok)return toast(r.error||'Could not save');toast(r.onMM?'Saved. VIP badge added on MatchMarket.':'Saved. VIP badge will show when they register.');S.vpAdd=false;S.vpay=null;render()}
  else if(ds.vip){const id=ds.vip,v=!(S.plans&&S.plans.get(id));const r=await sb.from('member_plans').upsert({company_id:id,vip:v,vip_since:v?todayISO():null,updated_at:new Date().toISOString()});if(r.error)return fail(r.error,'Could not save VIP');S.plans.set(id,v);toast(co(id).name+(v?' is now VIP':' is no longer VIP'));render()}
  else if(ds.addleads){const id=ds.addleads;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to add 25';return}const r=await sb.from('lead_credits').insert({company_id:id,amount:25,reason:'pack',note:'Added by SAIS admin'});if(r.error)return fail(r.error,'Could not add leads');toast('25 leads added for '+co(id).name);render()}
  else if(ds.reqnew){openReqForm()}
