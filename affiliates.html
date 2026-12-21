@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>VIP Affiliate Dashboard | SAIS Events</title>
+<title>SAIS VIP Affiliates | SAIS Events</title>
 <link rel="icon" href="sais-globe-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
 :root{--green:#04211A;--green2:#0B3A2E;--gold:#d6a63c;--gold-ink:#7A5A0E;--cream:#F7F2E6;--soft:#F1ECDD;--ink:#0D1411;--muted:#46524D;--line:#E2D8BF;--white:#FFFDF8}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font-family:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 header{background:var(--green);padding:12px 0;border-bottom:1px solid rgba(214,166,60,.35)}
@@ -55,6 +56,26 @@ h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:24px;color:var
 .rule{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px;font-size:14.5px}
 .rule b{display:block;color:var(--green);margin-bottom:2px}
 .note{background:#FFF5D9;border:1px solid #EBD38E;color:var(--gold-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:14px}
+.joinbox{margin-top:-44px}
+.joinbox h2,.joinbox .sub{display:none}
+.form{padding:20px 18px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--green)}
+.form input,.form select{font:inherit;font-weight:400;font-size:16px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.form .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:13.5px}
+.form .tick input{width:20px;height:20px;margin-top:2px;flex:none}
+.btn{font:inherit;font-weight:700;font-size:16px;background:var(--gold);color:var(--green);border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.err{color:#9B2C1F;font-size:14px;margin:0}
+.done{padding:20px 18px;text-align:center}
+.done b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.done .code{font-family:"Fraunces",Georgia,serif;font-size:34px;color:var(--green);margin:4px 0 14px;letter-spacing:1px}
+.done .link{font-size:14px;word-break:break-all;background:var(--soft);border-radius:8px;padding:10px;margin:6px 0 14px}
+.done .sub{margin:14px 0 0}
+.dash-h{margin:40px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--white);color:var(--green);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chips button.on{background:var(--green);color:var(--gold);border-color:var(--green)}
+.kpis{margin-top:0}
 footer{background:var(--green);color:#BFD0C7;font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom));margin-top:40px}
 footer a{color:var(--gold);text-decoration:none}
 </style>
@@ -64,12 +85,37 @@ footer a{color:var(--gold);text-decoration:none}
 
 <div class="hero"><div class="wrap">
 <span class="eyebrow">VIP Affiliate Programme</span>
-<h1>Team results, <em>live</em></h1>
-<p>VIP members sold by the West Africa team, and the commission each affiliate has earned. Updates by itself as sales are confirmed.</p>
-<div class="updated" id="updated">Loading the latest numbers...</div>
+<h1>Share SAIS VIP. <em>Earn 10%</em> on every sale.</h1>
+<p>Join under your regional coordinator, get your own referral code in seconds, and watch the team results live.</p>
+<a class="btn" href="#join" style="display:inline-block;margin-top:18px;text-decoration:none">Get my referral code</a>
 </div></div>
 
 <main class="wrap">
+<section class="joinbox" id="join">
+<h2>Get your referral code</h2>
+<p class="sub">Free to join. Your code is made for you as soon as you sign up.</p>
+<form id="jf" class="card form" novalidate>
+<label>Your regional coordinator<select id="f-coord" required><option value="">Loading...</option></select></label>
+<label>Full name<input id="f-name" autocomplete="name" required maxlength="80"></label>
+<label>WhatsApp number, with country code<input id="f-wa" type="tel" autocomplete="tel" placeholder="+234 801 234 5678" required></label>
+<label>Email (optional)<input id="f-email" type="email" autocomplete="email"></label>
+<label>Country<input id="f-country" autocomplete="country-name"></label>
+<label class="tick"><input type="checkbox" id="f-ok" required> I agree to the affiliate rules below: no spam, no prices or organiser names in public posts, and never promising approval.</label>
+<button class="btn" type="submit" id="f-btn">Get my code</button>
+<p class="err" id="f-err" hidden></p>
+</form>
+<div class="card done" id="done" hidden>
+<b>Your referral code</b>
+<div class="code" id="d-code"></div>
+<b>Your personal VIP link</b>
+<div class="link" id="d-link"></div>
+<button class="btn" type="button" id="d-copy">Copy my link</button>
+<p class="sub" id="d-msg">Share this link one to one. Every VIP membership bought through it is counted under your name. Buyers paying on the payment page type your code in the Referral code box.</p>
+</div>
+</section>
+
+<h2 class="dash-h">Team results, live</h2>
+<div class="chips" id="chips"></div>
 <div class="kpis">
 <div class="kpi hl"><b>VIP sold this month</b><span id="k-month">-</span></div>
 <div class="kpi"><b>VIP sold all time</b><span id="k-all">-</span></div>
@@ -78,12 +124,11 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="kpi"><b>Commission owed</b><span id="k-owed">-</span></div>
 <div class="kpi"><b>Commission paid</b><span id="k-paid">-</span></div>
 </div>
-<div class="note" id="note" hidden></div>
 
 <section>
 <h2>Leaderboard</h2>
-<p class="sub">Top 10 affiliates by VIP members sold.</p>
-<div class="card" id="board"><div class="row head"><div>#</div><div>Affiliate</div><div class="num sales">Sold</div><div class="num">Earned</div></div><div class="empty">Loading...</div></div>
+<p class="sub">Top 10 affiliates by VIP members sold. <span id="updated"></span></p>
+<div class="card" id="board"><div class="empty">Loading...</div></div>
 </section>
 
 <section>
@@ -98,55 +143,61 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="rules">
 <div class="rule"><b>Paid monthly</b>After the buyer's payment clears and they are verified on SAIS MatchMarket.</div>
 <div class="rule"><b>Never promise approval</b>Hosted buyer places are always subject to the organiser's approval.</div>
-<div class="rule"><b>Your code, your link</b>Share saisevents.com/vip-members.html?ref=YOURCODE one to one. No spam.</div>
+<div class="rule"><b>Who pays you</b>Your regional coordinator pays your 10% from their share, once a month.</div>
 </div>
 </section>
 </main>
 
 <footer><div class="wrap">SAIS Events &middot; MICE, International Trade and Business Events &middot; <a href="https://saisevents.com">saisevents.com</a><br>Questions about your commission? Ask your team lead.</div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// Published CSV of the "Dashboard" tab only (File > Share > Publish to web)
-const CSV_URL = '';
+var sb=window.supabase.createClient("https://hbobppslyikleonzvzxp.supabase.co","sb_publishable_G-a5q9AhRKqdAWIwDUonuA_BGVupI6s",{auth:{persistSession:false,autoRefreshToken:false}});
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var usd=function(n){return '$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0})};
+var current=null;
 
-const DEMO = [
- ['SAIS VIP Affiliate Dashboard'],[''],[''],
- ['VIP sold this month','VIP sold all time','Active affiliates'],['4','11','6'],[''],
- ['Sales value (USD)','Commission owed (USD)','Commission paid (USD)'],['$3,300','$120','$210'],[''],
- ['Leaderboard'],['Code','Name','VIP sales','Earned (USD)','Owed (USD)'],
- ['DAVID-SAMPLE1','Sample affiliate one','4','$120','$60'],['DAVID-SAMPLE2','Sample affiliate two','3','$90','$30'],['DAVID-SAMPLE3','Sample affiliate three','2','$60','$30'],['DAVID','Team lead','2','$0','$0'],
- [''],[''],[''],[''],[''],[''],[''],[''],
- ['VIP sales by month'],['Month','VIP sold','Sales value (USD)'],
- ['Jul 2026','0','$0'],['Aug 2026','0','$0'],['Sep 2026','1','$300'],['Oct 2026','2','$600'],['Nov 2026','4','$1,200'],['Dec 2026','4','$1,200']
-];
+sb.rpc('affiliate_coordinators').then(function(r){
+  var list=r.data||[];
+  $('f-coord').innerHTML='<option value="">Choose your coordinator</option>'+list.map(function(c){return '<option value="'+c.id+'">'+esc(c.first_name)+'</option>'}).join('');
+  $('chips').innerHTML='<button class="on" data-id="">All teams</button>'+list.map(function(c){return '<button data-id="'+c.id+'">'+esc(c.first_name)+"'s team</button>"}).join('');
+  $('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($('chips').children,function(x){x.classList.toggle('on',x===b)});current=b.dataset.id||null;load()};
+  var q=new URLSearchParams(location.search).get('team');
+  if(q){var m=list.find(function(c){return c.first_name.toLowerCase()===q.toLowerCase()});if(m){$('f-coord').value=m.id}}
+});
 
-function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);rows.push(r)}return rows}
-const g=(d,r,c)=>((d[r]||[])[c]||'').trim();
-const money=v=>{v=String(v||'').trim();if(!v)return '$0';if(v.startsWith('$'))return v;const n=parseFloat(v.replace(/,/g,''));return isNaN(n)?v:'$'+n.toLocaleString('en-US',{maximumFractionDigits:0})};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('jf').onsubmit=function(e){
+  e.preventDefault();var err=$('f-err');err.hidden=true;
+  if(!$('f-coord').value){err.textContent='Please choose your regional coordinator.';err.hidden=false;return}
+  if(!$('f-ok').checked){err.textContent='Please tick to agree to the affiliate rules.';err.hidden=false;return}
+  $('f-btn').disabled=true;$('f-btn').textContent='Making your code...';
+  sb.rpc('affiliate_signup',{p_coordinator:$('f-coord').value,p_name:$('f-name').value,p_whatsapp:$('f-wa').value,p_email:$('f-email').value||null,p_country:$('f-country').value||null}).then(function(r){
+    $('f-btn').disabled=false;$('f-btn').textContent='Get my code';
+    if(r.error){err.textContent=(r.error.message||'Something went wrong. Please try again.').replace(/^.*?: /,'');err.hidden=false;return}
+    var code=r.data.code, link='https://saisevents.com/vip-members.html?ref='+code;
+    $('d-code').textContent=code;$('d-link').textContent=link;
+    if(r.data.existing)$('d-msg').textContent='This WhatsApp number is already signed up, so here is your existing code. Share your link one to one.';
+    $('jf').hidden=true;$('done').hidden=false;$('done').scrollIntoView({behavior:'smooth',block:'center'});load();
+  });
+};
+$('d-copy').onclick=function(){var t=$('d-link').textContent;var ok=function(){$('d-copy').textContent='Copied'};
+  try{navigator.clipboard.writeText(t).then(ok,function(){sel()})}catch(x){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents($('d-link'));var s=getSelection();s.removeAllRanges();s.addRange(r)}};
 
-function render(d,live){
- const set=(id,v)=>document.getElementById(id).textContent=v||'0';
- set('k-month',g(d,4,0));set('k-all',g(d,4,1));set('k-aff',g(d,4,2));
- set('k-value',money(g(d,7,0)));set('k-owed',money(g(d,7,1)));set('k-paid',money(g(d,7,2)));
- let rows='';let n=0;
- for(let r=11;r<21;r++){const code=g(d,r,0);if(!code||/^example/i.test(g(d,r,1))||/EXAMPLE/.test(code))continue;n++;
-  rows+=`<div class="row"><div><span class="rank">${n}</span></div><div class="who"><strong>${esc(g(d,r,1)||code)}</strong><small>${esc(code)}</small></div><div class="num sales">${esc(g(d,r,2)||'0')}</div><div class="num">${esc(money(g(d,r,3)))}</div></div>`}
- document.getElementById('board').innerHTML='<div class="row head"><div>#</div><div>Affiliate</div><div class="num sales">Sold</div><div class="num">Earned</div></div>'+(rows||'<div class="empty">No sales yet. The first name on this board could be yours.</div>');
- const months=[];for(let r=25;r<31;r++){if(g(d,r,0))months.push([g(d,r,0),parseFloat(g(d,r,1))||0])}
- const max=Math.max(1,...months.map(m=>m[1]));
- document.getElementById('bars').innerHTML=months.map(m=>`<div class="bar"><em>${m[1]}</em><i style="height:${Math.round(m[1]/max*85)}%"></i></div>`).join('');
- document.getElementById('labels').innerHTML=months.map(m=>`<div>${esc(m[0].split(' ')[0])}</div>`).join('');
- const now=new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
- document.getElementById('updated').textContent=live?'Last checked '+now:'Preview with sample numbers';
- const note=document.getElementById('note');
- if(!live){note.hidden=false;note.textContent='Preview: these are sample numbers, not real sales.'}else note.hidden=true;
-}
-
-async function load(){
- if(!CSV_URL){render(DEMO,false);return}
- try{const res=await fetch(CSV_URL+(CSV_URL.includes('?')?'&':'?')+'t='+Date.now());if(!res.ok)throw 0;render(parseCSV(await res.text()),true)}
- catch(e){document.getElementById('updated').textContent='Could not load the latest numbers. Please refresh in a minute.'}
+function load(){
+  sb.rpc('affiliate_dashboard',{p_coordinator:current}).then(function(r){
+    if(r.error||!r.data){$('updated').textContent='Could not load the latest numbers. Please refresh.';return}
+    var d=r.data;
+    $('k-month').textContent=d.month;$('k-all').textContent=d.all;$('k-aff').textContent=d.affiliates;
+    $('k-value').textContent=usd(d.value);$('k-owed').textContent=usd(d.owed);$('k-paid').textContent=usd(d.paid);
+    var b=d.board||[];
+    $('board').innerHTML='<div class="row head"><div>#</div><div>Affiliate</div><div class="num sales">Sold</div><div class="num">Earned</div></div>'+(b.length?b.map(function(a,i){return '<div class="row"><div><span class="rank">'+(i+1)+'</span></div><div class="who"><strong>'+esc(a.name)+'</strong><small>'+esc(a.code)+'</small><small>'+esc(a.coord)+"'s team</small></div><div class=\"num sales\">"+a.sold+'</div><div class="num">'+usd(a.earned)+'</div></div>'}).join(''):'<div class="empty">No affiliates yet. The first name on this board could be yours.</div>');
+    var ms=d.months||[],max=Math.max.apply(null,[1].concat(ms.map(function(m){return m.n})));
+    $('bars').innerHTML=ms.map(function(m){return '<div class="bar"><em>'+m.n+'</em><i style="height:'+Math.round(m.n/max*85)+'%"></i></div>'}).join('');
+    $('labels').innerHTML=ms.map(function(m){return '<div>'+esc(m.m)+'</div>'}).join('');
+    $('updated').textContent='Last checked '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'.';
+  });
 }
 load();setInterval(load,120000);
 </script>
