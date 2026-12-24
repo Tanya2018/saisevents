@@ -1,7 +1,7 @@
 {
   "id": "/market.html",
-  "name": "SAIS MatchMarket",
-  "short_name": "MatchMarket",
+  "name": "SAIS B2B MARKET",
+  "short_name": "SAIS B2B MARKET",
   "description": "Meet verified manufacturers directly from the factory. No middlemen. Message them and book B2B meetings for free.",
   "start_url": "/market.html",
   "scope": "/",
