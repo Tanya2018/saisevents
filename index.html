@@ -472,6 +472,12 @@ footer{padding:44px 0 36px;border-top:1px solid rgba(217,180,73,.22)}
 .mm .btn-line-dark{border:2px solid var(--jungle);color:var(--jungle);background:transparent}
 .mm .btn-line-dark:hover{background:var(--jungle);color:var(--gold)}
 .mm-note{font-size:14px;font-weight:600}
+.mm-app{display:flex;align-items:center;gap:16px;margin-top:22px;max-width:560px;padding:14px 18px 14px 14px;border-radius:20px;background:var(--jungle);color:var(--cream);text-decoration:none;box-shadow:0 10px 24px rgba(4,33,26,.22)}
+.mm-app:hover{background:#0B3A2C}
+.mm-app img{width:64px;height:64px;border-radius:15px;flex:none;border:1px solid rgba(217,180,73,.5)}
+.mm-app span{flex:1;min-width:0;font-size:15px;line-height:1.4;color:rgba(246,240,226,.88)}
+.mm-app b{display:block;font-size:18px;line-height:1.25;color:var(--gold)}
+.mm-app svg{width:24px;height:24px;flex:none;color:var(--gold)}
 /* ===== MICE upgrade, November 2026 ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html,body{overflow-x:clip}
@@ -523,6 +529,7 @@ html,body{overflow-x:clip}
 @media(min-width:361px){.mobile-menu li:nth-last-child(2) a,.mobile-menu li:nth-last-child(3) a{border-bottom:0}}
 .mobile-menu .mm-cta{grid-column:1/-1}
 .mobile-menu .mm-reg{display:block;width:100%;box-sizing:border-box;padding:15px;margin-top:14px}
+.mobile-menu .mm-reg.mm-get{margin-top:0;background:var(--gold);color:var(--jungle)}
 .nav.menu-open .jump{display:none}
 @media(max-width:360px){.mobile-menu ul{grid-template-columns:1fr}}
 
@@ -709,7 +716,7 @@ section[id]{scroll-margin-top:130px}
       <li><a href="#about">About us</a></li>
       <li><a href="faq.html">FAQs</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="mm-cta"><a class="mm-reg" href="market.html">Register on MatchMarket</a></li>
+      <li class="mm-cta"><a class="mm-reg" href="market.html">Register on MatchMarket</a><a class="mm-reg mm-get" href="/app">Get the SAIS B2B MARKET app</a></li>
     </ul>
   </nav>
 </header>
@@ -1277,6 +1284,11 @@ section[id]{scroll-margin-top:130px}
       <a class="btn btn-line-dark" href="demo.html">See how a deal comes together</a>
       <span class="mm-note">Takes 3 minutes. Approved within 1 working day.</span>
     </div>
+    <a class="mm-app" href="/app">
+      <img src="mm-app-192.png" alt="" width="64" height="64" loading="lazy">
+      <span><b>Get the SAIS B2B MARKET app</b>MatchMarket on your phone. Free to install.</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+    </a>
   </div>
 </section>
 
@@ -1686,6 +1698,7 @@ section[id]{scroll-margin-top:130px}
         <a href="#expos">Upcoming expos</a>
         <a href="#past-expos">Past expos</a>
         <a href="matchmarket.html">SAIS MatchMarket</a>
+        <a href="/app">SAIS B2B MARKET app</a>
         <a href="membership.html">Membership</a>
         <a href="vip-members.html">VIP Members Programme</a>
         <a href="farmers.html">SAIS Farmer Register</a>
