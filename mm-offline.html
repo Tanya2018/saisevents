@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00291F">
+<title>No connection | SAIS MatchMarket</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#00291F;color:#F7F2E6;font:17px/1.55 Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font:800 28px/1.2 Manrope,system-ui,sans-serif;margin:20px 0 8px}
+p{margin:0 auto 24px;max-width:32ch;color:#C9D6CF}
+button{border:0;border-radius:14px;background:linear-gradient(180deg,#F1CB62,#D9A22F);color:#1B1505;font:inherit;font-weight:700;padding:14px 28px;cursor:pointer}
+button:focus-visible{outline:2px solid #F7F2E6;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#C9962E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M13.8 10.2A10 10 0 0 1 19 12.9"/><path d="M1.4 9a15 15 0 0 1 4.7-3"/><path d="M10 5a15 15 0 0 1 12.6 4"/><path d="M12 20h.01"/></svg>
+<h1>You are offline</h1>
+<p>MatchMarket needs the internet. Check your data or Wi-Fi, then try again.</p>
+<button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>addEventListener('online',function(){location.reload()})</script>
+</body>
+</html>

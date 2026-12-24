@@ -7,19 +7,25 @@
 <meta name="description" content="SAIS MatchMarket. Meet vetted buyers, suppliers, manufacturers, importers, exporters and expo organisers, matched by AI.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/sais-events-icon.png">
-<link rel="apple-touch-icon" href="/sais-events-touch-icon.png">
+<link rel="apple-touch-icon" href="/mm-app-touch-180.png">
+<link rel="manifest" href="/mm.webmanifest">
+<meta name="theme-color" content="#00291F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MatchMarket">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('sais_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 /* Layout: app shell. Deep green brand bar on top, side nav on wide screens, bottom tab bar on phones. */
 :root{
-  --brand:#04211A; --brand-2:#0B3A2E; --gold:#C9962E; --gold-ink:#7A5A0E;
-  --bg:#F6F3EA; --surface:#FFFDF8; --surface-2:#EFEADB; --line:#E0D6BC;
+  --brand:#00291F; --brand-2:#003B2D; --gold:#D6A52A; --gold-ink:#7A5A0E;
+  --bg:#FDFCF8; --surface:#FFFFFF; --surface-2:#F6F3E8; --line:#E3E6DF;
   --fg:#0D1411; --muted:#4E5A54; --on-brand:#F7F2E6;
-  --good:#1F7A4D; --good-bg:#E2F2E9; --warn:#9A6A00; --warn-bg:#FBF0D6; --bad:#B3261E; --bad-bg:#FBE4E2;
-  --f-display:'Fraunces',Georgia,serif; --f-body:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --good:#006B45; --good-bg:#D3F6DF; --warn:#7A4E00; --warn-bg:#FCEBC2; --title:#003B2D; --bad:#B3261E; --bad-bg:#FBE4E2;
+  --f-display:Manrope,Segoe UI,Roboto,sans-serif; --f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme]){
   --bg:#0A1612; --surface:#10211B; --surface-2:#16302A; --line:#26443A;
@@ -33,7 +39,7 @@
 :root[data-theme="white"]{
   --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F2F4F3; --line:#E1E5E3;
   --fg:#0D1411; --muted:#55605A; --gold-ink:#7A5A0E; color-scheme:light}
-:root[data-theme="sand"]{color-scheme:light}
+:root[data-theme="sand"]{--bg:#F6F3EA; --surface:#FFFDF8; --surface-2:#EFEADB; --line:#E0D6BC; color-scheme:light}
 :root[data-theme="dark"]{
   --brand:#111315; --brand-2:#1C1F22;
   --bg:#0E0F10; --surface:#17191B; --surface-2:#212427; --line:#30343A;
@@ -52,7 +58,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--on-brand);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top img{height:34px;width:auto}
 .top .name{font-family:var(--f-display);font-size:18px;font-weight:700;letter-spacing:.2px}
@@ -102,8 +108,8 @@ main{min-width:0;padding-block:22px 110px;padding-left:max(16px,env(safe-area-in
 .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;background:var(--surface-2);color:var(--fg)}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn.pri{background:var(--brand);color:var(--on-brand)}
-@media (prefers-color-scheme: dark){:root:not([data-theme]) .btn.pri{background:var(--gold);color:#04211A}}
-:root[data-theme="jungle"] .btn.pri,:root[data-theme="dark"] .btn.pri,:root[data-theme="ocean"] .btn.pri{background:var(--gold);color:#04211A}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) .btn.pri.x{background:var(--gold);color:#04211A}}
+:root[data-theme="jungle"] .btn.pri.x,:root[data-theme="dark"] .btn.pri.x,:root[data-theme="ocean"] .btn.pri.x{background:var(--gold);color:#04211A}
 .btn.gold{background:var(--gold);color:var(--brand)}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--muted)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -225,7 +231,7 @@ nav.tabs{display:none}
   .back{display:inline-block}
   .form{grid-template-columns:minmax(0,1fr)}
   .bar{grid-template-columns:96px 1fr 30px}
-  .head h1{font-size:24px}
+  .head h1{font-size:31px}
   .who span{display:none}
   .top{gap:8px 10px}
   .top img{height:28px}
@@ -277,6 +283,126 @@ nav .tile,.menu-grid .tile{display:flex;flex-direction:column;align-items:center
 .msearch{margin:6px 0 14px}.msearch input{width:100%}
 [data-s][hidden]{display:none!important}
 .qcount{font-size:13px;color:var(--muted,#667);margin:-6px 0 12px}
+/* ---------- app look: green bars, gold accents ---------- */
+@media (prefers-color-scheme: dark){:root:not([data-theme]){--title:var(--fg)}}
+:root[data-theme="jungle"],:root[data-theme="dark"],:root[data-theme="ocean"]{--title:var(--fg)}
+.top{background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+.top .name{font-weight:800;letter-spacing:-.01em}
+.btn{border-radius:12px}
+.btn.gold,.goldgrad{background:linear-gradient(180deg,#F8D566,#E0AF34 62%,#D6A52A);color:#1B1505}
+.btn.pri{background:linear-gradient(180deg,#00492F,#00291F);color:#fff}
+.btn.line{background:var(--surface);border:1.5px solid #2B6B51;color:var(--title)}
+.btn.big{width:100%;min-height:54px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:12px}
+.btn.big svg{width:24px;height:24px}
+.sendw{position:relative}.btn.share{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.btn.share svg{width:12px;height:12px}
+.sendm{position:absolute;right:0;top:calc(100% + 8px);z-index:40;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,30,22,.32);padding:6px;display:grid;min-width:196px}.sendm[hidden]{display:none}
+.sendm button{background:none;border:0;border-radius:10px;text-align:left;padding:13px 14px;font-size:15px;font-weight:600;color:#202824;min-height:44px}.sendm button:hover{background:#F6F3E8}
+.btn.share{background:linear-gradient(180deg,#118352,#006B45);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.head h1{color:var(--title);font-size:31px;line-height:1.08}
+.badge{display:inline-block;background:var(--warn-bg);color:var(--warn);font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;border-radius:9px;padding:6px 14px;margin-bottom:12px}
+.aicard{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;border-radius:16px;background:linear-gradient(120deg,#00291F,#005338);color:#fff;padding:18px 16px}
+.aicard .fi{width:56px;height:56px;color:#F1C24B;flex:none}
+.aicard b{display:block;color:#F1C24B;font-size:19px;font-weight:800}
+.aicard span.tx{flex:1;min-width:0;font-size:14.5px;line-height:1.4}
+.aicard .go{width:22px;height:22px;color:#F1C24B;flex:none}
+.sbox{position:relative;display:block}
+.sbox svg{position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--title);pointer-events:none}
+.sbox input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);padding:10px 14px 10px 50px;font-size:16px}
+.sbox input::placeholder{font-size:14.5px;letter-spacing:-.01em}
+.slabel{font-weight:800;font-size:17px;margin:4px 0 8px;display:block;color:var(--fg)}
+.inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ind{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:112px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;font-size:14px;line-height:1.25;padding:12px 4px;box-shadow:0 2px 6px rgba(4,33,26,.06)}
+.ind svg{width:38px;height:38px;color:var(--good)}
+.ind[aria-pressed="true"]{border:2px solid var(--gold);background:var(--warn-bg)}
+.ind[aria-pressed="true"],.ind[aria-pressed="true"] svg{color:var(--warn)}
+.searching .inds,.searching .aicard{display:none}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;scroll-margin-top:80px}
+.rhead h2{font-size:22px;color:var(--title)}
+.card{border-radius:16px;box-shadow:0 2px 8px rgba(4,33,26,.05)}
+.coname{background:none;border:0;padding:0;text-align:left;font-weight:800;font-size:17px;line-height:1.25;color:var(--fg)}
+.tick{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-left:6px;color:#148A45}
+.tag{font-size:13px;padding:4px 11px;border-radius:9px}
+.tag svg{width:15px;height:15px;vertical-align:-2.5px;margin-right:5px;color:#148A45}
+.cohero{position:relative;height:190px;border-radius:18px 18px 0 0;overflow:hidden;background:radial-gradient(120% 140% at 85% 0,#006B45,#00291F 62%)}
+.cohero>img{width:100%;height:100%;object-fit:cover;display:block}
+  .cohero>svg.bg{position:absolute;right:26px;top:28px;width:104px;height:104px;color:#F1C24B;opacity:.9}
+.cohero .bk{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(4,33,26,.72);color:#fff;display:grid;place-items:center}
+.cohero .bk svg{width:24px;height:24px}
+.cohero .vb{position:absolute;right:12px;bottom:30px;background:#E4FBEA;color:#0C5B31;font-weight:800;font-size:14px;border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.cohero .vb svg{width:18px;height:18px;color:#148A45}
+.cobody{position:relative;background:var(--surface);border-radius:20px;margin-top:-20px;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.cotop{display:flex;gap:16px;align-items:center}
+.cotop .av{width:68px;height:68px;border-radius:50%;font-size:22px}
+.cotop .av.fac{background:#0A3B29}.cotop .av.fac svg{width:38px;height:38px}
+.cotop h1{font-size:23px;line-height:1.15;color:var(--title);overflow-wrap:anywhere}
+.cotop p{margin:4px 0 0;color:var(--muted)}
+.cophotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cophotos button{border:0;padding:0;background:var(--surface-2);border-radius:10px;overflow:hidden;aspect-ratio:1}
+.cophotos img{width:100%;height:100%;object-fit:cover;display:block}
+.cofacts{margin:0;display:grid;border-top:1px solid var(--line)}
+.cofacts div{padding:10px 0;border-bottom:1px solid var(--line)}
+.cofacts dt{font-size:13px;color:var(--muted);font-weight:600}.cofacts dd{margin:2px 0 0;overflow-wrap:anywhere}
+.copage{max-width:640px;width:100%;margin:0 auto}
+.mtitle{display:flex;align-items:center;gap:14px}.mtitle svg{width:42px;height:42px;color:var(--title);flex:none}
+.mt{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(4,33,26,.05);padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:start}
+.mt .day{background:linear-gradient(180deg,#FDF1D2,#F8E1AC);color:#1B1505;border-radius:12px;min-width:78px;text-align:center;padding:9px 8px;line-height:1.2;font-weight:600}
+.mt .day b{display:block;font-size:27px;font-weight:800}
+.mt .inf{display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:4px}
+.mt .inf>span{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--fg)}
+.mt .inf>span svg{width:18px;height:18px;flex:none;color:#1477B8}.mt .inf>span.tm svg{color:var(--muted)}
+.mt .act{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt .act .btn{flex:1;min-height:46px}
+.mt .pill{font-size:14.5px;padding:5px 14px;border-radius:10px}
+.photoed{display:flex;gap:10px;flex-wrap:wrap}
+.photoed figure{margin:0;width:84px}.photoed img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.photoed button{font-size:13px;margin-top:4px}
+.themerow{display:none}
+nav.side button[aria-current="page"]{background:linear-gradient(180deg,#F8D566,#D6A52A);color:#1B1505}
+@media (max-width:820px){
+  .top .theme-pick{display:none}
+  .themerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-weight:600}
+  .themerow select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px}
+  nav.tabs{background:linear-gradient(180deg,#003B2D,#00291F);border-top:0;border-radius:16px 16px 0 0;padding-top:8px;box-shadow:0 -4px 16px rgba(4,33,26,.18)}
+  nav.tabs button{color:#E9F1ED;border-radius:14px;font-weight:700}
+  nav.tabs button svg{width:25px;height:25px}
+  nav.tabs button[aria-current="page"]{background:linear-gradient(180deg,#F8D566,#D6A52A);color:#1B1505}
+  nav.tabs button .n{background:#D9261C;color:#fff;font-size:12px;min-width:20px;text-align:center;padding:1px 6px;top:0;right:16%}
+  .cohero{margin:-22px -16px 0;border-radius:0;height:210px}
+  .cobody{margin:-20px -16px 0;border-radius:22px 22px 0 0}
+}
+@media (max-width:389px){.head h1{font-size:28px!important}.ind{font-size:13px}}
+/* phone app */
+.getapp{display:flex;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.getapp[hidden]{display:none}
+.getapp img{width:40px;height:40px;border-radius:10px;flex:none}
+.getapp div{flex:1;min-width:0;line-height:1.3;font-size:13px;color:var(--muted)}
+.getapp b{display:block;font-size:14.5px;color:var(--fg)}
+.getapp .x{background:none;border:0;color:var(--muted);font-size:22px;line-height:1;min-width:40px;min-height:40px;margin-right:-10px}
+@media (max-width:820px){
+  /* 16px stops iPhones zooming in when a member taps a box */
+  input,select,textarea,label.f input,label.f select,label.f textarea,.compose textarea{font-size:16px}
+  .theme-pick{font-size:14px}
+  @media (max-width:389px){.top{flex-wrap:nowrap;gap:8px}.top .name{font-size:15px}.theme-pick{width:66px;padding:6px 4px}.acct .btn{white-space:nowrap}}
+  /* matches come first: filters sit on one line that slides sideways */
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:9px 14px}
+  .wrap{gap:14px}
+  /* meetings: buttons drop below the company name instead of squeezing it */
+  .li .t{flex:1 1 170px}
+  .li>.row{flex:1 1 100%}.li>.row .btn{flex:1}
+  /* an open chat fills the screen, with the writing box always in view */
+  .head:has(+ .chat.open){display:none}
+  .chat.open{min-height:0}
+  .chat.open .msgs{flex:none;max-height:none;height:max(150px,calc(100dvh - 404px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
+  .conv .ch>div:not(.row){flex:1;min-width:0;line-height:1.25}
+  .conv .ch .row{margin-left:0;flex:1 1 100%}.conv .ch .row .btn{flex:1}
+  /* keep the Help button off the Menu tab */
+  body:not(.nonav) #sh-btn{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  body:has(.chat.open) #sh-btn,body:has(#menuSheet:not([hidden])) #sh-btn,body:has(.chat.open) .getapp{display:none!important}
+  body:not(.nonav) #sh-panel{bottom:calc(146px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 220px)}
+}
+.mm-installed body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 </style></head>
 <body>
 <header class="top">
@@ -287,6 +413,12 @@ nav .tile,.menu-grid .tile{display:flex;flex-direction:column;align-items:center
     <option value="">Auto</option><option value="white">White</option><option value="sand">Sand</option><option value="jungle">Jungle</option><option value="dark">Dark</option><option value="ocean">Ocean</option>
   </select>
 </header>
+<div class="getapp" id="getApp" hidden>
+  <img src="/mm-app-192.png" alt="" width="40" height="40">
+  <div><b>Get the MatchMarket app</b>Free on your home screen</div>
+  <a class="btn gold small" href="/app.html" data-app-install>Get it</a>
+  <button type="button" class="x" data-app-later aria-label="Not now">&times;</button>
+</div>
 <div class="shell">
   <nav class="side" id="sideNav" aria-label="Main"></nav>
   <main><div class="wrap" id="view"><p class="empty">Loading…</p></div></main>
@@ -297,6 +429,7 @@ nav .tile,.menu-grid .tile{display:flex;flex-direction:column;align-items:center
   <div class="sheet-card" role="dialog" aria-label="MatchMarket menu">
     <div class="sheet-head"><b>MatchMarket</b><button type="button" class="btn ghost small" data-menuclose>Close</button></div>
     <div class="menu-grid" id="menuGrid"></div>
+    <label class="themerow">Screen colour<select data-theme2 aria-label="Screen colour"><option value="">Auto</option><option value="white">White</option><option value="sand">Sand</option><option value="jungle">Jungle</option><option value="dark">Dark</option><option value="ocean">Ocean</option></select></label>
   </div>
 </div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
@@ -313,9 +446,31 @@ const SB_KEY='sb_publishable_G-a5q9AhRKqdAWIwDUonuA_BGVupI6s';
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 
 const ICON={
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
+ factory:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5h2.6l.7 9.2 4.7-3v3l4.8-3v3L22 8.6V21H2V13z"/><path d="M5.2 15.2h2.6v2.2H5.2zM10.7 15.2h2.6v2.2h-2.6zM16.2 15.2h2.6v2.2h-2.6z" fill="#04211A"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.6 3.6 0 0 1 0 6.8"/><path d="M18.5 14.3A6.5 6.5 0 0 1 21.5 20"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+ right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+ left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ tick:'<svg class="tick" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.500l6.300-.8z"/></svg>',
+ starf:'<svg viewBox="0 0 24 24" fill="#D9A22F" stroke="#A87613" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M17 10.500l5-3.500v10l-5-3.500z"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ i_food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C3 9 10 4 20 4c0 10-4 17-13 15"/><path d="M4 21c2-6 6-9 11-11"/></svg>',
+ i_pack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.500l8.500 4.700v9.600L12 21.500l-8.500-4.700V7.200z"/><path d="M3.500 7.200L12 12l8.500-4.800M12 12v9.500M7.700 4.900l8.500 4.800"/></svg>',
+ i_mach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/><circle cx="12" cy="12" r="6.500"/></svg>',
+ i_build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V5M12 21V5M8 5h13M3 8l7-6 11 3M8 9h4M8 13h4M8 17h4M5 21h10M18 5v5M16.500 10h3v3h-3zM3 8h5"/></svg>',
+ i_text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L2.500 6.500 5 11l2-1v11h10V10l2 1 2.500-4.500L16 3a4 4 0 0 1-8 0z"/></svg>',
+ i_agri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-5-3-7-8-7 0 5 3 7 8 7z"/><path d="M12 15c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg>',
+ i_health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M12 9.500v5M9.500 12h5"/></svg>',
+ i_energy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.500 13.500H11L10 22l8.500-11.500H12z"/></svg>',
  hosted:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
  organisers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>',
- matches:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg>',
+ matches:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
  messages:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
  meetings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
  deals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
@@ -347,7 +502,7 @@ const COLORS=['#0B6E4F','#7A5A0E','#2D4E8C','#8C2D4E','#4E6B2D','#5B3F8C','#8C5A
 const STEPS=['Proposed','Negotiating','Accepted','Delivered'];
 const STOP=new Set('and the for with from our your that this are have has its into per all any can new more less than also only very who what when where which their they them you we us of in on to a an or as at by be is it'.split(' '));
 
-const S={user:null,me:null,admin:false,view:'matches',filter:'All',open:null,cos:[],matches:[],convs:[],msgs:{},last:{},meetings:[],deals:[],items:{},events:{},loading:true,qs:{}};
+const S={user:null,me:null,admin:false,view:'matches',filter:null,ind:'',more:false,cid:null,photos:null,open:null,cos:[],matches:[],convs:[],msgs:{},last:{},meetings:[],deals:[],items:{},events:{},loading:true,qs:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
@@ -426,6 +581,7 @@ async function loadAll(){
  {const rq=await sb.from('requests').select('*').order('created_at',{ascending:false}).limit(300);S.reqs=rq.error?[]:(rq.data||[])}
  {const cr=await sb.from('coordinators').select('*').eq('user_id',uid).maybeSingle();S.coord=cr.error?null:(cr.data||null)}
  if(S.admin){const ca=await sb.from('coordinators').select('*').order('created_at',{ascending:false});S.coords=ca.error?null:(ca.data||[])}
+ {const ph=await sb.from('company_photos').select('id,company_id,url').order('created_at');if(ph.error)S.photos=null;else{S.photos=new Map();(ph.data||[]).forEach(x=>{if(!S.photos.has(x.company_id))S.photos.set(x.company_id,[]);S.photos.get(x.company_id).push(x)})}}
  S.loading=false;
 }
 async function loadMsgs(cid){const r=await sb.from('messages').select('*').eq('conversation_id',cid).order('created_at');S.msgs[cid]=r.data||[]}
@@ -591,7 +747,7 @@ function closeMenu(){const m=$('#menuSheet');if(!m||m.hidden)return;m.classList.
 function renderNav(){
  const show=S.user&&(S.me||S.admin||S.coord);
  const items=show?navItems():[];
- const btn=([k,l,n])=>`<button data-go="${k}" ${S.view===k?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${n?`<span class="n">${n}</span>`:''}</button>`;
+ const btn=([k,l,n])=>`<button data-go="${k}" ${(S.view==='company'?'matches':S.view)===k?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${n?`<span class="n">${n}</span>`:''}</button>`;
  $('#sideNav').innerHTML=items.map(btn).join('');
  // Phones: 3 main tabs plus a Menu button that opens every section as large tiles
  const MAIN=S.me?['matches','messages','meetings']:items.slice(0,3).map(i=>i[0]);
@@ -601,7 +757,7 @@ function renderNav(){
  $('#tabNav').innerHTML=show?items.filter(i=>MAIN.includes(i[0])).map(btn).join('')+`<button data-menu="1" aria-haspopup="true" ${onRest?'aria-current="page"':''}>${ICON.menu}<span>Menu</span>${restN?`<span class="n">${restN}</span>`:''}</button>`:'';
  $('#menuGrid').innerHTML=items.map(([k,l,n])=>`<button data-go="${k}" class="tile" ${S.view===k?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${n?`<span class="n">${n}</span>`:''}</button>`).join('');
  document.body.classList.toggle('nonav',!show);
- $('#acct').innerHTML=S.user?`<span>${esc(S.user.email)}</span><button class="btn ghost small" data-logout>Log out</button>`:'';
+ $('#acct').innerHTML=S.user?`<span>${esc(S.user.email)}</span><button class="btn ghost small" data-logout>Log out</button><div class="sendw"><button class="btn share small" data-appshare aria-haspopup="true" aria-expanded="false">Send ${ICON.down}</button><div class="sendm" id="sendMenu" hidden><button type="button" data-sendwa>Send on WhatsApp</button><button type="button" data-sendcopy>Copy the link</button></div></div>`:'';
 }
 function go(v){closeMenu();S.view=v;if(v!=='messages')S.open=null;render();window.scrollTo(0,0)}
 
@@ -614,7 +770,7 @@ function viewAuth(mode){
  return `${expoNote()}<div class="authbox card">
   <span class="eyebrow">SAIS MatchMarket</span>
   <h1>${mode==='signup'?'Create your account':'Log in'}</h1>
-  <p class="muted">Meet vetted buyers, suppliers, manufacturers, importers, exporters and expo organisers. Our AI matchmaker introduces you to the right companies.</p>
+  <p class="muted">Meet verified manufacturers directly from the factory. No middlemen. Manufacturers, meet verified buyers. It's free for both.</p>
   <form id="authForm" class="stack" data-mode="${mode}">
    <label class="f">Email<input id="a_email" type="email" autocomplete="email" required></label>
    <label class="f">Password<input id="a_pw" type="password" minlength="8" autocomplete="${mode==='signup'?'new-password':'current-password'}" required></label>
@@ -635,6 +791,13 @@ function readExpoCats(){const out={};document.querySelectorAll('[data-xc]').forE
 function expoCatsHTML(sel,det){det=det||{};const list=sel.filter(n=>EXPO_CATS[n]);
  if(!list.length)return '<p class="muted small">Tick an expo above to choose your categories for it.</p>';
  return list.map(n=>{const c=EXPO_CATS[n],d=det[n]||{};return `<div class="xcat"><h4>${esc(n)}</h4>${['a','b'].map(g=>`<div class="grp">${esc(c[g][0])}</div><div class="opts">${c[g][1].map(o=>`<label><input type="checkbox" data-xc="${esc(n)}|${g}|${esc(o)}" ${(d[g]||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>${c[g][1].includes('Other')?`<input type="text" data-xo="${esc(n)}|${g}" value="${esc(d[g+'_other']||'')}" placeholder="If Other, please specify">`:''}`).join('')}</div>`}).join('')}
+function photoEd(){const ph=(S.photos&&S.me&&S.photos.get(S.me.id))||[];
+ return `<div class="photoed">${ph.map(p=>`<figure><img src="${esc(p.url)}" alt="Your company photo"><button type="button" class="link" data-delphoto="${p.id}">Remove</button></figure>`).join('')}</div>${ph.length<4?`<label class="filebtn" for="p_photos" style="margin-top:10px"><span>Add photos</span></label><input class="fileinput" type="file" id="p_photos" accept="image/png,image/jpeg,image/webp" multiple>`:''}`}
+async function shrink(file){const u=URL.createObjectURL(file);try{const i=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=()=>no(new Error('bad image'));x.src=u});const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);for(const q of [.82,.65,.45]){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1000000)return b}throw new Error('too big')}finally{URL.revokeObjectURL(u)}}
+document.addEventListener('change',async e=>{if(e.target.id!=='p_photos')return;const have=(S.photos.get(S.me.id)||[]).length,files=[...e.target.files].slice(0,4-have);const lab=document.querySelector('label[for=p_photos] span');let bad=0;
+ for(let n=0;n<files.length;n++){if(lab)lab.textContent=`Adding photo ${n+1} of ${files.length}…`;try{const b=await shrink(files[n]),path=S.user.id+'/photo-'+Date.now()+'-'+n+'.jpg';const up=await sb.storage.from('company-logos').upload(path,b,{upsert:false,contentType:'image/jpeg'});if(up.error)throw up.error;
+  const r=await sb.from('company_photos').insert({company_id:S.me.id,url:sb.storage.from('company-logos').getPublicUrl(path).data.publicUrl}).select().single();if(r.error)throw r.error;if(!S.photos.has(S.me.id))S.photos.set(S.me.id,[]);S.photos.get(S.me.id).push(r.data)}catch(x){console.error(x);bad++}}
+ const el=$('#photoBox');if(el)el.innerHTML=photoEd();toast(bad?'Some photos could not be added. Please try again.':'Photos added')});
 function profileForm(m,first){
  m=m||{};const pv=m.private||{};
  return `<form class="card form" id="prof">
@@ -672,6 +835,7 @@ function profileForm(m,first){
    <input class="fileinput" type="file" id="p_logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
    <span class="muted small">PNG, JPG or WebP, up to 1 MB. A square logo looks best. Your logo shows on your match card.</span>
   </div>
+  ${!first&&S.photos?`<div class="f full"><span>Factory and product photos</span><span class="muted small">Up to 4 photos. They show on your company page. Use your own photos, with no phone numbers on them.</span><div id="photoBox">${photoEd()}</div></div>`:''}
   <div class="f full"><span>Company profile (optional)</span>
    <label class="filebtn" for="p_file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span id="fileLabel">${m.profile_file?'Replace company profile':'Upload company profile'}</span></label>
    <input class="fileinput" type="file" id="p_file" accept=".pdf,.ppt,.pptx,.doc,.docx,.jpg,.jpeg,.png">
@@ -695,7 +859,7 @@ function pendingBanner(){
 
 function sTxt(c,extra){return esc([c.name,c.role,c.city,c.country,c.sells,c.wants,(c.expos||[]).join(' '),extra||''].join(' ').toLowerCase())}
 function searchBox(id,ph){return `<label class="f msearch">Search<input type="search" data-q="${id}" value="${esc(S.qs[id]||'')}" placeholder="${ph}" autocomplete="off"></label><p class="qcount" id="${id}-n" aria-live="polite"></p>`}
-function applySearch(){document.querySelectorAll('[data-q]').forEach(q=>{const t=(q.value||'').trim().toLowerCase(),box=document.getElementById(q.dataset.q);if(!box)return;const items=box.querySelectorAll('[data-s]');let n=0;items.forEach(el=>{const hay=el.dataset.s,sq=hay.replace(/[^a-z0-9]/g,''),tq=t.replace(/[^a-z0-9]/g,'');const hit=!t||t.split(/\s+/).every(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(hay))||(tq.length>2&&sq.includes(tq));el.hidden=!hit;if(hit)n++});const lab=document.getElementById(q.dataset.q+'-n');if(lab)lab.textContent=t?(n+(n===1?' company matches':' companies match')+' your search'):''})}
+function applySearch(){document.body.classList.toggle('searching',S.view==='matches'&&!!String(S.qs.mgrid||'').trim());document.querySelectorAll('[data-q]').forEach(q=>{const t=(q.value||'').trim().toLowerCase(),box=document.getElementById(q.dataset.q);if(!box)return;const items=box.querySelectorAll('[data-s]');let n=0;items.forEach(el=>{const hay=el.dataset.s,sq=hay.replace(/[^a-z0-9]/g,''),tq=t.replace(/[^a-z0-9]/g,'');const hit=!t||t.split(/\s+/).every(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(hay))||(tq.length>2&&sq.includes(tq));el.hidden=!hit;if(hit)n++});const lab=document.getElementById(q.dataset.q+'-n');if(lab)lab.textContent=t?(n+(n===1?' company matches':' companies match')+' your search'):''})}
 function expoCards(){
  const taken=new Set(S.cos.filter(c=>c.role==='Organiser'&&c.status==='approved').flatMap(c=>c.expos||[]));
  return ORG_EXPOS.filter(e=>!taken.has(e.n)&&(!S.expoF||S.expoF===e.n)).map(e=>`<article class="card" data-s="${esc([e.n,e.p,e.s,e.k,'organiser expo'].join(' ').toLowerCase())}">
@@ -719,24 +883,75 @@ function viewMembership(){
  </div>
  <p class="muted small">Every application is reviewed by our team. Hosted buyer places are decided by each expo organiser. <a href="terms.html#vip" target="_blank" rel="noopener">Terms and conditions</a></p>`;
 }
-function viewMatches(){
- const JV='Joint Venture Programmes';
- const list=suggestions().filter(x=>S.filter==='All'||(S.filter===JV?x.c.jv_open:x.c.role===S.filter)).filter(x=>!S.expoF||(x.c.expos||[]).includes(S.expoF));
- const fromAgent=S.matches.length;
- return `${pendingBanner()}${profileBanner()}<div class="head"><div><span class="eyebrow">AI matchmaking</span><h1>Your best matches</h1><p>Vetted companies ranked by how well they fit what you sell, buy and the markets you want.</p></div></div>
- <div class="agent"><span class="dot pulse">${ICON.bot}</span><div><b>Matchmaker agent</b><p>${fromAgent?`Found ${fromAgent} matches for ${esc(S.me.name)}. New matches arrive as new companies join.`:`Ranking ${(n=>n===1?'1 vetted company':n+' vetted companies')(Math.max(0,S.cos.filter(c=>c.status==='approved').length-(approved()?1:0)))} against your profile. Deeper AI matches with reasons arrive as the network grows.`}</p></div></div>
- <label class="f expof">Going to the same expo<select id="expoFilter"><option value="">Any expo</option>${EXPOS.map(e=>`<option ${S.expoF===e.n?'selected':''}>${esc(e.n)}</option>`).join('')}</select></label>
- <div class="chips" role="group" aria-label="Filter by type">${['All',JV,...ROLES].map(r=>`<button class="chip" data-filter="${r}" aria-pressed="${S.filter===r}">${r}</button>`).join('')}</div>
- ${searchBox('mgrid','Search by company, product, country or city')}
- ${(()=>{const xc=S.filter==='Organiser'?expoCards():'';return (list.length||xc)?`<div class="grid" id="mgrid">${xc}${list.map(({c,score,why,agent,myOrg})=>`<article class="card" data-s="${sTxt(c)}">
-   <div class="co">${av(c)}<div><h3>${esc(c.name)}</h3><small>${esc([c.city,c.country].filter(Boolean).join(', '))}</small></div><div class="score"><b>${score}%</b><span>${agent?'AI match':'fit'}</span></div></div>
-   <div class="tags"><span class="tag role">${esc(c.role)}</span>${myOrg?'<span class="tag jv">Organiser of your expo</span>':''}${/hosted buyer/i.test(c.name||'')?'<span class="tag jv">Hosted Buyer Programme</span>':''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}<span class="tag ok">Vetted by SAIS</span></div>
-   <div class="why"><span class="eyebrow">${why?'Why this match':'What they do'}</span>${esc(why||[c.sells&&('Offers: '+c.sells),c.wants&&('Looking for: '+c.wants)].filter(Boolean).join('. '))}</div>
-   ${c.about?`<p class="small muted" style="margin:0">${esc(String(c.about).slice(0,220))}${String(c.about).length>220?'…':''}</p>`:''}
+/* Two sides of the market. Buyers land on makers, sellers land on buyers, and anyone can switch. */
+const GRP={makers:['Manufacturer','Supplier','Exporter'],buyers:['Buyer','Importer'],Organiser:['Organiser'],'Service provider':['Service provider']};
+const JV='jv';
+const GLAB={makers:'Manufacturers and suppliers',buyers:'Buyers and importers',fav:'Favourites',Organiser:'Expo organisers','Service provider':'Service providers',jv:'Joint ventures',All:'All'};
+const IND=[
+ ['food','Food & Beverage','i_food',/food|beverage|juice|coffee|\btea\b|baker|cake|sauce|snack|confection|chocolate|dairy|\bmilk\b|poultry|\bmeat|\bfish|fruit|vegetable|avocado|mango|ginger|\bdates?\b(?! of)|spice|edible oil|palm oil|cocoa|sugar|fmcg|fmgc|\bjams?\b/i],
+ ['pack','Packaging & Plastics','i_pack',/packag|plastic|carton|bottle|labell?ing|polymer|resin|mold|mould|silicone|rubber/i],
+ ['mach','Machinery & Equipment','i_mach',/machin|equipment|tractor|\bgears?\b|automation|robot|tooling|generator|spare parts|lifting/i],
+ ['build','Building & Construction','i_build',/construct|building|\bglass|window|\btiles?\b|furniture|cement|\bsteel|alumin|sanitary|interior|bathroom/i],
+ ['text','Textiles & Garments','i_text',/textile|garment|cloth|linen|apparel|fabric(?!at)|\bshoes?\b|leather|bedding/i],
+ ['agri','Farming & Agriculture','i_agri',/agri|agro|\bfarm|\bseeds?\b|fertili[sz]|irrigat|greenhouse|pesticid|\bfeed\b|premix|plantation/i],
+ ['health','Beauty & Health','i_health',/beauty|cosmetic|\bskin|\bhair|medical|health|pharma|laborator|reflexolog/i],
+ ['energy','Energy & Electronics','i_energy',/solar|\benergy|batter|electronic|electric|\bled\b|lighting|audio/i]];
+function indText(c){return [c.name,c.sells,GRP.buyers.includes(c.role)?c.wants:''].join(' ')}
+function inds(c){const t=indText(c);return IND.filter(i=>i[3].test(t))}
+function curF(){return S.filter||(S.me&&GRP.makers.includes(S.me.role)?'buyers':'makers')}
+function favs(){const f=S.user&&S.user.user_metadata&&S.user.user_metadata.mm_favs;return Array.isArray(f)?f:[]}
+function inF(c,f){return f==='All'||(f===JV?!!c.jv_open:f==='fav'?favs().includes(c.id):(GRP[f]||[]).includes(c.role))}
+const vtick=c=>c&&c.status==='approved'?ICON.tick:'';
+function coCard({c,score,why,agent,myOrg}){const maker=c.role==='Manufacturer';
+ return `<article class="card" data-s="${sTxt(c,inds(c).map(i=>i[1]).join(' '))}">
+   <div class="co">${av(c)}<div style="min-width:0"><button type="button" class="coname" data-co="${c.id}">${esc(c.name)}</button><small style="display:block">${esc([c.city,c.country].filter(Boolean).join(', '))}</small></div><div class="score"><b>${score}%</b><span>${agent?'AI match':'fit'}</span></div></div>
+   <div class="tags"><span class="tag role">${esc(c.role)}</span><span class="tag ok">${ICON.tick}Verified by SAIS</span>${myOrg?'<span class="tag jv">Organiser of your expo</span>':''}${/hosted buyer/i.test(c.name||'')?'<span class="tag jv">Hosted Buyer Programme</span>':''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
+   <div class="why"><span class="eyebrow">${why?'Why this match':'What they do'}</span>${esc(why||cut([c.sells&&('Offers: '+c.sells),c.wants&&('Looking for: '+c.wants)].filter(Boolean).join('. '),240))}</div>
    ${(c.expos||[]).length?`<p class="going"><b>Going to:</b> ${esc(c.expos.join(', '))}</p>`:''}
-   ${coLinks(c)}
-   <div class="row"><button class="btn pri" data-msg="${c.id}">Message</button><button class="btn gold" data-book="${c.id}">Book meeting</button><button class="btn ghost" data-pass="${c.id}">Not now</button></div>
- </article>`).join('')}</div>`:`<div class="card empty">No vetted companies in this group yet. SAIS adds new companies every week, and we will show them here.</div>`})()}`;
+   <div class="row"><button class="btn pri" data-msg="${c.id}">Message</button><button class="btn gold" data-co="${c.id}">${maker?'View factory':'View company'}</button><button class="btn ghost" data-pass="${c.id}">Not now</button></div>
+ </article>`}
+function cut(t,n){t=String(t||'');return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t}
+function viewMatches(){
+ const f=curF(),toBuyers=f==='buyers',maker=S.me.role==='Manufacturer';
+ const all=suggestions();
+ const side=all.filter(x=>inF(x.c,f)).filter(x=>!S.expoF||(x.c.expos||[]).includes(S.expoF));
+ const ind=IND.find(i=>i[0]===S.ind);
+ const list=side.filter(x=>!ind||ind[3].test(indText(x.c)));
+ if(f==='makers')list.sort((x,y)=>(y.agent-x.agent)||((y.c.role==='Manufacturer')-(x.c.role==='Manufacturer'))||(y.score-x.score));
+ const base=all.filter(x=>inF(x.c,toBuyers?'buyers':'makers')),ai=base.filter(x=>x.agent).length;
+ const who=toBuyers?'buyers and importers':'manufacturers and suppliers';
+ const xc=f==='Organiser'?expoCards():'';
+ const shown=S.more?IND:IND.slice(0,5);
+ const tile=(k,l,i,on)=>`<button type="button" class="ind" ${k==='more'?'data-more="1"':`data-ind="${k}" aria-pressed="${on}"`}>${ICON[i]}<span>${esc(l)}</span></button>`;
+ return `${pendingBanner()}${profileBanner()}
+ <div class="head"><div><span class="badge">${toBuyers?(maker?'For manufacturers':'For sellers'):'For buyers'}</span><h1>${toBuyers?'Find Buyers for Your Products':'Find Manufacturers from the Factory'}</h1><p>${toBuyers?'Meet verified buyers and importers, and message them directly. No middlemen. Free.':'Discover verified factories and message them directly. No middlemen. Better prices.'}</p></div></div>
+ <button type="button" class="aicard" data-results><span class="fi">${toBuyers?ICON.people:ICON.factory}</span><span class="tx"><b>AI Matchmaker</b>${ai?`Found ${ai} verified ${ai===1?(toBuyers?'buyer':'company'):who} that match${ai===1?'es':''} your needs.`:base.length===1?`1 verified ${toBuyers?'buyer':'company'} ready for you to message.`:`${base.length} verified ${who} ready for you to message.`}</span><span class="go">${ICON.right}</span></button>
+ <div><label class="slabel" for="mq">${toBuyers?'Search Buyers':'Search Manufacturers'}</label><span class="sbox">${ICON.search}<input id="mq" type="search" data-q="mgrid" value="${esc(S.qs.mgrid||'')}" placeholder="Search by product, industry or country" autocomplete="off"></span></div>
+ <div class="inds" role="group" aria-label="Industries">${shown.map(i=>tile(i[0],i[1],i[2],S.ind===i[0])).join('')}${S.more?tile('','All Industries','menu',!S.ind):tile('more','More Industries','menu')}</div>
+ <div class="rhead" id="results"><h2>${ind?esc(ind[1]):f==='makers'||f==='buyers'?'Best for you':esc(GLAB[f])}</h2>${ind?'<button type="button" class="link" data-ind="">Show all</button>':''}</div>
+ <div class="chips" role="group" aria-label="Who to show">${Object.keys(GLAB).map(k=>`<button class="chip" data-filter="${k}" aria-pressed="${f===k}">${GLAB[k]}</button>`).join('')}</div>
+ <label class="f expof">Going to the same expo<select id="expoFilter"><option value="">Any expo</option>${EXPOS.map(e=>`<option ${S.expoF===e.n?'selected':''}>${esc(e.n)}</option>`).join('')}</select></label>
+ <p class="qcount" id="mgrid-n" aria-live="polite" style="margin:0"></p>
+ ${(list.length||xc)?`<div class="grid" id="mgrid">${xc}${list.map(coCard).join('')}</div>`:f==='fav'?`<div class="card empty">No favourites yet. Open a company and tap Add to Favourites.</div>`:`<div class="card empty">No verified companies here yet. Post what you need, and members who can help will see it.<br><br><button type="button" class="btn gold" data-go="requests">Post a request</button></div>`}`;
+}
+/* One company, full page */
+function viewCompany(){
+ const c=S.cos.find(x=>x.id===S.cid);if(!c)return viewMatches();
+ const maker=c.role==='Manufacturer',ph=(S.photos&&S.photos.get(c.id))||[],me=S.me&&c.id===S.me.id,fav=favs().includes(c.id),ic=(inds(c)[0]||[])[2];
+ const m=S.matches.find(x=>x.match_company===c.id);
+ const fact=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
+ return `<div class="copage"><div class="cohero">${ph.length?`<img src="${esc(ph[0].url)}" alt="Photo from ${esc(c.name)}">`:(ICON[ic]||ICON.factory).replace('<svg','<svg class="bg"')}<button type="button" class="bk" data-coback aria-label="Back">${ICON.left}</button>${c.status==='approved'?`<span class="vb">${ICON.tick.replace('class="tick" ','')}${maker?'Verified Manufacturer':'Verified by SAIS'}</span>`:''}</div>
+ <div class="cobody">
+  <div class="cotop">${c.logo_url||!maker?av(c):`<span class="av fac">${ICON.factory}</span>`}<div style="min-width:0"><h1>${esc(c.name)}</h1><p>${esc([c.city,c.country].filter(Boolean).join(', '))}</p></div></div>
+  <div class="tags"><span class="tag role">${esc(c.role)}</span>${c.status==='approved'?`<span class="tag ok">${ICON.tick}Verified by SAIS</span>`:''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
+  ${c.about||c.sells?`<p style="margin:0;font-size:16px;overflow-wrap:anywhere">${esc(cut(c.about||c.sells,420))}</p>`:''}
+  ${ph.length?`<div class="cophotos">${ph.map((p,i)=>`<button type="button" data-photo="${esc(p.url)}" aria-label="Open photo ${i+1}"><img src="${esc(p.url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+  ${me?'<button type="button" class="btn gold big" data-go="profile">Edit my company</button>':`<button type="button" class="btn pri big" data-msg="${c.id}">${ICON.messages}${maker?'Message Factory':'Message Company'}</button>
+  <button type="button" class="btn gold big" data-book="${c.id}">${ICON.meetings}Book a Meeting</button>
+  <button type="button" class="btn line big" data-fav="${c.id}" aria-pressed="${fav}">${fav?ICON.starf:ICON.star}${fav?'In your Favourites':'Add to Favourites'}</button>`}
+  <dl class="cofacts">${fact('Why this match',m&&m.reason)}${fact('What they offer',c.sells)}${fact('What they are looking for',c.wants)}${fact('Markets',c.markets)}${fact('Usual deal size',c.deal_size)}${fact('Established',c.established)}${fact('Going to',(c.expos||[]).join(', '))}</dl>
+  ${coLinks(c)}
+ </div></div>`;
 }
 
 function convOther(cv){return cv.company_a===S.me.id?cv.company_b:cv.company_a}
@@ -756,14 +971,16 @@ function viewMessages(){
  </div>`:`<div class="card empty">No conversations yet. Go to Matches and tap Message on a company.</div>`}`;
 }
 
+const TZ=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/^Africa\/(Nairobi|Kampala|Dar_es_Salaam|Addis_Ababa|Mogadishu|Djibouti|Asmara)$/.test(z))return 'EAT';return new Intl.DateTimeFormat('en-GB',{timeZoneName:'short'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value}catch(e){return 'your time'}})();
 function viewMeetings(){
  const mine=S.meetings;
- return `${pendingBanner()}<div class="head"><div><span class="eyebrow">Calendar</span><h1>Meetings</h1><p>Video calls, in person meetings and VIP meetings at trade fairs. Times show in your own time zone.</p></div></div>
- ${mine.length?`<div class="list">${mine.map(m=>{const inbound=m.to_company===S.me.id;const o=co(inbound?m.from_company:m.to_company);const d=new Date(m.starts_at);
-  return `<div class="li"><div class="when">${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-GB',{month:'short'})}</div>
-  <div class="t"><b>${esc(o.name)}</b><span>${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${esc(m.meeting_type)}${inbound?' · they invited you':' · you invited them'}</span></div>
-  ${m.status==='pending'&&inbound?`<div class="row"><button class="btn pri" data-mconfirm="${m.id}">Confirm</button><button class="btn ghost" data-mdecline="${m.id}">Decline</button></div>`:`<span class="pill ${m.status==='confirmed'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='pending'?'Waiting for reply':m.status[0].toUpperCase()+m.status.slice(1)}</span>`}</div>`}).join('')}</div>`
-  :`<div class="card empty">No meetings yet. Book one from Matches or from a conversation.</div>`}`;
+ return `${pendingBanner()}<div class="head"><div><div class="mtitle">${ICON.meetings}<h1>Your B2B Meetings</h1></div><p>Schedule video calls, factory visits and expo meetings. Times show in your own time zone.</p></div></div>
+ ${mine.length?mine.map(m=>{const inbound=!!S.me&&m.to_company===S.me.id;const o=co(inbound?m.from_company:m.to_company);const d=new Date(m.starts_at),t=m.meeting_type||'';
+  const ic=/phone/i.test(t)?ICON.phone:/person|visit|fair/i.test(t)?ICON.pin:ICON.video;
+  return `<article class="mt"><div class="day">${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-GB',{month:'short'})}</div>
+  <div class="inf"><div><button type="button" class="coname" data-co="${o.id}">${esc(o.name)}${vtick(o)}</button></div><span>${ic}${esc(t)}</span><span class="tm">${ICON.clock}${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} (${TZ})</span></div>
+  <div class="act">${m.status==='pending'&&inbound?`<button class="btn pri" data-mconfirm="${m.id}">Confirm</button><button class="btn line" data-mresched="${m.id}">Reschedule</button><button class="link" data-mdecline="${m.id}">Decline</button>`:`<span class="pill ${m.status==='confirmed'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='pending'?'Waiting for reply':m.status[0].toUpperCase()+m.status.slice(1)}</span>`}</div></article>`}).join('')
+  :`<div class="card empty">No meetings yet. Open a company and tap Book a Meeting.</div>`}`;
 }
 
 function dealTotals(d){const sub=(S.items[d.id]||[]).reduce((a,i)=>a+Number(i.qty)*Number(i.unit_price),0);const disc=sub*Number(d.discount||0)/100;return {sub,disc,total:sub-disc}}
@@ -1224,8 +1441,12 @@ function vipPayCard(){
  <p class="muted small" style="margin-top:14px"><b>Latest VIP payments</b></p>
  ${sl.length?`<div class="list">${sl.map(x=>`<div class="li"><div class="t"><b>${esc(x.buyer_company||x.buyer_email||'Unknown')}</b><span>${esc(x.sale_date)} · USD ${esc(String(x.amount_usd))} · ${esc(x.source)}${x.ref_code?' · Ref '+esc(x.ref_code):''}</span></div><span class="pill ${x.company_id?'good':'warn'}">${x.company_id?'VIP on MatchMarket':'Waiting to register'}</span></div>`).join('')}</div>`:'<p class="muted small">No VIP payments recorded yet.</p>'}
  </div>`}
+/* The phone's own Back button moves between screens instead of closing the app */
+function track(){if(S.loading||!S.user||!(S.me||S.admin))return;const k=[S.view,S.view==='company'?S.cid:'',S.view==='messages'?S.open||'':''].join('|'),h=history.state;if(h&&h.k===k)return;
+ try{if(!h||h.k===undefined)history.replaceState({k,n:0},'');else history.pushState({k,n:(h.n||0)+1},'')}catch(e){}}
+addEventListener('popstate',async e=>{if(!e.state||!e.state.k||!S.user||S.loading)return;closeMenu();if($('#dlg').open)$('#dlg').close();const [v,c,o]=e.state.k.split('|');S.view=v;if(c)S.cid=c;S.open=o||null;if(o&&!S.msgs[o])await loadMsgs(o);render();window.scrollTo(0,0)});
 function render(){
- renderNav();
+ track();renderNav();
  let html;
  if(S.loading)html='<p class="empty">Loading…</p>';
  else if(S.recovery)html=`<div class="authbox card"><span class="eyebrow">Reset password</span><h1>Choose a new password</h1><form id="newPw" class="stack"><label class="f">New password<input id="np" type="password" minlength="8" autocomplete="new-password" required></label><p class="err" id="npErr" role="alert"></p><button class="btn pri">Save password</button></form></div>`;
@@ -1233,7 +1454,7 @@ function render(){
  else if(!S.me&&!S.admin&&!S.coord)html=(S.view==='coordapply'||(JOIN==='coordinator'&&S.view!=='onboard'))?viewCoordApply():viewOnboard();
  else if(!S.me&&!S.admin)html=S.view==='onboard'?viewOnboard():viewCoord();
  else if(!S.me)html=({hosted:viewHosted,coords:viewCoords,coord:S.coord?viewCoord:viewCoords,notes:viewNotes,enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
- else html=({leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches,hosted:S.admin?viewHosted:viewMatches}[S.view]||viewMatches)();
+ else html=({company:viewCompany,leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches,hosted:S.admin?viewHosted:viewMatches}[S.view]||viewMatches)();
  $('#view').innerHTML=html;
  applySearch();
  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
@@ -1250,14 +1471,14 @@ async function openChat(otherId){
  const m=S.matches.find(x=>x.match_company===otherId);if(m&&m.status==='new'){m.status='contacted';sb.from('matches').update({status:'contacted'}).eq('id',m.id)}
  S.open=cv.id;await loadMsgs(cv.id);go('messages');
 }
-function openBook(otherId){
+function openBook(otherId,old){
  if(!approved()){toast('Meetings open after SAIS vets your company');return}
  const c=co(otherId);
  const t=new Date(Date.now()+86400000);t.setMinutes(0,0,0);t.setHours(10);
  const local=new Date(t.getTime()-t.getTimezoneOffset()*60000).toISOString().slice(0,16);
- $('#dlgBody').innerHTML=`<div class="co">${av(c)}<div><h3 class="h3">Book a meeting</h3><small class="muted">with ${esc(c.name)}</small></div></div>
-  <form id="bookForm" class="stack" data-to="${otherId}">
-  <label class="f">Meeting type<select id="mType"><option>Video call</option><option>In person</option><option>VIP meeting at a trade fair</option><option>Phone call</option></select></label>
+ $('#dlgBody').innerHTML=`<div class="co">${av(c)}<div><h3 class="h3">${old?'Suggest a new time':'Book a meeting'}</h3><small class="muted">with ${esc(c.name)}</small></div></div>
+  <form id="bookForm" class="stack" data-to="${otherId}" data-old="${old?old.id:''}">
+  <label class="f">Meeting type<select id="mType">${['Video call','Factory tour (Virtual)','Factory meeting (In-person)','In person','VIP meeting at a trade fair','Phone call'].filter(t=>!/^Factory/.test(t)||[c.role,(S.me||{}).role].includes('Manufacturer')||(old&&old.meeting_type===t)).map(t=>`<option ${old&&old.meeting_type===t?'selected':''}>${t}</option>`).join('')}</select></label>
   <label class="f">Day and time (your time zone)<input id="mWhen" type="datetime-local" value="${local}" required></label>
   <p class="muted small">${esc(c.name)} confirms or declines from their Meetings page.</p>
   <div class="row"><button class="btn pri">Send invite</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`;
@@ -1276,6 +1497,7 @@ async function openDeal(otherId){
 async function logEvent(dealId,note){const r=await sb.from('deal_events').insert({deal_id:dealId,actor_company:S.me.id,note}).select().single();if(r.data)(S.events[dealId]=S.events[dealId]||[]).push(r.data)}
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('click',e=>{const m=$('#sendMenu');if(m&&!m.hidden&&!e.target.closest('.sendw')){m.hidden=true;const a=document.querySelector('[data-appshare]');if(a)a.setAttribute('aria-expanded','false')}});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
  try{
@@ -1320,7 +1542,19 @@ document.addEventListener('click',async e=>{
  else if(ds.csv){pipelineCsv()}
  else if('pipef' in ds){S.pipeF=ds.pipef;render()}
  else if(ds.viewfile){const w=window.open('','_blank');const r=await sb.storage.from('company-profiles').createSignedUrl(ds.viewfile,3600);if(r.error||!r.data){if(w)w.close();return fail(r.error,'Could not open the file')}if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl}
- else if(ds.filter){S.filter=ds.filter;render()}
+ else if(ds.co){S.cid=ds.co;go('company')}
+ else if('coback' in ds){if(history.state&&history.state.n>0)history.back();else go('matches')}
+ else if('results' in ds){const el=document.getElementById('results');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ else if('ind' in ds){S.ind=ds.ind;render();const el=document.getElementById('results');if(el&&ds.ind)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ else if(ds.more){S.more=true;render()}
+ else if(ds.fav){const id=ds.fav,cur=favs(),on=!cur.includes(id),next=on?[...cur,id].slice(-200):cur.filter(x=>x!==id);b.disabled=true;const r=await sb.auth.updateUser({data:{mm_favs:next}});if(r.error)return fail(r.error,'Could not save');S.user=r.data.user;toast(on?'Added to your favourites':'Removed from your favourites');render()}
+ else if(ds.photo){$('#dlgBody').innerHTML=`<img src="${esc(ds.photo)}" alt="Company photo" style="width:100%;border-radius:10px"><button type="button" class="btn ghost" data-close>Close</button>`;$('#dlg').showModal()}
+ else if(ds.mresched){const m=S.meetings.find(x=>x.id===ds.mresched);if(m)openBook(m.from_company,m)}
+ else if(ds.delphoto){const id=ds.delphoto;b.disabled=true;const r=await sb.from('company_photos').delete().eq('id',id);if(r.error)return fail(r.error,'Could not remove the photo');S.photos.set(S.me.id,(S.photos.get(S.me.id)||[]).filter(x=>x.id!==id));const el=$('#photoBox');if(el)el.innerHTML=photoEd()}
+ else if('appshare' in ds){const m=$('#sendMenu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}
+ else if('sendwa' in ds){$('#sendMenu').hidden=true;window.open('https://wa.me/?text='+encodeURIComponent('Meet verified manufacturers directly from the factory. No middlemen. Better prices. Free on SAIS MatchMarket: https://saisevents.com/app'),'_blank','noopener')}
+ else if('sendcopy' in ds){$('#sendMenu').hidden=true;try{await navigator.clipboard.writeText('https://saisevents.com/app');toast('Link copied')}catch(x){toast('saisevents.com/app')}}
+ else if(ds.filter){S.filter=ds.filter;S.ind='';render()}
  else if(ds.pass){const id=ds.pass;const m=S.matches.find(x=>x.match_company===id);
   if(m){m.status='passed';await sb.from('matches').update({status:'passed'}).eq('id',m.id)}else{S.matches.push({match_company:id,status:'passed',local:true})}
   toast('Hidden from your matches');render()}
@@ -1431,7 +1665,8 @@ document.addEventListener('submit',async e=>{
   btn.disabled=false;btn.textContent='Send to group';$('#bcMsg').value='';toast('Sent to '+ok+' of '+to.length+' companies, with an email to each')}
  else if(f.id==='bookForm'){const when=new Date($('#mWhen').value);if(isNaN(when)||when<new Date()){toast('Pick a future day and time');return}
   const r=await sb.from('meetings').insert({from_company:S.me.id,to_company:f.dataset.to,starts_at:when.toISOString(),meeting_type:$('#mType').value}).select().single();if(r.error)return fail(r.error,'Invite not sent');
-  S.meetings.push(r.data);S.meetings.sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));$('#dlg').close();toast('Invite sent to '+co(f.dataset.to).name);go('meetings')}
+  S.meetings.push(r.data);S.meetings.sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));const old=f.dataset.old;if(old){const u=await sb.from('meetings').update({status:'declined'}).eq('id',old);const om=S.meetings.find(x=>x.id===old);if(!u.error&&om)om.status='declined'}
+  $('#dlg').close();toast((old?'New time sent to ':'Invite sent to ')+co(f.dataset.to).name);go('meetings')}
  else if(f.id==='dealForm'){const other=f.dataset.to,sell=$('#dSide').value==='sell';
   const r=await sb.from('deals').insert({title:$('#dTitle').value.trim(),seller_company:sell?S.me.id:other,buyer_company:sell?other:S.me.id}).select().single();if(r.error)return fail(r.error,'Could not open the deal room');
   S.deals.unshift(r.data);S.items[r.data.id]=[];S.events[r.data.id]=[];await logEvent(r.data.id,`${S.me.name} opened the deal room`);$('#dlg').close();go('deals')}
@@ -1477,13 +1712,14 @@ setTimeout(()=>{if(S.loading){$('#view').innerHTML='<div class="card empty">This
 
 </script>
 <script>
-(function(){var p=document.getElementById('themePick');if(!p)return;
+(function(){[document.getElementById('themePick'),document.querySelector('[data-theme2]')].forEach(function(p){if(!p)return;
  p.value=document.documentElement.getAttribute('data-theme')||'';
  p.addEventListener('change',function(){var v=p.value;
   if(v)document.documentElement.setAttribute('data-theme',v);else document.documentElement.removeAttribute('data-theme');
-  try{v?localStorage.setItem('sais_theme',v):localStorage.removeItem('sais_theme')}catch(e){}});})();
+  try{v?localStorage.setItem('sais_theme',v):localStorage.removeItem('sais_theme')}catch(e){}})})})();
 </script>
 <script src="/ref.js" defer></script>
+<script src="/mm-app.js" defer></script>
 <script src="/help.js" defer></script>
 </body>
 </html>

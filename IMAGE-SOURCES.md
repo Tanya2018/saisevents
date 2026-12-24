@@ -50,3 +50,12 @@ They are served from images.unsplash.com with `auto=format`, so browsers get Web
 ## Not used any more
 
 - photo-expo-hall.jpg, photo-delegates.jpg, photo-stage.jpg (still in the repo; homepage no longer uses them)
+
+MatchMarket app page (app.html), saved as mm-photo-*.webp:
+- worker: Pexels photo 28812392, worker in a yellow hard hat in a glass factory
+- line: Unsplash photo-1717386255773-1e3037c81788, modern production line
+- building: Unsplash photo-1790625107279-295bba597873, modern industrial building (cropped)
+- avocado: Unsplash photo-1671624749229-7d37826013b5
+- pulp: Unsplash photo-1600728256404-aaa448921ad9
+- juice: Unsplash photo-1759006249055-8c4030a2d56a
+- bottling: Unsplash photo-1745420052527-a75fcc6aba58

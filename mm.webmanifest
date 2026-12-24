@@ -1,0 +1,28 @@
+{
+  "id": "/market.html",
+  "name": "SAIS MatchMarket",
+  "short_name": "MatchMarket",
+  "description": "Meet verified manufacturers directly from the factory. No middlemen. Message them and book B2B meetings for free.",
+  "start_url": "/market.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#00291F",
+  "theme_color": "#00291F",
+  "lang": "en",
+  "categories": ["business"],
+  "icons": [
+    { "src": "/mm-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/mm-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/mm-app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Messages", "url": "/market.html#messages", "icons": [{ "src": "/mm-app-192.png", "sizes": "192x192" }] },
+    { "name": "Meetings", "url": "/market.html#meetings", "icons": [{ "src": "/mm-app-192.png", "sizes": "192x192" }] },
+    { "name": "Matches", "url": "/market.html#matches", "icons": [{ "src": "/mm-app-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "/mm-app-shot-matches.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Example of finding manufacturers" },
+    { "src": "/mm-app-shot-factory.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Example of a manufacturer page" },
+    { "src": "/mm-app-shot-meetings.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Example of booked meetings" }
+  ]
+}
