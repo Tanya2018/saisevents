@@ -76,6 +76,14 @@
   .thanks{text-align:center;padding:10px 0}
   .thanks h3{font-size:22px;color:var(--green);margin:0 0 8px}
   .thanks p{color:var(--muted);margin:0 0 16px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .shots figure{margin:0;border-radius:14px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
+  .shots img{width:100%;object-fit:cover;aspect-ratio:4/5}
+  .shots .big,.shots .last{grid-column:1/-1}
+  .shots .big img{aspect-ratio:1042/776}
+  .shots .last img{aspect-ratio:4/3;object-position:50% 35%}
+  .shots figcaption{padding:10px 14px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+  @media(min-width:700px){.shots{grid-template-columns:repeat(3,1fr);gap:16px}.shots .last{grid-column:auto}.shots .last img{aspect-ratio:4/5;object-position:50% 50%}.shots .big img{aspect-ratio:16/9;object-position:50% 20%}}
   footer{background:var(--green);color:#C9D6CF;padding:30px 0 34px;font-size:15px}
   footer a{color:#F0D28A;text-decoration:none}
   .foot{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center}
@@ -179,6 +187,14 @@
       <li><b>Livestock, dairy and poultry</b>Feed, milking and dairy machinery, coops, feeding and watering systems.</li>
       <li><b>Agri-tech and energy</b>Agricultural robotics, cold storage, packaging, solar and biogas.</li>
     </ul>
+    <h2 style="margin-top:34px">Inside AGROEXPO</h2>
+    <p class="sub" style="margin:0">Photos from the show floor.</p>
+    <div class="shots">
+      <figure class="big"><img src="agroexpo-photo-meetings.webp" width="1042" height="776" loading="lazy" alt="Buyers and exhibitors at tables in the AGROEXPO meetings area, with AGROEXPO and Orion Fair banners"><figcaption>The meetings area, where buyers sit down with exhibitors.</figcaption></figure>
+      <figure><img src="agroexpo-photo-pavilion.webp" width="510" height="628" loading="lazy" alt="Visitors talking with exhibitors at the Hungarian pavilion"><figcaption>The Hungarian pavilion.</figcaption></figure>
+      <figure><img src="agroexpo-photo-exhibitor.webp" width="478" height="628" loading="lazy" alt="An Agrofeed exhibitor showing products to a visitor at the stand"><figcaption>An exhibitor showing products to a visitor.</figcaption></figure>
+      <figure class="last"><img src="agroexpo-photo-stands.webp" width="482" height="628" loading="lazy" alt="Visitors walking past the HEPA stand on the show floor"><figcaption>Visitors on the show floor.</figcaption></figure>
+    </div>
     <h2 style="margin-top:34px">Your hosted buyer package</h2>
     <ul class="list">
       <li><b>Free hotel</b>2 nights in a 3-star hotel.</li>

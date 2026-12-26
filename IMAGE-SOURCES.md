@@ -59,3 +59,6 @@ MatchMarket app page (app.html), saved as mm-photo-*.webp:
 - pulp: Unsplash photo-1600728256404-aaa448921ad9
 - juice: Unsplash photo-1759006249055-8c4030a2d56a
 - bottling: Unsplash photo-1745420052527-a75fcc6aba58
+
+AGROEXPO page (agroexpo-2027.html), saved as agroexpo-photo-*.webp:
+- meetings, pavilion, stands, exhibitor: show photos supplied by Kate, 26 December 2026
