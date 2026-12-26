@@ -35,6 +35,19 @@ async function issue(ev, name, email) {
   if (c.status === "declined") return json(200, { ok: false, msg: "This company is not approved on SAIS MatchMarket. Please contact info@saisevents.com." });
   if (!(c.expos || []).includes(name)) return json(200, { ok: false, msg: `Please open your MatchMarket profile, tick "${name}" under the expos you want to attend, fill in every field and press Save. Then try again.` });
 
+  // Mandatory for every hosted buyer: a website, a company profile and a business card.
+  const [cr, dr] = await Promise.all([
+    sb(`/rest/v1/companies?select=website,profile_file&id=eq.${c.company_id}`),
+    sb(`/rest/v1/company_documents?select=kind&company_id=eq.${c.company_id}`),
+  ]);
+  if (cr.ok && dr.ok) {
+    const co = (await cr.json())[0] || {}, docs = await dr.json(), miss = [];
+    if (!/[.]/.test(co.website || "")) miss.push("your website");
+    if (!co.profile_file) miss.push("your company profile");
+    if (!docs.some((d) => d.kind === "business_card")) miss.push("your business card");
+    if (miss.length) return json(200, { ok: false, msg: `Mandatory: please add ${miss.join(", ").replace(/, ([^,]*)$/, " and $1")} to your MatchMarket profile and press Save. We cannot give you a code without them.` });
+  }
+
   const ex = await (await sb(`/rest/v1/event_codes?select=code,used_at&event=eq.${encodeURIComponent(name)}&company_id=eq.${c.company_id}`)).json();
   let code;
   if (ex[0]) {

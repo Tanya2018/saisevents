@@ -81,7 +81,20 @@
   footer a{color:#F0D28A;text-decoration:none}
   .foot{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center}
   .foot img{height:52px;width:auto}
-</style>
+
+/*mand*/.mand{background:#FFF8F6;border:2px solid #B3261E;border-radius:16px;padding:20px;margin:0 0 24px;color:#0D1411}
+.mand .mtag{display:inline-block;background:#B3261E;color:#fff;font-weight:800;font-size:13px;letter-spacing:1.4px;padding:6px 12px;border-radius:6px;margin-bottom:10px}
+.mand h3{font-size:21px;line-height:1.3;margin:0 0 6px;color:#04211A}
+.mand p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.mand ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:m;display:grid;gap:8px}
+.mand ol li{counter-increment:m;display:block;position:relative;padding:11px 14px 11px 52px;background:#fff;border:1px solid #E9CFCB;border-radius:10px;font-size:15.5px;line-height:1.45}
+.mand ol li:before{content:counter(m);position:absolute;left:13px;top:12px;width:26px;height:26px;border-radius:50%;background:#B3261E;color:#fff;font-weight:800;font-size:14px;line-height:26px;text-align:center}
+.mand ol b{display:block;color:#04211A;font-size:16.5px}
+.mand h4{font-size:16.5px;margin:14px 0 6px;color:#04211A}
+.mand ul{margin:0 0 6px;padding-left:20px;font-size:15.5px;line-height:1.5}.mand ul li{margin:4px 0}
+.mand .mbtn{display:inline-block;background:#04211A;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 22px;font-size:16px;margin:8px 10px 4px 0}
+.mand .mlink{display:inline-block;color:#04211A;font-weight:700;font-size:15.5px;padding:10px 0}
+.mand .mpriv{font-size:14.5px;color:#46524D;margin:8px 0 0}/*/mand*/</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -225,7 +238,19 @@
   <div class="wrap">
     <h2>Apply for ITB China 2027</h2>
     <p class="sub">VIP members only. Fill in all 3 parts. You will get a confirmation email from info@saisevents.com.</p>
-    <div class="formbox">
+    <!--mand--><div class="mand" id="mandatory">
+      <span class="mtag">MANDATORY</span>
+      <h3>No application goes to the organiser without all 4</h3>
+      <ol><li><b>Register on SAIS MatchMarket</b>Your company must be registered and approved. It is free.</li><li><b>A working website</b>Your own website, or an active business page with your company name on it.</li><li><b>A company profile</b>A PDF or Word document. Show what you do, what you buy, your clients and your contacts.</li><li><b>A business card</b>It must show your name, your job title and your company name.</li></ol>
+      <h4>Also get these ready for ITB China 2027</h4>
+      <ul><li>SAIS VIP membership</li><li>A record of the China trips or groups you have bought or sold</li><li>USD 200 registration fee, paid to the organiser only if you are approved</li></ul>
+      <h4>If you are approved, you must</h4>
+      <ul><li>Attend all 3 days</li><li>Complete all 24 pre-arranged meetings. No meetings, no flight refund</li></ul>
+      <p><b>First come, first served.</b></p>
+      <a class="mbtn" href="market.html?expo=ITB%20China%202027">Register and upload on MatchMarket</a><a class="mlink" href="hosted-buyer-requirements.html#itb">See all requirements</a>
+      <p class="mpriv">Your documents are private. Only you and SAIS admins can open the files you upload to MatchMarket.</p>
+    </div><!--/mand-->
+<div class="formbox"><!--fb-->
       <form id="regForm" name="itb-china-2027-vip" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="coordinator_ref" value="">
         <input type="hidden" name="form-name" value="itb-china-2027-vip">
         <input type="hidden" name="expo" value="ITB China 2027">
@@ -283,6 +308,7 @@
         <div class="field"><label for="turnover">Yearly value of your China travel business</label>
           <select id="turnover" name="turnover" required><option value="">Choose one</option><option>Below US$50,000</option><option>US$50,000 to 150,000</option><option>US$150,000 to 750,000</option><option>Above US$750,000</option></select></div>
 
+        <label class="consent"><input type="checkbox" id="mandatory_confirmed" name="mandatory_confirmed" value="Yes" required><span><b>Mandatory.</b> My company is registered on SAIS MatchMarket, and my website, company profile and business card are on my MatchMarket profile. I understand SAIS will not send my application without them.</span></label>
         <label class="consent"><input type="checkbox" id="consent_vip" name="consent_vip" value="Yes" required><span>I confirm my company is a SAIS VIP member with a SAIS MatchMarket profile.</span></label>
         <label class="consent"><input type="checkbox" id="consent_share" name="consent_share" value="Yes" required><span>I confirm my details are correct, and I agree that SAIS Events may share them with the ITB China organiser for my hosted buyer application.</span></label>
         <label class="consent"><input type="checkbox" id="consent_terms" name="consent_terms" value="Yes" required><span>I understand the organiser makes the final decision, charges a USD 200 fee if I am approved, and requires me to attend all 3 days and my 24 meetings. I accept the SAIS Events <a href="terms.html" target="_blank" rel="noopener">terms and conditions</a>.</span></label>

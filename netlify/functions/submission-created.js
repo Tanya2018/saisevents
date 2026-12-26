@@ -22,7 +22,7 @@ const SHOWS = {
     when: "2 to 6 February 2027",
     where: "Fuar İzmir, Türkiye",
     vet: "https://saisevents.com/market.html?expo=AGROEXPO%202027",
-    perks: "Approved hosted buyers get 2 nights in a 3-star hotel, shuttle between hotel and fair, VIP entry and VIP Lounge access, the İzmir Bay networking dinner cruise, and pre-arranged B2B meetings. Buyers pay their own flights, and air tickets, a company tax certificate and a business or chamber of commerce registration must reach the organisers by 18 December 2026.",
+    perks: "Approved hosted buyers get 2 nights in a 3-star hotel, shuttle between hotel and fair, VIP entry and VIP Lounge access, the İzmir Bay networking dinner cruise, and pre-arranged B2B meetings. Buyers pay their own flights, and air tickets, a company tax certificate and a business or chamber of commerce registration must reach the organisers by 30 December 2026.",
     passport: "6 August 2027",
   },
   "agroexpo-2027-application": {

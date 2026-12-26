@@ -64,7 +64,20 @@
   .thanks h2{color:var(--orange)} .thanks a{display:inline-block;margin-top:14px;background:var(--orange);color:var(--bg);font-weight:900;text-decoration:none;padding:14px 20px;border-radius:12px}
   footer{border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13.5px}
   footer a{color:var(--orange2);text-decoration:none}
-</style>
+
+/*mand*/.mand{background:#FFF8F6;border:2px solid #B3261E;border-radius:16px;padding:20px;margin:0 0 24px;color:#0D1411}
+.mand .mtag{display:inline-block;background:#B3261E;color:#fff;font-weight:800;font-size:13px;letter-spacing:1.4px;padding:6px 12px;border-radius:6px;margin-bottom:10px}
+.mand h3{font-size:21px;line-height:1.3;margin:0 0 6px;color:#04211A}
+.mand p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.mand ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:m;display:grid;gap:8px}
+.mand ol li{counter-increment:m;display:block;position:relative;padding:11px 14px 11px 52px;background:#fff;border:1px solid #E9CFCB;border-radius:10px;font-size:15.5px;line-height:1.45}
+.mand ol li:before{content:counter(m);position:absolute;left:13px;top:12px;width:26px;height:26px;border-radius:50%;background:#B3261E;color:#fff;font-weight:800;font-size:14px;line-height:26px;text-align:center}
+.mand ol b{display:block;color:#04211A;font-size:16.5px}
+.mand h4{font-size:16.5px;margin:14px 0 6px;color:#04211A}
+.mand ul{margin:0 0 6px;padding-left:20px;font-size:15.5px;line-height:1.5}.mand ul li{margin:4px 0}
+.mand .mbtn{display:inline-block;background:#04211A;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 22px;font-size:16px;margin:8px 10px 4px 0}
+.mand .mlink{display:inline-block;color:#04211A;font-weight:700;font-size:15.5px;padding:10px 0}
+.mand .mpriv{font-size:14.5px;color:#46524D;margin:8px 0 0}/*/mand*/</style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html"><img src="sais-events-logo-full-light.png" alt="SAIS Events" width="948" height="420"></a></div></header>
@@ -103,6 +116,7 @@
         <p class="hp" aria-hidden="true"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <h2>Apply free</h2>
         <p class="lead">Takes 1 minute. We reply on WhatsApp and email within 24 hours.</p>
+    <!--mand--><div class="mand"><span class="mtag">MANDATORY</span><h3>Every hosted buyer needs all 4</h3><ol><li><b>Register on SAIS MatchMarket</b>Your company must be registered and approved. It is free.</li><li><b>A working website</b>Your own website, or an active business page with your company name on it.</li><li><b>A company profile</b>A PDF or Word document. Show what you do, what you buy, your clients and your contacts.</li><li><b>A business card</b>It must show your name, your job title and your company name.</li></ol><a class="mlink" href="hosted-buyer-requirements.html">See what each trip needs</a><p class="mpriv">Your documents are private. Only you and SAIS admins can open the files you upload to MatchMarket.</p></div><!--/mand-->
         <div class="f"><label for="cb_name">Full name</label><input id="cb_name" name="name" autocomplete="name" required></div>
         <div class="f"><label for="cb_company">Company name</label><input id="cb_company" name="company" autocomplete="organization" required></div>
         <div class="two">
@@ -112,7 +126,7 @@
         <div class="f"><label for="cb_email">Email address</label><input id="cb_email" name="email" type="email" autocomplete="email" required></div>
         <div class="f"><label for="cb_buy">What do you want to buy?</label><select id="cb_buy" name="buy" required><option value="">Choose one</option><option>Printing and packaging</option><option>Food processing machines</option><option>Windows, doors and building materials</option><option>Beauty, health and nutrition</option><option>Vending, retail and coffee shop supplies</option><option>Water treatment, recycling and waste</option><option>Travel, tourism and MICE</option><option>Aluminium, metals and windows</option><option>Home textiles and soft furnishings</option><option>Toys, baby products and school supplies</option><option>AV, screens and audio systems</option><option>Other</option></select></div>
         <div class="f" id="cbOtherBox" hidden><label for="cb_other">What are you sourcing from China?</label><textarea id="cb_other" name="buy_other" rows="3" placeholder="For example: solar panels, car spare parts, furniture"></textarea></div>
-        <label class="chk"><input type="checkbox" id="cb_ok" name="consent" value="yes"> I am a buyer or importer, and I agree to SAIS Events contacting me on WhatsApp and email about this trip.</label>
+        <label class="chk"><input type="checkbox" id="cb_ok" name="consent" value="yes"> I am a buyer or importer, and I agree to SAIS Events contacting me on WhatsApp and email about this trip. I understand that SAIS MatchMarket registration, a website, a company profile and a business card are mandatory.</label>
         <p class="err" id="cbErr" role="alert"></p>
         <button class="btn" id="cbBtn" type="submit">Apply free</button>
         <p class="note">For buyers from Africa and the Middle East. Benefits are subject to approval. <a href="terms.html" style="color:var(--orange2)">Terms</a></p>
