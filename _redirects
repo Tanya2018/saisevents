@@ -9,7 +9,8 @@
 # Affiliate and coordinator short links (any username works)
 /v/:code  /vip-members.html?ref=:code  302
 /c/:code  /china-buyers?ref=:code  302
-/join/:team  /affiliates.html?team=:team  302
+/join/:team  /team.html?team=:team  302
+/team/:team  /team.html?team=:team  302
 
 /mm  /market.html  302
 /app  /app.html  200
