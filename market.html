@@ -751,10 +751,10 @@ function coachFlag(id){const c=S.coachAll&&S.coachAll.get(id);if(!c)return '';co
 /* ---------- nav ---------- */
 function navItems(){
  // Team admins without a company profile get the admin tabs only
- if(!S.me&&!S.admin&&S.coord)return [['coord','Coordinator']];
+ if(!S.me&&!S.admin&&S.coord&&S.coord.status!=='pending')return [['coord','Coordinator']];
  if(S.admin&&!S.me)return [['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['hosted','Hosted buyers'],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
  const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['plan','My expo plan'],['badge','My badge'],['deals','Deals'],['profile','My company'],['membership','Membership']];
- if(S.coord)items.push(['coord','Coordinator']);
+ if(S.coord&&S.coord.status!=='pending')items.push(['coord','Coordinator']);
  if(S.admin)items.push(['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['hosted','Hosted buyers'],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
  return items;
 }
@@ -874,7 +874,7 @@ function profileForm(m,first){
  </form>`;
 }
 function viewOnboard(){
- return `${expoNote()}<div class="head"><div><span class="eyebrow">Step 1 of 2</span><h1>Tell us about your company</h1><p>SAIS vets every company before it can trade. Our AI matchmaker uses these answers to find your best partners.</p></div></div>${S.coord?'':`<div class="banner"><b>Joining SAIS as a regional coordinator?</b> You do not need a company profile. <button class="link" data-go="coordapply">Apply as a coordinator</button></div>`}${profileForm(null,true)}`;
+ return `${expoNote()}<div class="head"><div><span class="eyebrow">Step 1 of 2</span><h1>Tell us about your company</h1><p>SAIS vets every company before it can trade. Our AI matchmaker uses these answers to find your best partners.</p></div></div><div class="banner"><b>Do you want a hosted buyer place?</b> Choose Buyer or Importer as your company type. Hosted buyer places are only for companies that buy or import.</div>${profileForm(null,true)}`;
 }
 function profileGaps(c){c=c||S.me;if(!c)return[];const g=[];if(!webUrl(c.website)&&!c.profile_file)g.push('a website or a company profile document');if(!c.profile_file)g.push('your company profile document (PDF or Word)');if(String(c.about||'').trim().length<120)g.push('a strong company description');return g}
 function profileBanner(){if(S.me&&!S.admin){const hx=hbExpos(S.me),hm=hx.length?hbMissing(S.me):[];if(hm.length)return `<div class="banner bad"><b>Mandatory: your hosted buyer application is on hold.</b> You chose ${esc(hx.join(', '))}. Add ${esc(hm.join(', ').replace(/, ([^,]*)$/,' and $1'))}. SAIS does not send any application to an organiser without them. <button class="link" data-go="profile">Add them now</button></div>`}const g=profileGaps();if(!g.length)return'';return `<div class="banner warn"><b>Get seen by more buyers and suppliers.</b> Add ${esc(g.join(', and '))} to your company profile. Full profiles get far more messages and meetings. <button class="link" data-go="profile">Complete my profile</button></div>`}
@@ -1441,7 +1441,7 @@ function viewCoords(){
    <div class="row" style="gap:6px">${c.status!=='approved'?`<input data-ccode="${c.id}" value="${esc(c.code||suggestCode(c.name))}" maxlength="20" style="width:110px" aria-label="Code for ${esc(c.name)}"><button class="btn pri small" data-capprove="${c.id}">Approve</button>`:`<button class="btn ghost small" data-copy="${esc(refLink(c.code))}">Copy link</button><button class="btn ghost small" data-cpause="${c.id}">Pause</button>`}</div></div>`};
  return `<div class="head"><div><span class="eyebrow">SAIS admin</span><h1>Regional coordinators</h1><p>Approve coordinators, give each one a code, and see how many businesses each has brought.</p></div></div>
  <div class="stats"><div class="stat"><b>${L.filter(c=>c.status==='approved').length}</b><span>Approved</span></div><div class="stat"><b>${L.filter(c=>c.status==='pending').length}</b><span>Waiting</span></div><div class="stat"><b>${S.cos.filter(x=>x.referred_by).length}</b><span>Businesses brought</span></div></div>
- <div class="card"><p class="small muted">New coordinators apply at <b>${SITE}/market.html?join=coordinator</b></p>${L.length?searchBox('coordlist','Search by name, country or code')+`<div class="list" id="coordlist">${L.map(row).join('')}</div>`:'<p class="empty">No coordinator applications yet.</p>'}</div>`;
+ <div class="card"><p class="small muted">Coordinator applications are closed. The apply button and link are switched off, and new people register their company.</p>${L.length?searchBox('coordlist','Search by name, country or code')+`<div class="list" id="coordlist">${L.map(row).join('')}</div>`:'<p class="empty">No coordinator applications yet.</p>'}</div>`;
 }
 
 
@@ -1482,8 +1482,8 @@ function render(){
  if(S.loading)html='<p class="empty">Loading…</p>';
  else if(S.recovery)html=`<div class="authbox card"><span class="eyebrow">Reset password</span><h1>Choose a new password</h1><form id="newPw" class="stack"><label class="f">New password<input id="np" type="password" minlength="8" autocomplete="new-password" required></label><p class="err" id="npErr" role="alert"></p><button class="btn pri">Save password</button></form></div>`;
  else if(!S.user)html=meetNote()+viewAuth(S.authMode||'signup');
- else if(!S.me&&!S.admin&&!S.coord)html=(S.view==='coordapply'||(JOIN==='coordinator'&&S.view!=='onboard'))?viewCoordApply():meetNote()+viewOnboard();
- else if(!S.me&&!S.admin)html=S.view==='onboard'?viewOnboard():viewCoord();
+ else if(!S.me&&!S.admin&&!S.coord)html=meetNote()+viewOnboard();
+ else if(!S.me&&!S.admin)html=S.view==='onboard'||S.coord.status==='pending'?viewOnboard():viewCoord();
  else if(!S.me)html=({hosted:viewHosted,coords:viewCoords,coord:S.coord?viewCoord:viewCoords,notes:viewNotes,enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
  else html=({company:viewCompany,leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,plan:viewPlan,badge:viewBadge,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches,hosted:S.admin?viewHosted:viewMatches}[S.view]||viewMatches)();
  $('#view').innerHTML=html;
