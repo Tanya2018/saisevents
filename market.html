@@ -175,6 +175,7 @@ label.f.jvbox input{width:20px;height:20px;margin-top:2px;flex:none;accent-color
 .li .t span{color:var(--muted);font-size:13.5px}
 .when{font-family:var(--f-mono);font-size:13px;background:var(--surface-2);border-radius:8px;padding:6px 10px;text-align:center;min-width:76px}
 .when b{display:block;font-size:18px;font-family:var(--f-display)}
+.tag.vip{background:#04211A;color:#E9C46A;border-color:#d6a63c;font-weight:800}.tag.vip svg{width:13px;height:13px;color:#E9C46A}
 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
 .pill.good{background:var(--good-bg);color:var(--good)}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
@@ -590,6 +591,7 @@ async function loadAll(){
  if(S.admin){const ca=await sb.from('company_coach').select('company_id,expo_fit,suggest');S.coachAll=new Map(((ca&&ca.data)||[]).map(x=>[x.company_id,x]))}
  if(S.admin){const ag=await sb.from('agent_status').select('*');S.agents=ag.error?[]:(ag.data||[])}
  if(S.admin){const pl=await sb.from('member_plans').select('company_id,vip');S.plans=new Map(((pl&&pl.data)||[]).map(x=>[x.company_id,x.vip]))}
+ {const vi=await sb.rpc('vip_company_ids');S.vipIds=new Set(vi&&!vi.error?(vi.data||[]):[])}
  {const rq=await sb.from('requests').select('*').order('created_at',{ascending:false}).limit(300);S.reqs=rq.error?[]:(rq.data||[])}
  {const cr=await sb.from('coordinators').select('*').eq('user_id',uid).maybeSingle();S.coord=cr.error?null:(cr.data||null)}
  if(S.admin){const ca=await sb.from('coordinators').select('*').order('created_at',{ascending:false});S.coords=ca.error?null:(ca.data||[])}
@@ -928,10 +930,11 @@ function curF(){return S.filter||(S.me&&GRP.makers.includes(S.me.role)?'buyers':
 function favs(){const f=S.user&&S.user.user_metadata&&S.user.user_metadata.mm_favs;return Array.isArray(f)?f:[]}
 function inF(c,f){return f==='All'||(f===JV?!!c.jv_open:f==='fav'?favs().includes(c.id):(GRP[f]||[]).includes(c.role))}
 const vtick=c=>c&&c.status==='approved'?ICON.tick:'';
+function vipTag(c){if(!(S.vipIds&&S.vipIds.has(c.id)))return '';const r=c.role;return `<span class="tag vip">${ICON.starf||''}${r==='Buyer'||r==='Importer'?'VIP Buyer':r==='Exporter'||r==='Supplier'||r==='Manufacturer'?'VIP Supplier':'VIP Member'}</span>`}
 function coCard({c,score,why,agent,myOrg}){const maker=c.role==='Manufacturer';
  return `<article class="card" data-s="${sTxt(c,inds(c).map(i=>i[1]).join(' '))}">
    <div class="co">${av(c)}<div style="min-width:0"><button type="button" class="coname" data-co="${c.id}">${esc(c.name)}</button><small style="display:block">${esc([c.city,c.country].filter(Boolean).join(', '))}</small></div><div class="score"><b>${score}%</b><span>${agent?'AI match':'fit'}</span></div></div>
-   <div class="tags"><span class="tag role">${esc(roleName(c))}</span><span class="tag ok">${ICON.tick}Verified by SAIS</span>${myOrg?'<span class="tag jv">Organiser of your expo</span>':''}${/hosted buyer/i.test(c.name||'')?'<span class="tag jv">Hosted Buyer Programme</span>':''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
+   <div class="tags">${vipTag(c)}<span class="tag role">${esc(roleName(c))}</span><span class="tag ok">${ICON.tick}Verified by SAIS</span>${myOrg?'<span class="tag jv">Organiser of your expo</span>':''}${/hosted buyer/i.test(c.name||'')?'<span class="tag jv">Hosted Buyer Programme</span>':''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
    <div class="why"><span class="eyebrow">${why?'Why this match':'What they do'}</span>${esc(why||cut([c.sells&&('Offers: '+c.sells),c.wants&&('Looking for: '+c.wants)].filter(Boolean).join('. '),240))}</div>
    ${(c.expos||[]).length?`<p class="going"><b>Going to:</b> ${esc(c.expos.join(', '))}</p>`:''}
    <div class="row"><button class="btn pri" data-msg="${c.id}">Message</button><button class="btn gold" data-co="${c.id}">${maker?'View factory':'View company'}</button><button class="btn ghost" data-pass="${c.id}">Not now</button></div>
@@ -969,7 +972,7 @@ function viewCompany(){
  return `<div class="copage"><div class="cohero">${ph.length?`<img src="${esc(ph[0].url)}" alt="Photo from ${esc(c.name)}">`:(ICON[ic]||ICON.factory).replace('<svg','<svg class="bg"')}<button type="button" class="bk" data-coback aria-label="Back">${ICON.left}</button>${c.status==='approved'?`<span class="vb">${ICON.tick.replace('class="tick" ','')}${maker?'Verified Manufacturer':'Verified by SAIS'}</span>`:''}</div>
  <div class="cobody">
   <div class="cotop">${c.logo_url||!maker?av(c):`<span class="av fac">${ICON.factory}</span>`}<div style="min-width:0"><h1>${esc(c.name)}</h1><p>${esc([c.city,c.country].filter(Boolean).join(', '))}</p></div></div>
-  <div class="tags"><span class="tag role">${esc(roleName(c))}</span>${c.status==='approved'?`<span class="tag ok">${ICON.tick}Verified by SAIS</span>`:''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
+  <div class="tags">${vipTag(c)}<span class="tag role">${esc(roleName(c))}</span>${c.status==='approved'?`<span class="tag ok">${ICON.tick}Verified by SAIS</span>`:''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
   ${c.about||c.sells?`<p style="margin:0;font-size:16px;overflow-wrap:anywhere">${esc(cut(c.about||c.sells,420))}</p>`:''}
   ${ph.length?`<div class="cophotos">${ph.map((p,i)=>`<button type="button" data-photo="${esc(p.url)}" aria-label="Open photo ${i+1}"><img src="${esc(p.url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
   ${me?'<button type="button" class="btn gold big" data-go="profile">Edit my company</button>':`<button type="button" class="btn pri big" data-msg="${c.id}">${ICON.messages}${maker?'Message Factory':'Message Company'}</button>
