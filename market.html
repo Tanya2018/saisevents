@@ -502,6 +502,9 @@ const EXPO_CATS={"Money20/20 Europe 2027":{"a":["Your organisation",["Bank","Fin
 const EXPOS=EXPOS_ALL.filter(e=>new Date(e.end+'T23:59:59')>=new Date());
 const expoKey=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const ROLES=['Buyer','Importer','Exporter','Supplier','Manufacturer','Organiser','Service provider'];
+// SAIS Events shows its own title in place of the general role. The saved role does not change.
+const TITLES={'7ff56c82-95f7-4188-b207-89061eea3788':'Events and B2B Collaborations'};
+const roleName=c=>TITLES[c.id]||c.role;
 const BUY_SIDE=['Buyer','Importer'];
 const COLORS=['#0B6E4F','#7A5A0E','#2D4E8C','#8C2D4E','#4E6B2D','#5B3F8C','#8C5A2D','#2D7A8C'];
 const STEPS=['Proposed','Negotiating','Accepted','Delivered'];
@@ -924,7 +927,7 @@ const vtick=c=>c&&c.status==='approved'?ICON.tick:'';
 function coCard({c,score,why,agent,myOrg}){const maker=c.role==='Manufacturer';
  return `<article class="card" data-s="${sTxt(c,inds(c).map(i=>i[1]).join(' '))}">
    <div class="co">${av(c)}<div style="min-width:0"><button type="button" class="coname" data-co="${c.id}">${esc(c.name)}</button><small style="display:block">${esc([c.city,c.country].filter(Boolean).join(', '))}</small></div><div class="score"><b>${score}%</b><span>${agent?'AI match':'fit'}</span></div></div>
-   <div class="tags"><span class="tag role">${esc(c.role)}</span><span class="tag ok">${ICON.tick}Verified by SAIS</span>${myOrg?'<span class="tag jv">Organiser of your expo</span>':''}${/hosted buyer/i.test(c.name||'')?'<span class="tag jv">Hosted Buyer Programme</span>':''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
+   <div class="tags"><span class="tag role">${esc(roleName(c))}</span><span class="tag ok">${ICON.tick}Verified by SAIS</span>${myOrg?'<span class="tag jv">Organiser of your expo</span>':''}${/hosted buyer/i.test(c.name||'')?'<span class="tag jv">Hosted Buyer Programme</span>':''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
    <div class="why"><span class="eyebrow">${why?'Why this match':'What they do'}</span>${esc(why||cut([c.sells&&('Offers: '+c.sells),c.wants&&('Looking for: '+c.wants)].filter(Boolean).join('. '),240))}</div>
    ${(c.expos||[]).length?`<p class="going"><b>Going to:</b> ${esc(c.expos.join(', '))}</p>`:''}
    <div class="row"><button class="btn pri" data-msg="${c.id}">Message</button><button class="btn gold" data-co="${c.id}">${maker?'View factory':'View company'}</button><button class="btn ghost" data-pass="${c.id}">Not now</button></div>
@@ -962,7 +965,7 @@ function viewCompany(){
  return `<div class="copage"><div class="cohero">${ph.length?`<img src="${esc(ph[0].url)}" alt="Photo from ${esc(c.name)}">`:(ICON[ic]||ICON.factory).replace('<svg','<svg class="bg"')}<button type="button" class="bk" data-coback aria-label="Back">${ICON.left}</button>${c.status==='approved'?`<span class="vb">${ICON.tick.replace('class="tick" ','')}${maker?'Verified Manufacturer':'Verified by SAIS'}</span>`:''}</div>
  <div class="cobody">
   <div class="cotop">${c.logo_url||!maker?av(c):`<span class="av fac">${ICON.factory}</span>`}<div style="min-width:0"><h1>${esc(c.name)}</h1><p>${esc([c.city,c.country].filter(Boolean).join(', '))}</p></div></div>
-  <div class="tags"><span class="tag role">${esc(c.role)}</span>${c.status==='approved'?`<span class="tag ok">${ICON.tick}Verified by SAIS</span>`:''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
+  <div class="tags"><span class="tag role">${esc(roleName(c))}</span>${c.status==='approved'?`<span class="tag ok">${ICON.tick}Verified by SAIS</span>`:''}${c.jv_open?'<span class="tag jv">Open to joint ventures</span>':''}</div>
   ${c.about||c.sells?`<p style="margin:0;font-size:16px;overflow-wrap:anywhere">${esc(cut(c.about||c.sells,420))}</p>`:''}
   ${ph.length?`<div class="cophotos">${ph.map((p,i)=>`<button type="button" data-photo="${esc(p.url)}" aria-label="Open photo ${i+1}"><img src="${esc(p.url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
   ${me?'<button type="button" class="btn gold big" data-go="profile">Edit my company</button>':`<button type="button" class="btn pri big" data-msg="${c.id}">${ICON.messages}${maker?'Message Factory':'Message Company'}</button>
@@ -983,7 +986,7 @@ function viewMessages(){
  return `${pendingBanner()}<div class="head"><div><span class="eyebrow">Conversations</span><h1>Messages</h1></div></div>
  ${convs.length?`<div class="chat ${cv?'open':''}">
   <div class="threads">${convs.map(x=>{const o=co(convOther(x)),l=S.last[x.id];return `<button class="thread" data-thread="${x.id}" aria-current="${x.id===S.open}">${av(o)}<span class="t"><b>${esc(convLabel(x))}</b><span>${esc(l?l.body:'No messages yet')}</span></span></button>`}).join('')}</div>
-  <div class="conv">${cv?`<div class="ch"><button class="btn ghost back" data-back>Back</button>${av(other)}<div><b>${esc(convLabel(cv))}</b><br><small class="muted">${mineConv(cv)?esc([other.city,other.role].filter(Boolean).join(' · ')):'Admin view: you are watching this chat'}</small></div>
+  <div class="conv">${cv?`<div class="ch"><button class="btn ghost back" data-back>Back</button>${av(other)}<div><b>${esc(convLabel(cv))}</b><br><small class="muted">${mineConv(cv)?esc([other.city,roleName(other)].filter(Boolean).join(' · ')):'Admin view: you are watching this chat'}</small></div>
     ${mineConv(cv)?`<div class="row"><button class="btn gold" data-book="${other.id}">Book meeting</button><button class="btn" data-newdeal="${other.id}">Open deal room</button></div>`:''}</div>
    <div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="m ${m.kind==='agent'?'ai':m.sender_company===S.me.id?'me':'them'}">${esc(m.body)}${m.kind!=='agent'?`<time>${fmtShort(m.created_at)}</time>`:''}</div>`).join(''):'<p class="empty">Say hello and introduce your company.</p>'}</div>
    ${mineConv(cv)?'':'<p class="muted small" style="padding:10px 16px">Only the two companies can write here. You can see this chat because you are the SAIS admin.</p>'}<form class="compose" id="compose" ${mineConv(cv)?'':'hidden'}><textarea id="msgIn" rows="2" placeholder="${approved()?'Write a message':'Available after vetting'}" aria-label="Message" ${approved()?'':'disabled'}></textarea><button class="btn pri" ${approved()?'':'disabled'}>Send</button></form>`:`<p class="empty">Choose a conversation.</p>`}</div>
@@ -1489,7 +1492,7 @@ const badgeUrl=()=>'https://saisevents.com/market?c='+S.me.id;
 const lazy={};
 function loadJs(src){return lazy[src]=lazy[src]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete lazy[src];no(new Error('load '+src))};document.head.appendChild(s)})}
 function meetNote(){if(!MEET)return '';const c=S.meetCo;
- return `<div class="card meetcard">${c?`<div class="co"><span class="av" style="background:${COLORS[hash(c.id)%COLORS.length]}">${esc(ini(c.name))}</span><div style="min-width:0"><h3>${esc(c.name)}</h3><small>${esc([c.role,c.city,c.country].filter(Boolean).join(', '))}</small></div></div><div class="tags"><span class="tag ok">${ICON.tick}Verified by SAIS</span></div>${c.sells?`<p class="small" style="margin:0">${esc(cut(c.sells,160))}</p>`:''}`:'<h3 class="h3">You scanned a SAIS badge</h3>'}
+ return `<div class="card meetcard">${c?`<div class="co"><span class="av" style="background:${COLORS[hash(c.id)%COLORS.length]}">${esc(ini(c.name))}</span><div style="min-width:0"><h3>${esc(c.name)}</h3><small>${esc([roleName(c),c.city,c.country].filter(Boolean).join(', '))}</small></div></div><div class="tags"><span class="tag ok">${ICON.tick}Verified by SAIS</span></div>${c.sells?`<p class="small" style="margin:0">${esc(cut(c.sells,160))}</p>`:''}`:'<h3 class="h3">You scanned a SAIS badge</h3>'}
  <p style="margin:0"><b>Join free to save this contact.</b> Then you can message them and book a meeting.</p></div>`}
 function badgeExpo(){let v='';try{v=localStorage.getItem('sais_badge_expo')||''}catch(e){}return EXPOS.some(e=>e.n===v)?v:''}
 async function loadBadge(){if(!S.me)return;const [a,b]=await Promise.all([sb.from('badge_contacts').select('*').order('created_at',{ascending:false}),sb.rpc('badge_scanned_me')]);S.bErr=!!a.error;S.met=a.error?[]:(a.data||[]);S.metMe=b.error?[]:(b.data||[])}
@@ -1504,7 +1507,7 @@ async function saveContact(id,quiet){
  if(quiet)return;S.cid=id;go('company');toast(msg)}
 async function meetSave(quiet){if(!MEET||!S.me)return;const id=MEET;meetDone();await saveContact(id,quiet)}
 const dayOf=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-function metRow(id,x,mine){const c=co(id);return `<div class="li"><span>${av(c)}</span><div class="t"><button type="button" class="coname" data-co="${id}">${esc(c.name)}</button><span style="display:block">${esc([c.role,c.city,c.country].filter(Boolean).join(', '))}</span><span style="display:block">${mine?'Met':'Scanned you'} ${dayOf(x.created_at)}${x.expo?' at '+esc(x.expo):''}</span>${x.note?`<span class="mnote">${esc(x.note)}</span>`:''}</div>
+function metRow(id,x,mine){const c=co(id);return `<div class="li"><span>${av(c)}</span><div class="t"><button type="button" class="coname" data-co="${id}">${esc(c.name)}</button><span style="display:block">${esc([roleName(c),c.city,c.country].filter(Boolean).join(', '))}</span><span style="display:block">${mine?'Met':'Scanned you'} ${dayOf(x.created_at)}${x.expo?' at '+esc(x.expo):''}</span>${x.note?`<span class="mnote">${esc(x.note)}</span>`:''}</div>
  <div class="row">${mine?`<button class="btn pri small" data-msg="${id}">Message</button><button class="btn gold small" data-book="${id}">Book meeting</button><button class="btn ghost small" data-bnote="${x.id}">${x.note?'Edit note':'Add note'}</button><button class="btn ghost small" data-bdel="${x.id}">Remove</button>`:`<button class="btn gold small" data-bsave="${id}">Save contact</button>`}</div></div>`}
 function metOn(id){const x=(S.met||[]).find(y=>y.met_company===id);return x?dayOf(x.created_at)+(x.expo?' at '+x.expo:''):''}
 function viewBadge(){
@@ -1531,8 +1534,8 @@ async function drawBadge(){const T=BT;const cv=document.getElementById('bCanvas'
  c.textAlign='center';let y=py+P+44;
  if(lg){const z=112;c.fillStyle='#fff';rr((W-z)/2-10,y-10,z+20,z+20,24);c.fill();const r=Math.min(z/lg.width,z/lg.height);c.drawImage(lg,W/2-lg.width*r/2,y+z/2-lg.height*r/2,lg.width*r,lg.height*r);y+=z+30}else y+=14;
  let fs=lg?64:72,L;do{c.font=`800 ${fs}px Manrope, Arial, sans-serif`;L=goWrap(c,m.name,W-140);fs-=4}while((L.length>2||L.some(l=>c.measureText(l).width>W-120))&&fs>32);L=L.slice(0,2);fs+=4;c.fillStyle=T.name;L.forEach(l=>{c.fillText(l,W/2,y+fs);y+=fs*1.14});
- y+=22;c.font='700 40px Inter, Arial, sans-serif';c.fillStyle=T.sub;c.fillText([m.role,m.city,m.country].filter(Boolean).join('  ·  ').slice(0,54),W/2,y+38);y+=70;
- c.font='800 42px Manrope, Arial, sans-serif';c.fillStyle=T.acc;c.fillText(ex?'Meet us at '+ex.n:'Verified by SAIS',W/2,y+36);
+ y+=22;c.font='700 40px Inter, Arial, sans-serif';c.fillStyle=T.sub;const place=[m.city,m.country].filter(Boolean),own=TITLES[m.id];(own?[own,place.join('  ·  ')]:[[m.role,...place].filter(Boolean).join('  ·  ').slice(0,54)]).forEach(t=>{c.fillText(t,W/2,y+38);y+=own?66:70});
+ c.font='800 42px Manrope, Arial, sans-serif';c.fillStyle=T.acc;c.fillText(ex?'Meet us at '+ex.n:own?'saisevents.com':'Verified by SAIS',W/2,y+36);
  c.fillStyle=T.bar;c.save();rr(0,0,W,H,56);c.clip();c.fillRect(0,H-104,W,104);c.restore();if(T.edge){c.strokeStyle=T.edge;c.lineWidth=8;rr(4,4,W-8,H-8,52);c.stroke()}c.fillStyle=T.barT;c.font='800 46px Manrope, Arial, sans-serif';c.fillText('Scan to meet us on SAIS MatchMarket',W/2,H-37)}
 const badgeBlob=()=>new Promise(r=>{try{document.getElementById('bCanvas').toBlob(r,'image/png')}catch(e){r(null)}});
 const badgeName=()=>('SAIS badge '+S.me.name).replace(/[^A-Za-z0-9 ]+/g,'').replace(/\s+/g,' ').trim()+'.png';
