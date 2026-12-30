@@ -1519,12 +1519,9 @@ function viewBadge(){
  <div class="rhead"><h2>People I met${met.length?` (${met.length})`:''}</h2></div>
  ${S.bErr?'<div class="card empty">Your contacts did not load. Please reload the page.</div>':met.length?`<div class="list">${met.map(x=>metRow(x.met_company,x,true)).join('')}</div>`:'<div class="card empty">No contacts yet. Tap Scan a badge when you meet a company.</div>'}
  ${them.length?`<div class="rhead"><h2>Scanned my badge (${them.length})</h2></div><div class="list">${them.map(x=>metRow(x.company_id,x,false)).join('')}</div>`:''}`}
-const BTHEMES={green:{bg:['#00291F','#00513B'],logo:'sais-events-logo-full-light.png',lh:130,name:'#FDFCF8',sub:'#D5DED9',acc:'#F1C24B',bar:'#D6A52A',barT:'#00291F',edge:''},
- cream:{bg:['#FFFCF4','#F1E5C6'],logo:'sais-events-logo.png',lh:112,name:'#00291F',sub:'#46524D',acc:'#7A5A0E',bar:'#00291F',barT:'#F1C24B',edge:'#D6A52A'},
- black:{bg:['#0B0D0C','#2A2310'],logo:'sais-events-logo-full-light.png',lh:130,name:'#FDFCF8',sub:'#D9D3C2',acc:'#F1C24B',bar:'#D6A52A',barT:'#0B0D0C',edge:'#D6A52A'}};
-let BTHEME='green';
-async function drawBadge(){const T=BTHEMES[window.BT||BTHEME];const cv=document.getElementById('bCanvas');if(!cv||!S.me)return;const m=S.me,W=1080,H=1440,ex=EXPOS.find(e=>e.n===badgeExpo());
- try{await loadJs('/mm-qr-make.js');await Promise.all(['800 70px Manrope','700 40px Inter','600 36px Inter'].map(f=>document.fonts.load(f)))}catch(e){if(!window.qrcode){cv.replaceWith(Object.assign(document.createElement('p'),{className:'card empty',textContent:'Your QR code did not load. Please reload the page.'}));return}}
+const BT={bg:['#FFFDF7','#F3E8CC'],logo:'sais-events-logo.png',lh:112,name:'#00291F',sub:'#1B2A24',acc:'#00291F',bar:'#00291F',barT:'#FFFFFF',edge:'#D6A52A'};
+async function drawBadge(){const T=BT;const cv=document.getElementById('bCanvas');if(!cv||!S.me)return;const m=S.me,W=1080,H=1440,ex=EXPOS.find(e=>e.n===badgeExpo());
+ try{await loadJs('/mm-qr-make.js');await Promise.all(['800 70px Manrope','700 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){if(!window.qrcode){cv.replaceWith(Object.assign(document.createElement('p'),{className:'card empty',textContent:'Your QR code did not load. Please reload the page.'}));return}}
  const [sais,lg]=await Promise.all([goImg('/'+T.logo),m.logo_url?goImg(m.logo_url,true):null]);if(!document.body.contains(cv))return;
  const c=cv.getContext('2d'),rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};c.clearRect(0,0,W,H);
  c.save();rr(0,0,W,H,56);c.clip();const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);c.restore();
@@ -1533,10 +1530,10 @@ async function drawBadge(){const T=BTHEMES[window.BT||BTHEME];const cv=document.
  const q=qrcode(0,'M');q.addData(badgeUrl());q.make();const n=q.getModuleCount(),s=Math.floor((P-88)/n),o=(P-s*n)/2;c.fillStyle='#00291F';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(px+o+k*s,py+o+r*s,s,s);
  c.textAlign='center';let y=py+P+44;
  if(lg){const z=112;c.fillStyle='#fff';rr((W-z)/2-10,y-10,z+20,z+20,24);c.fill();const r=Math.min(z/lg.width,z/lg.height);c.drawImage(lg,W/2-lg.width*r/2,y+z/2-lg.height*r/2,lg.width*r,lg.height*r);y+=z+30}else y+=14;
- let fs=64,L;do{c.font=`800 ${fs}px Manrope, Arial, sans-serif`;L=goWrap(c,m.name,W-140);fs-=4}while((L.length>2||L.some(l=>c.measureText(l).width>W-120))&&fs>32);L=L.slice(0,2);fs+=4;c.fillStyle=T.name;L.forEach(l=>{c.fillText(l,W/2,y+fs);y+=fs*1.14});
- y+=22;c.font='600 36px Inter, Arial, sans-serif';c.fillStyle=T.sub;c.fillText([m.role,m.city,m.country].filter(Boolean).join('  ·  ').slice(0,54),W/2,y+36);y+=70;
- c.font='700 34px Inter, Arial, sans-serif';c.fillStyle=T.acc;c.fillText(ex?'Meet us at '+ex.n:'Verified by SAIS',W/2,y+36);
- c.fillStyle=T.bar;c.save();rr(0,0,W,H,56);c.clip();c.fillRect(0,H-104,W,104);c.restore();if(T.edge){c.strokeStyle=T.edge;c.lineWidth=8;rr(4,4,W-8,H-8,52);c.stroke()}c.fillStyle=T.barT;c.font='800 38px Manrope, Arial, sans-serif';c.fillText('Scan to meet us on SAIS MatchMarket',W/2,H-39)}
+ let fs=lg?64:72,L;do{c.font=`800 ${fs}px Manrope, Arial, sans-serif`;L=goWrap(c,m.name,W-140);fs-=4}while((L.length>2||L.some(l=>c.measureText(l).width>W-120))&&fs>32);L=L.slice(0,2);fs+=4;c.fillStyle=T.name;L.forEach(l=>{c.fillText(l,W/2,y+fs);y+=fs*1.14});
+ y+=22;c.font='700 40px Inter, Arial, sans-serif';c.fillStyle=T.sub;c.fillText([m.role,m.city,m.country].filter(Boolean).join('  ·  ').slice(0,54),W/2,y+38);y+=70;
+ c.font='800 42px Manrope, Arial, sans-serif';c.fillStyle=T.acc;c.fillText(ex?'Meet us at '+ex.n:'Verified by SAIS',W/2,y+36);
+ c.fillStyle=T.bar;c.save();rr(0,0,W,H,56);c.clip();c.fillRect(0,H-104,W,104);c.restore();if(T.edge){c.strokeStyle=T.edge;c.lineWidth=8;rr(4,4,W-8,H-8,52);c.stroke()}c.fillStyle=T.barT;c.font='800 46px Manrope, Arial, sans-serif';c.fillText('Scan to meet us on SAIS MatchMarket',W/2,H-37)}
 const badgeBlob=()=>new Promise(r=>{try{document.getElementById('bCanvas').toBlob(r,'image/png')}catch(e){r(null)}});
 const badgeName=()=>('SAIS badge '+S.me.name).replace(/[^A-Za-z0-9 ]+/g,'').replace(/\s+/g,' ').trim()+'.png';
 function badgeId(t){try{const u=new URL(t),c=u.searchParams.get('c');return /(^|\.)saisevents\.com$/.test(u.hostname)&&UUID.test(c||'')?c.toLowerCase():''}catch(e){return ''}}
