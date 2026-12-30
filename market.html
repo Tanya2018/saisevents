@@ -346,6 +346,8 @@ nav .tile,.menu-grid .tile{display:flex;flex-direction:column;align-items:center
 .badgewrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:center}.badgewrap canvas{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 8px 26px rgba(4,33,26,.18)}.badgeside{display:grid;gap:12px;max-width:360px}.mnote{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--surface-2);color:var(--fg)!important;overflow-wrap:anywhere}.meetcard{max-width:460px;width:100%;margin:0 auto;border:2px solid var(--gold)}
 .scanbox{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}.scanbox i{position:absolute;inset:16%;border:4px solid #F1C24B;border-radius:20px}
 @media(max-width:760px){.badgewrap{grid-template-columns:1fr}.badgewrap canvas{max-width:360px;margin:0 auto}.badgeside{max-width:none}}
+.phero{background:var(--brand);color:var(--on-brand);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.phero b{display:block;font-family:var(--f-display);font-size:20px}.phero span{font-size:14px}.pnum{display:flex;gap:22px}.pnum span{text-align:center;font-size:12.5px}.pnum b{font-size:24px;color:#F1C24B}
+.li .pill{align-self:center;flex:none}.pday{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}.pday:last-child{border-bottom:0}.pday h3{font-size:16px;color:var(--title)}.prow{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface-2);border-radius:12px;padding:10px 12px}.ptime{font-size:17px}.pinf span{display:block;font-size:13px;color:var(--muted)}.pact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}@media(max-width:560px){.prow{grid-template-columns:58px minmax(0,1fr)}.pact{grid-column:1/-1}}
 .copage{max-width:640px;width:100%;margin:0 auto}
 .mtitle{display:flex;align-items:center;gap:14px}.mtitle svg{width:42px;height:42px;color:var(--title);flex:none}
 .mt{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(4,33,26,.05);padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:start}
@@ -450,6 +452,7 @@ const SB_KEY='sb_publishable_G-a5q9AhRKqdAWIwDUonuA_BGVupI6s';
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 
 const ICON={
+ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 16l2.500 2.500L16 13"/></svg>',
  badge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v3M17 21h4M14 21h.01"/></svg>',
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
  factory:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5h2.6l.7 9.2 4.7-3v3l4.8-3v3L22 8.6V21H2V13z"/><path d="M5.2 15.2h2.6v2.2H5.2zM10.7 15.2h2.6v2.2h-2.6zM16.2 15.2h2.6v2.2h-2.6z" fill="#04211A"/></svg>',
@@ -585,6 +588,7 @@ async function loadAll(){
  await loadLeads();
  if(S.me){const ch=await sb.from('company_coach').select('*').eq('company_id',S.me.id).maybeSingle();S.coach=ch&&ch.data||null}
  if(S.admin){const ca=await sb.from('company_coach').select('company_id,expo_fit,suggest');S.coachAll=new Map(((ca&&ca.data)||[]).map(x=>[x.company_id,x]))}
+ if(S.admin){const ag=await sb.from('agent_status').select('*');S.agents=ag.error?[]:(ag.data||[])}
  if(S.admin){const pl=await sb.from('member_plans').select('company_id,vip');S.plans=new Map(((pl&&pl.data)||[]).map(x=>[x.company_id,x.vip]))}
  {const rq=await sb.from('requests').select('*').order('created_at',{ascending:false}).limit(300);S.reqs=rq.error?[]:(rq.data||[])}
  {const cr=await sb.from('coordinators').select('*').eq('user_id',uid).maybeSingle();S.coord=cr.error?null:(cr.data||null)}
@@ -747,7 +751,7 @@ function navItems(){
  // Team admins without a company profile get the admin tabs only
  if(!S.me&&!S.admin&&S.coord)return [['coord','Coordinator']];
  if(S.admin&&!S.me)return [['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['hosted','Hosted buyers'],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]];
- const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['badge','My badge'],['deals','Deals'],['profile','My company'],['membership','Membership']];
+ const items=[['matches','Matches'],['leads','Leads'],['requests','Requests',(S.reqs||[]).filter(r=>r.status==='open'&&r.company_id!==(S.me&&S.me.id)&&(Date.now()-new Date(r.created_at))<3*864e5).length],['messages','Messages'],['meetings','Meetings',S.meetings.filter(m=>m.status==='pending'&&S.me&&m.to_company===S.me.id).length],['plan','My expo plan'],['badge','My badge'],['deals','Deals'],['profile','My company'],['membership','Membership']];
  if(S.coord)items.push(['coord','Coordinator']);
  if(S.admin)items.push(['coords','Coordinators',(S.coords||[]).filter(c=>c.status==='pending').length],['hosted','Hosted buyers'],['notes','Buyer notes'],['admin','Admin',S.cos.filter(c=>c.status==='pending').length],['organisers','Organisers',odDue().length],['campaigns','Campaigns'],['enquiries','Enquiries',(S.enqs||[]).filter(x=>x.status==='new').length]);
  return items;
@@ -779,7 +783,7 @@ function canSeeDocs(c){return !!(S.admin||(S.me&&c&&c.id===S.me.id))}
 function cardOf(c){return (S.docs&&c&&S.docs.get(c.id))||''}
 function hbExpos(c){return (c&&c.role!=='Organiser'?(c.expos||[]):[]).filter(n=>EXPOS.some(e=>e.hb&&e.n===n))}
 function hbMissing(c){const g=[];if(!webUrl(c.website))g.push('your website');if(!c.profile_file)g.push('your company profile document');if(S.docs&&!cardOf(c))g.push('your business card');return g}
-function coLinks(c){if(!canSeeContacts(c))return `<div class="links vipnote"><span class="small muted">Website and WhatsApp are open to VIP members.</span><button type="button" data-go="membership">Become a VIP member</button></div>`;const u=webUrl(c.website);const parts=[];if(u)parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Website</a>`);if(canSeeDocs(c)){if(c.profile_file)parts.push(`<button type="button" data-viewfile="${esc(c.profile_file)}">Company profile</button>`);const cd=cardOf(c);if(cd)parts.push(`<button type="button" data-viewfile="${esc(cd)}">Business card</button>`)}return parts.length?`<div class="links">${parts.join('')}</div>`:''}
+function coLinks(c){if(!canSeeContacts(c))return `<div class="links vipnote"><span class="small muted">Company contacts are open to VIP members.</span><button type="button" data-go="membership">Become a VIP member</button></div>`;const u=webUrl(c.website);const parts=[];if(u)parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Website</a>`);if(canSeeDocs(c)){if(c.profile_file)parts.push(`<button type="button" data-viewfile="${esc(c.profile_file)}">Company profile</button>`);const cd=cardOf(c);if(cd)parts.push(`<button type="button" data-viewfile="${esc(cd)}">Business card</button>`)}return parts.length?`<div class="links">${parts.join('')}</div>`:''}
 /* ---------- views ---------- */
 function viewAuth(mode){
  return `${expoNote()}<div class="authbox card">
@@ -897,7 +901,7 @@ function viewMembership(){
    <ul><li>Your vetted company profile on MatchMarket</li><li>AI matches with buyers and suppliers</li><li>Messages, meetings and deals in one place</li><li>Post buying and selling requests</li><li>Apply for expos and hosted buyer programmes</li></ul>
    <span class="pill good">${S.me?'You are on this plan':'Included when you register'}</span></div>
   <div class="card plan vip"><span class="eyebrow">VIP member</span><div class="price">USD 300<small>Paid once. No yearly renewal</small></div>
-   <ul><li>Everything in Free</li><li>First in line for hosted buyer programmes</li><li>Recommended first to organisers, manufacturers and buyers</li><li>Import and export capacity assessment</li><li>B2B meetings booked before you land</li><li>Joint venture introductions</li><li>Visa invitation letter support</li><li>Tour guide and transport during expos</li><li>VIP access to side events, and first to hear about new expos</li></ul>
+   <ul><li>Everything in Free</li><li>Download everyone you meet with your QR badge, with website and WhatsApp</li><li>First in line for hosted buyer programmes</li><li>Recommended first to organisers, manufacturers and buyers</li><li>Import and export capacity assessment</li><li>B2B meetings booked before you land</li><li>Joint venture introductions</li><li>Visa invitation letter support</li><li>Tour guide and transport during expos</li><li>VIP access to side events, and first to hear about new expos</li></ul>
    <a class="btn pri" href="vip-members.html#register">Choose VIP</a></div>
   <div class="card plan vip"><span class="eyebrow">VIP Organiser Access</span><div class="price">USD 1,000<small>Per event. Buyers database access for 12 months</small></div>
    <ul><li>For organisers with no hosted buyer incentives</li><li>Buyers database access with contacts</li><li>Verified organiser profile on MatchMarket</li><li>Your event emailed to matching buyers</li><li>Promotion on our WhatsApp channel and communities</li><li>Tracked registration link</li><li>Vetted buyer shortlist and B2B meeting set up</li><li>Buyer report when registration closes</li></ul>
@@ -996,11 +1000,11 @@ function viewMessages(){
 const TZ=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/^Africa\/(Nairobi|Kampala|Dar_es_Salaam|Addis_Ababa|Mogadishu|Djibouti|Asmara)$/.test(z))return 'EAT';return new Intl.DateTimeFormat('en-GB',{timeZoneName:'short'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value}catch(e){return 'your time'}})();
 function viewMeetings(){
  const mine=S.meetings;
- return `${pendingBanner()}<div class="head"><div><div class="mtitle">${ICON.meetings}<h1>Your B2B Meetings</h1></div><p>Schedule video calls, factory visits and expo meetings. Times show in your own time zone.</p></div>${approved()?'<button type="button" class="btn gold" data-go="badge">Scan or show a badge</button>':''}</div>
- ${mine.length?mine.map(m=>{const inbound=!!S.me&&m.to_company===S.me.id;const o=co(inbound?m.from_company:m.to_company);const d=new Date(m.starts_at),t=m.meeting_type||'';
+ return `${pendingBanner()}<div class="head"><div><div class="mtitle">${ICON.meetings}<h1>Your B2B Meetings</h1></div><p>Schedule video calls, factory visits and expo meetings. Times show in your own time zone. Expo meetings show the local time at the expo.</p></div>${approved()?'<button type="button" class="btn gold" data-go="badge">Scan or show a badge</button>':''}</div>
+ ${mine.length?mine.map(m=>{const inbound=!!S.me&&m.to_company===S.me.id;const o=co(inbound?m.from_company:m.to_company);const d=new Date(m.starts_at),t=m.meeting_type||'',mx=m.expo&&expoOf(m.expo),z=mx?expoTz(mx):undefined;
   const ic=/phone/i.test(t)?ICON.phone:/person|visit|fair/i.test(t)?ICON.pin:ICON.video;
-  return `<article class="mt"><div class="day">${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-GB',{month:'short'})}</div>
-  <div class="inf"><div><button type="button" class="coname" data-co="${o.id}">${esc(o.name)}${vtick(o)}</button></div><span>${ic}${esc(t)}</span><span class="tm">${ICON.clock}${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} (${TZ})</span></div>
+  return `<article class="mt"><div class="day">${d.toLocaleDateString('en-GB',{weekday:'short',timeZone:z})}<b>${d.toLocaleDateString('en-GB',{day:'numeric',timeZone:z})}</b>${d.toLocaleDateString('en-GB',{month:'short',timeZone:z})}</div>
+  <div class="inf"><div><button type="button" class="coname" data-co="${o.id}">${esc(o.name)}${vtick(o)}</button></div><span>${ic}${esc(mx?'Meeting at '+mx.n:t)}</span><span class="tm">${ICON.clock}${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z})} (${mx?'time in '+esc(mx.p.split(',')[0]):TZ})</span></div>
   <div class="act">${m.status==='pending'&&inbound?`<button class="btn pri" data-mconfirm="${m.id}">Confirm</button><button class="btn line" data-mresched="${m.id}">Reschedule</button><button class="link" data-mdecline="${m.id}">Decline</button>`:`<span class="pill ${m.status==='confirmed'?'good':m.status==='declined'?'bad':'warn'}">${m.status==='pending'?'Waiting for reply':m.status[0].toUpperCase()+m.status.slice(1)}</span>`}</div></article>`}).join('')
   :`<div class="card empty">No meetings yet. Open a company and tap Book a Meeting.</div>`}`;
 }
@@ -1258,13 +1262,14 @@ function adminDetails(p){const pv=p.private||{},nm=[pv.surname,pv.first_name].fi
  const cats=Object.keys(d).map(n=>{const c=EXPO_CATS[n]||{a:['Business'],b:['Source']},x=d[n];return `<br><span><b>${esc(n)}:</b> ${[['a',c.a[0]],['b',c.b[0]]].map(([g,l])=>(x[g]||[]).length||x[g+'_other']?esc(l)+': '+esc([...(x[g]||[]).filter(v=>v!=='Other'),x[g+'_other']].filter(Boolean).join(', ')):'').filter(Boolean).join(' · ')}</span>`}).join('');
  return (nm?`<br><span><b>Contact:</b> ${esc(nm)}${pv.job_title?' · '+esc(pv.job_title):''}</span>`:'')+(p.established?`<br><span>Established: ${esc(p.established)}</span>`:'')+(pv.turnover_2025||pv.imports_2025?`<br><span>Turnover 2025: ${esc(pv.turnover_2025||'not given')} · Imports 2025: ${esc(pv.imports_2025||'not given')}${pv.imported_from?' · From: '+esc(pv.imported_from):''}${pv.imported_products?' · Products: '+esc(pv.imported_products):''}</span>`:'')+cats+(p.referred_by?`<br><span><b>Brought by coordinator:</b> ${esc(p.referred_by)}</span>`:'')}
 function scorePill(id,full){const r=S.scores&&S.scores.get(id);if(!r)return '<span class="pill">Not scored yet</span>';const cls=r.grade==='A'?'good':r.grade==='B'?'warn':'bad';return `<span class="pill ${cls}" title="Profile score out of 100">Grade ${r.grade} · ${r.score}</span>`+(full&&r.gaps&&r.gaps.length?`<br><span class="small muted">Missing: ${esc(r.gaps.join('; '))}</span>`:'')}
+function agentBanner(){return (S.agents||[]).filter(a=>a.last_error).map(a=>`<div class="banner bad"><b>The AI agent is not working.</b> ${esc(a.last_error)} Last good run: ${a.last_ok?fmtTime(a.last_ok):'none yet'}. New companies are not checked for scams and no new AI matches are made until this is fixed.</div>`).join('')}
 function viewAdmin(){
  const by=s=>S.cos.filter(c=>c.status===s);
  const counts=ROLES.map(r=>[r,S.cos.filter(c=>c.role===r&&c.status==='approved').length]);const max=Math.max(1,...counts.map(x=>x[1]));
  const pend=by('pending');
  const em=id=>{const u=(S.users||[]).find(x=>x.user_id===id);return u?u.email:''};
  const unfinished=(S.users||[]).filter(u=>!u.company);
- return `<div class="head"><div><span class="eyebrow">SAIS admin</span><h1>Platform overview</h1><p>You approve every company before it can trade on the platform.</p></div></div>
+ return `<div class="head"><div><span class="eyebrow">SAIS admin</span><h1>Platform overview</h1><p>You approve every company before it can trade on the platform.</p></div></div>${agentBanner()}
  <div class="stats"><div class="stat"><b>${by('approved').length}</b><span>Vetted companies</span></div><div class="stat"><b>${pend.length}</b><span>Waiting for vetting</span></div><div class="stat"><b>${S.convs.length}</b><span>Conversations</span></div><div class="stat"><b>${S.deals.length}</b><span>Deal rooms</span></div></div>
  ${S.me?`<form class="card" id="bcast" style="margin:16px 0"><h2>Message a group of delegates</h2><p class="muted small">Each company gets the message in its MatchMarket Messages and an email alert with your subject line.</p>
   <label>Send to<select id="bcAud"><option value="all">All vetted companies</option>${EXPOS_ALL.map(e=>`<option>${esc(e.n)}</option>`).join('')}</select></label>
@@ -1477,7 +1482,7 @@ function render(){
  else if(!S.me&&!S.admin&&!S.coord)html=(S.view==='coordapply'||(JOIN==='coordinator'&&S.view!=='onboard'))?viewCoordApply():meetNote()+viewOnboard();
  else if(!S.me&&!S.admin)html=S.view==='onboard'?viewOnboard():viewCoord();
  else if(!S.me)html=({hosted:viewHosted,coords:viewCoords,coord:S.coord?viewCoord:viewCoords,notes:viewNotes,enquiries:viewEnquiries,campaigns:viewCampaigns,pipeline:viewPipeline,organisers:viewOrganisers}[S.view]||viewAdmin)();
- else html=({company:viewCompany,leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,badge:viewBadge,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches,hosted:S.admin?viewHosted:viewMatches}[S.view]||viewMatches)();
+ else html=({company:viewCompany,leads:viewLeads,requests:viewRequests,matches:viewMatches,messages:viewMessages,meetings:viewMeetings,plan:viewPlan,badge:viewBadge,deals:viewDeals,profile:viewProfile,membership:viewMembership,notes:S.admin?viewNotes:viewMatches,admin:S.admin?viewAdmin:viewMatches,enquiries:S.admin?viewEnquiries:viewMatches,campaigns:S.admin?viewCampaigns:viewMatches,pipeline:S.admin?viewPipeline:viewMatches,organisers:S.admin?viewOrganisers:viewMatches,coord:S.coord?viewCoord:viewMatches,coords:S.admin?viewCoords:viewMatches,hosted:S.admin?viewHosted:viewMatches}[S.view]||viewMatches)();
  $('#view').innerHTML=html;
  applySearch();if(S.view==='badge')drawBadge();
  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
@@ -1519,7 +1524,7 @@ function viewBadge(){
  <div class="badgewrap"><canvas id="bCanvas" width="1080" height="1440" role="img" aria-label="QR badge for ${esc(S.me.name)}"></canvas>
   <div class="badgeside"><button type="button" class="btn gold big" data-bshare>Send my badge</button><button type="button" class="btn line big" data-bdown>Save as a picture</button>
   <p class="muted small" style="margin:0">Print it on your business card, your stand or your brochure. Your phone number and email are not on the badge.</p></div></div>
- <div class="rhead"><h2>People I met${met.length?` (${met.length})`:''}</h2></div>
+ <div class="rhead"><h2>People I met${met.length?` (${met.length})`:''}</h2>${met.length?`<button type="button" class="btn line small" data-bexport>Download my contacts${S.lvip||S.admin?'':' (VIP)'}</button>`:''}</div>
  ${S.bErr?'<div class="card empty">Your contacts did not load. Please reload the page.</div>':met.length?`<div class="list">${met.map(x=>metRow(x.met_company,x,true)).join('')}</div>`:'<div class="card empty">No contacts yet. Tap Scan a badge when you meet a company.</div>'}
  ${them.length?`<div class="rhead"><h2>Scanned my badge (${them.length})</h2></div><div class="list">${them.map(x=>metRow(x.company_id,x,false)).join('')}</div>`:''}`}
 const BT={bg:['#FFFDF7','#F3E8CC'],logo:'sais-events-logo.png',lh:112,name:'#00291F',sub:'#1B2A24',acc:'#00291F',bar:'#00291F',barT:'#FFFFFF',edge:'#D6A52A'};
@@ -1560,6 +1565,64 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if('bshare' in ds||'bdown' in ds){const blob=await badgeBlob();if(!blob)return toast('The picture did not work. Please take a screenshot.');
   if('bshare' in ds){const t='Meet '+S.me.name+' on SAIS MatchMarket: '+badgeUrl(),f=new File([blob],badgeName(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t});return}catch(x){if(x&&x.name==='AbortError')return}}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=badgeName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+});
+
+/* ---------- My expo plan: who is going, and one daily plan of meetings in the expo's own time ---------- */
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const EXPO_TZ=[[/Egypt/,'Africa/Cairo'],[/Turkey|Türkiye/,'Europe/Istanbul'],[/India/,'Asia/Kolkata'],[/China/,'Asia/Shanghai'],[/UAE/,'Asia/Dubai'],[/Kenya/,'Africa/Nairobi'],[/Anaheim|Las Vegas/,'America/Los_Angeles'],[/Toronto/,'America/Toronto'],[/Netherlands/,'Europe/Amsterdam']];
+const expoOf=n=>EXPOS_ALL.find(e=>e.n===n);
+const expoTz=e=>{const x=e&&EXPO_TZ.find(z=>z[0].test(e.p));return x?x[1]:undefined};
+function expoDays(e){const end=new Date(e.end+'T00:00:00Z'),m=/^(\d+)(?: ([A-Z][a-z]{2}))? to/.exec(e.d);if(!m)return [e.end];const mo=m[2]?MON[m[2]]:end.getUTCMonth();let d=new Date(Date.UTC(end.getUTCFullYear(),mo,+m[1]));const out=[];while(d<=end&&out.length<10){out.push(d.toISOString().slice(0,10));d=new Date(+d+864e5)}return out.length?out:[e.end]}
+/* A clock time at the expo, turned into the exact moment */
+function atExpo(day,hm,tz){const want=Date.parse(day+'T'+hm+':00Z');let t=want;for(let i=0;i<2;i++){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);t+=want-Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`)}return new Date(t)}
+const dayIn=(d,tz)=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(d)).forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day}`};
+const timeIn=(d,tz)=>new Date(d).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+const dayName=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+function planExpos(){const mine=(S.me.expos||[]).filter(n=>EXPOS.some(e=>e.n===n)),met=S.meetings.map(m=>m.expo).filter(n=>n&&EXPOS.some(e=>e.n===n));return EXPOS.filter(e=>mine.includes(e.n)||met.includes(e.n)).sort((a,b)=>a.end<b.end?-1:1)}
+function planExpo(){const l=planExpos();return l.find(e=>e.n===S.planX)||l.find(e=>e.n===badgeExpo())||l[0]}
+const expoMeets=e=>S.meetings.filter(m=>m.expo===e.n&&(m.from_company===S.me.id||m.to_company===S.me.id)&&m.status!=='declined').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+function viewPlan(){
+ const l=planExpos(),e=planExpo();
+ const head=`${pendingBanner()}<div class="head"><div><h1>My expo plan</h1><p>See who is going to your expo and book your meetings before you travel.</p></div></div>`;
+ if(!e)return head+'<div class="card empty">Choose the expos you are going to in your company profile, and your plan will show here.<br><br><button type="button" class="btn gold" data-go="profile">Choose my expos</button></div>';
+ const tz=expoTz(e),days=expoDays(e),ms=expoMeets(e),busy=new Map();ms.forEach(m=>busy.set(m.from_company===S.me.id?m.to_company:m.from_company,m));
+ const going=suggestions().filter(x=>(x.c.expos||[]).includes(e.n)),shown=S.planMore?going:going.slice(0,8);
+ const left=Math.ceil((Date.parse(days[0]+'T00:00:00Z')-Date.now())/864e5);
+ const row=m=>{const inb=m.to_company===S.me.id,o=co(inb?m.from_company:m.to_company);return `<div class="prow"><b class="ptime">${timeIn(m.starts_at,tz)}</b><div class="pinf"><button type="button" class="coname" data-co="${o.id}">${esc(o.name)}</button><span>${esc([roleName(o),o.country].filter(Boolean).join(', '))}</span></div><div class="pact">${m.status==='pending'&&inb?`<button class="btn pri small" data-mconfirm="${m.id}">Confirm</button><button class="btn line small" data-mresched="${m.id}">Reschedule</button><button class="link" data-mdecline="${m.id}">Decline</button>`:`<span class="pill ${m.status==='confirmed'?'good':'warn'}">${m.status==='confirmed'?'Confirmed':'Waiting for reply'}</span>`}</div></div>`};
+ const by=new Map(days.map(d=>[d,[]]));ms.forEach(m=>{const d=dayIn(m.starts_at,tz);if(!by.has(d))by.set(d,[]);by.get(d).push(m)});
+ return `${head}
+ <label class="f" style="max-width:520px">Your expo<select id="planSel">${l.map(x=>`<option ${x.n===e.n?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
+ <div class="phero"><div><b>${esc(e.n)}</b><span>${esc(e.d)} · ${esc(e.p)}</span></div><div class="pnum"><span><b>${left>0?left:'Now'}</b>${left>1?'days to go':left===1?'day to go':'on'}</span><span><b>${going.length}</b>going</span><span><b>${ms.length}</b>${ms.length===1?'meeting':'meetings'}</span></div></div>
+ <div class="rhead"><h2>My daily plan</h2>${ms.length?'<button type="button" class="link" data-plansend>Send my plan on WhatsApp</button>':''}</div>
+ <p class="muted small" style="margin:0">All times are local time in ${esc(e.p.split(',')[0])}.</p>
+ <div class="list">${[...by].sort((a,b)=>a[0]<b[0]?-1:1).map(([d,x])=>`<div class="pday"><h3>${esc(dayName(d))}</h3>${x.length?x.map(row).join(''):'<p class="muted small" style="margin:0">No meetings yet.</p>'}</div>`).join('')}</div>
+ <div class="rhead"><h2>Who is going (${going.length})</h2></div>
+ ${going.length?`<div class="list">${shown.map(({c,score,why})=>`<div class="li"><span>${av(c)}</span><div class="t"><button type="button" class="coname" data-co="${c.id}">${esc(c.name)}</button><span style="display:block">${esc([roleName(c),c.city,c.country].filter(Boolean).join(', '))}</span><span style="display:block">${esc(why||cut(c.sells?'Offers: '+c.sells:c.wants?'Looking for: '+c.wants:'',110))}</span></div><div class="row">${busy.has(c.id)?`<span class="pill ${busy.get(c.id).status==='confirmed'?'good':'warn'}">Meeting ${busy.get(c.id).status==='confirmed'?'confirmed':'requested'}</span>`:`<button class="btn gold small" data-pbook="${c.id}">Book meeting</button>`}<button class="btn ghost small" data-msg="${c.id}">Message</button></div></div>`).join('')}</div>${going.length>8?`<button type="button" class="btn line" data-planmore>${S.planMore?'Show fewer':'Show all '+going.length+' companies'}</button>`:''}`:'<div class="card empty">No other member has chosen this expo yet. Invite your partners to MatchMarket.</div>'}`}
+function openExpoBook(id,old){
+ if(!approved()){toast('Meetings open after SAIS vets your company');return}
+ const e=old?expoOf(old.expo):planExpo();if(!e)return;const c=co(id),tz=expoTz(e),days=expoDays(e).filter(d=>+atExpo(d,'18:00',tz)>Date.now());if(!days.length){toast('This expo has ended');return}
+ const taken=new Set(expoMeets(e).filter(m=>!old||m.id!==old.id).map(m=>dayIn(m.starts_at,tz)+' '+timeIn(m.starts_at,tz))),slots=[];for(let h=9;h<18;h++)slots.push(String(h).padStart(2,'0')+':00',String(h).padStart(2,'0')+':30');
+ const opts=d=>slots.map(s=>`<option value="${s}" ${taken.has(d+' '+s)||+atExpo(d,s,tz)<Date.now()?'disabled':''}>${s}${taken.has(d+' '+s)?' (you are busy)':''}</option>`).join('');
+ $('#dlgBody').innerHTML=`<div class="co">${av(c)}<div><h3 class="h3">${old?'Suggest a new time':'Meet at '+esc(e.n)}</h3><small class="muted">with ${esc(c.name)}</small></div></div>
+  <form id="xbForm" class="stack" data-to="${id}" data-old="${old?old.id:''}" data-expo="${esc(e.n)}">
+  <label class="f">Day<select id="xbDay">${days.map(d=>`<option value="${d}">${esc(dayName(d))}</option>`).join('')}</select></label>
+  <label class="f">Time (local time in ${esc(e.p.split(',')[0])})<select id="xbTime">${opts(days[0])}</select></label>
+  <p class="muted small" style="margin:0">${esc(c.name)} can confirm, decline or suggest a new time.</p>
+  <div class="row"><button class="btn pri">Send invite</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`;
+ $('#xbDay').onchange=ev=>{$('#xbTime').innerHTML=opts(ev.target.value);pick()};const pick=()=>{const o=[...$('#xbTime').options].find(o=>!o.disabled&&o.value>='10:00')||[...$('#xbTime').options].find(o=>!o.disabled);if(o)o.selected=true};pick();$('#dlg').showModal()}
+document.addEventListener('submit',async ev=>{const f=ev.target;if(f.id!=='xbForm')return;ev.preventDefault();const e=expoOf(f.dataset.expo),b=f.querySelector('.pri'),when=atExpo($('#xbDay').value,$('#xbTime').value,expoTz(e));if(isNaN(when)||when<new Date()){toast('Pick a free time');return}b.disabled=true;
+ const r=await sb.from('meetings').insert({from_company:S.me.id,to_company:f.dataset.to,starts_at:when.toISOString(),meeting_type:'VIP meeting at a trade fair',expo:e.n}).select().single();if(r.error){b.disabled=false;return fail(r.error,'Invite not sent')}
+ S.meetings.push(r.data);const old=f.dataset.old;if(old){const u=await sb.from('meetings').update({status:'declined'}).eq('id',old);const om=S.meetings.find(m=>m.id===old);if(!u.error&&om)om.status='declined'}
+ S.meetings.sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));S.planX=e.n;$('#dlg').close();toast((old?'New time sent to ':'Invite sent to ')+co(f.dataset.to).name);go('plan')});
+const waLink=w=>{w=String(w||'').trim();const d=w.replace(/^00/,'+').replace(/[^\d+]/g,'');return /^\+?[1-9]\d{8,14}$/.test(d)?'https://wa.me/'+d.replace('+',''):w};
+document.addEventListener('change',e=>{if(e.target.id==='planSel'){S.planX=e.target.value;S.planMore=false;render()}});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.pbook)return openExpoBook(ds.pbook);
+ if('planmore' in ds){S.planMore=!S.planMore;render();return}
+ if('plansend' in ds){const e=planExpo(),tz=expoTz(e);let t='*'+e.n+': my meetings*\n'+e.d+', '+e.p,last='';expoMeets(e).forEach(m=>{const d=dayIn(m.starts_at,tz);if(d!==last){t+='\n\n*'+dayName(d)+'*';last=d}t+='\n'+timeIn(m.starts_at,tz)+'  '+co(m.from_company===S.me.id?m.to_company:m.from_company).name+(m.status==='confirmed'?'':' (waiting for reply)')});window.open('https://wa.me/?text='+encodeURIComponent(t+'\n\nTimes are local time at the expo.\nsaisevents.com/market'),'_blank','noopener');return}
+ if('bexport' in ds){if(!(S.lvip||S.admin)){toast('Downloading your contacts is a VIP benefit');go('membership');return}b.disabled=true;const r=await sb.rpc('badge_export');b.disabled=false;if(r.error)return fail(r.error,'Your contacts did not download');
+  const q=v=>{v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const rows=[['Company','Role','City','Country','Offers','Looking for','Website','WhatsApp','Expo','Met on','My note']].concat((r.data||[]).map(x=>[x.company,x.role,x.city,x.country,x.offers,x.wants,x.website,waLink(x.whatsapp),x.expo,dayOf(x.met_on),x.note]));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(z=>z.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='SAIS contacts '+todayISO()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Contacts downloaded')}
 });
 
 /* ---------- actions ---------- */
@@ -1651,7 +1714,7 @@ document.addEventListener('click',async e=>{
  else if(ds.more){S.more=true;render()}
  else if(ds.fav){const id=ds.fav,cur=favs(),on=!cur.includes(id),next=on?[...cur,id].slice(-200):cur.filter(x=>x!==id);b.disabled=true;const r=await sb.auth.updateUser({data:{mm_favs:next}});if(r.error)return fail(r.error,'Could not save');S.user=r.data.user;toast(on?'Added to your favourites':'Removed from your favourites');render()}
  else if(ds.photo){$('#dlgBody').innerHTML=`<img src="${esc(ds.photo)}" alt="Company photo" style="width:100%;border-radius:10px"><button type="button" class="btn ghost" data-close>Close</button>`;$('#dlg').showModal()}
- else if(ds.mresched){const m=S.meetings.find(x=>x.id===ds.mresched);if(m)openBook(m.from_company,m)}
+ else if(ds.mresched){const m=S.meetings.find(x=>x.id===ds.mresched);if(m)m.expo&&expoOf(m.expo)?openExpoBook(m.from_company,m):openBook(m.from_company,m)}
  else if(ds.delphoto){const id=ds.delphoto;b.disabled=true;const r=await sb.from('company_photos').delete().eq('id',id);if(r.error)return fail(r.error,'Could not remove the photo');S.photos.set(S.me.id,(S.photos.get(S.me.id)||[]).filter(x=>x.id!==id));const el=$('#photoBox');if(el)el.innerHTML=photoEd()}
  else if('appshare' in ds){const m=$('#sendMenu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}
  else if('sendwa' in ds){$('#sendMenu').hidden=true;window.open('https://wa.me/?text='+encodeURIComponent('Meet verified manufacturers directly from the factory. No middlemen. Better prices. Free on SAIS MatchMarket: https://saisevents.com/app'),'_blank','noopener')}
@@ -1815,7 +1878,7 @@ async function handleAuth(ev,session){
  booted=true;S.user=session?session.user:null;S.loading=true;render();
  if(S.user){try{await loadAll();subscribe()}catch(e){S.loading=false;fail(e,'Could not load your data')}}
  else{if(MEET&&!S.meetCo){try{const d=await sb.rpc('public_directory');S.meetCo=(d.data||[]).find(c=>c.id===MEET)||null}catch(e){}}S.me=null;S.loading=false;if(channel){sb.removeChannel(channel);channel=null}}
- const h=(location.hash||'').slice(1);if(['matches','messages','meetings','deals','profile','admin','campaigns','organisers','coord','coords','badge'].includes(h))S.view=h;
+ const h=(location.hash||'').slice(1);if(['matches','messages','meetings','deals','profile','admin','campaigns','organisers','coord','coords','badge','plan'].includes(h))S.view=h;
  render();if(S.user&&!S.loading)await meetSave();
 }
 setTimeout(()=>{if(S.loading){$('#view').innerHTML='<div class="card empty">This is taking longer than usual. <button class="link" onclick="location.reload()">Tap to reload</button></div>'}},15000);
