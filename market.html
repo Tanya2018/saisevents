@@ -1413,7 +1413,7 @@ function viewCoordApply(){
 function viewCoord(){
  const c=S.coord;if(!c)return viewCoordApply();
  const head=`<div class="head"><div><span class="eyebrow">SAIS regional coordinator</span><h1>Welcome, ${esc(String(c.name).split(' ')[0])}</h1><p>Every business you bring through your link is recorded as yours.</p></div></div>`;
- if(c.status==='pending')return head+`<div class="card"><h2 class="h3">Thank you for applying</h2><p>SAIS is reviewing your application. Once you are approved, your personal link appears here and we will message you on WhatsApp.</p><p class="small muted">Questions? WhatsApp us on +254 722 170 385.</p></div>`;
+ if(c.status==='pending')return head+`<div class="card"><h2 class="h3">Thank you for applying</h2><p>SAIS is reviewing your application. Once you are approved, your personal link appears here and we will message you on WhatsApp.</p><p class="small muted">Questions? WhatsApp us on +254 722 170 385.</p></div>${S.me?'':`<div class="card"><h2 class="h3">Are you a buyer or a company?</h2><p>If you want to attend an expo or buy for your company, you do not need to be a coordinator. Register your company here and choose Buyer or Importer.</p><button class="btn pri" data-go="onboard">Register my company</button></div>`}`;
  if(c.status!=='approved')return head+`<div class="card"><p>Your coordinator account is paused. Please contact SAIS on WhatsApp +254 722 170 385.</p></div>`;
  const mine=S.cos.filter(x=>x.referred_by===c.code);const vetted=mine.filter(x=>x.status==='approved').length;
  const main=refLink(c.code);
