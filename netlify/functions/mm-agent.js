@@ -204,6 +204,21 @@ async function precheck(a) {
   return `prechecked ${b.name} for ${c.name}: ${score}`;
 }
 
+// Plain words for the admin page when a run fails. The full error stays in the function log.
+function plain(m) {
+  if (/credit balance|billing/i.test(m)) return "The Anthropic API credit has finished. Add credit at console.anthropic.com.";
+  if (/Claude 401|authentication/i.test(m)) return "The Anthropic API key is not accepted. Create a new key and save it in Netlify as ANTHROPIC_API_KEY.";
+  if (/Claude 404|not_found/i.test(m)) return "The AI model name was not found. It needs updating in mm-agent.js.";
+  if (/Claude 429|Claude 529|rate_limit|overloaded/i.test(m)) return "The AI service is busy. The agent tries again in 15 minutes.";
+  if (/abort/i.test(m)) return "The AI took too long to answer. The agent tries again in 15 minutes.";
+  return "Technical error: " + m.replace(/sk-[\w-]+|sb_[\w-]+|eyJ[\w.-]+/g, "[hidden]").slice(0, 160);
+}
+async function status(msg, err) {
+  const now = new Date().toISOString();
+  const row = err ? { name: "mm-agent", last_run: now, last_error: plain(String((err && err.message) || err)) } : { name: "mm-agent", last_run: now, last_ok: now, last_message: msg.slice(0, 200), last_error: null };
+  await sbUpsert("agent_status", [row], "name").catch((e) => console.log("status not saved:", e.message));
+}
+
 exports.handler = async () => {
   if (!process.env.ANTHROPIC_API_KEY || !process.env.SUPABASE_SERVICE_ROLE_KEY) return { statusCode: 200, body: "missing keys" };
   try {
@@ -215,19 +230,38 @@ exports.handler = async () => {
     const rev = new Map(reviews.map((r) => [r.company_id, r]));
     const pending = cos.find((c) => c.status === "pending" && !(rev.get(c.id) || {}).checked_at);
     const phones = new Map((priv || []).filter((p) => p.whatsapp).map((p) => [p.company_id, p.whatsapp]));
-    if (pending) { const msg = await vet(pending, cos, phones); console.log(msg); return { statusCode: 200, body: msg }; }
     // Approved companies that joined before the website checks existed get one deep check each
     const unchecked = cos.find((c) => c.status === "approved" && !(rev.get(c.id) || {}).site_checked_at);
-    if (unchecked) { const msg = await vet(unchecked, cos, phones); console.log(msg); return { statusCode: 200, body: msg }; }
-    const apps = await sbGet("applications?select=id,checklist,businesses(name,country,city,sector,makes,website),campaigns!inner(name,buyer_criteria)&ai_checked_at=is.null&stage=in.(registered,submitted)&campaigns.buyer_criteria=not.is.null&order=created_at.asc&limit=1").catch((e) => { console.log("precheck query skipped:", e.message); return []; });
-    if (apps.length) { const msg = await precheck(apps[0]); console.log(msg); return { statusCode: 200, body: msg }; }
     const approved = cos.filter((c) => c.status === "approved");
     const stale = Date.now() - REMATCH_DAYS * 864e5;
-    const due = approved.find((c) => { const m = (rev.get(c.id) || {}).matched_at; return !m || new Date(m).getTime() < stale; });
-    if (due) { const msg = await match(due, approved.filter((o) => o.id !== due.id)); console.log(msg); return { statusCode: 200, body: msg }; }
+    // Longest waiting company first
+    const last = (c) => { const m = (rev.get(c.id) || {}).matched_at; return m ? new Date(m).getTime() : 0; };
+    const due = approved.filter((c) => last(c) < stale).sort((a, b) => last(a) - last(b))[0];
+    const jobs = {
+      pending: pending && (() => vet(pending, cos, phones)),
+      match: due && (() => match(due, approved.filter((o) => o.id !== due.id))),
+      check: unchecked && (() => vet(unchecked, cos, phones)),
+      apps: async () => {
+        const apps = await sbGet("applications?select=id,checklist,businesses(name,country,city,sector,makes,website),campaigns!inner(name,buyer_criteria)&ai_checked_at=is.null&stage=in.(registered,submitted)&campaigns.buyer_criteria=not.is.null&order=created_at.asc&limit=1").catch((e) => { console.log("precheck query skipped:", e.message); return []; });
+        return apps.length ? precheck(apps[0]) : "";
+      },
+    };
+    // New companies mostly come first, and every kind of work gets a turn, so one long queue
+    // (or one company that keeps failing) can no longer stop the matches for everyone else.
+    const turn = Math.floor(Date.now() / 9e5) % 4;
+    const order = [["pending", "match", "check", "apps"], ["check", "pending", "match", "apps"], ["pending", "match", "apps", "check"], ["match", "apps", "pending", "check"]][turn];
+    for (const k of order) {
+      if (!jobs[k]) continue;
+      const msg = await jobs[k]();
+      if (!msg) continue;
+      console.log(msg); await status(msg);
+      return { statusCode: 200, body: msg };
+    }
+    await status("nothing to do");
     return { statusCode: 200, body: "nothing to do" };
   } catch (e) {
     console.log("mm-agent error", e && e.message);
+    await status("", e);
     return { statusCode: 200, body: "error" };
   }
 };
