@@ -120,7 +120,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="hero"><div class="wrap">
 <span class="eyebrow">SAIS VIP Affiliate Programme</span>
 <h1>Share SAIS VIP. <em>Earn 10%</em> on every sale.</h1>
-<p>Open to everyone. Pick a username, get your own referral link, and track every sale and payout in your dashboard.</p>
+<p>Join a SAIS team, get your own referral link, and track every sale and payout in your dashboard.</p>
 </div></div>
 
 <main class="wrap">
@@ -149,7 +149,7 @@ footer a{color:var(--gold);text-decoration:none}
 <label>Email <span class="hint">We send your sign-in link here.</span><input id="f-email" type="email" autocomplete="email" required></label>
 <label>WhatsApp number, with country code<input id="f-wa" type="tel" autocomplete="tel" placeholder="+254 712 345 678" required></label>
 <label>Country<input id="f-country" autocomplete="country-name"></label>
-<label>Who invited you?<select id="f-coord"><option value="">Nobody, I found SAIS myself</option></select></label>
+<label>Your team leader<select id="f-coord" required><option value="">Loading...</option></select></label>
 <label class="tick"><input type="checkbox" id="f-ok"> I agree to the affiliate rules: no spam, no prices or organiser names in public posts, and never promising approval.</label>
 <button class="btn" type="submit" id="f-btn">Get my referral code</button>
 <p class="err" id="f-err" hidden></p>
@@ -202,7 +202,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="rules">
 <div class="rule"><b>Paid monthly</b>After the buyer's payment clears and SAIS verifies them on SAIS MatchMarket.</div>
 <div class="rule"><b>Never promise approval</b>Hosted buyer places are always subject to the organiser's approval.</div>
-<div class="rule"><b>Who pays you</b>Your team lead pays your 10% each month. If nobody invited you, SAIS pays you directly.</div>
+<div class="rule"><b>Who pays you</b>Your team leader pays your 10% each month, from their own share.</div>
 </div>
 </section>
 </main>
@@ -230,7 +230,7 @@ var joined=false;
 
 sb.rpc('affiliate_coordinators').then(function(r){
   var list=r.data||[];
-  $('f-coord').innerHTML='<option value="">Nobody, I found SAIS myself</option>'+list.map(function(c){return '<option value="'+c.id+'">'+esc(c.username)+'</option>'}).join('');
+  $('f-coord').innerHTML=(list.length===1?'':'<option value="">Choose your team leader</option>')+list.map(function(c){return '<option value="'+c.id+'">'+esc(c.username)+'</option>'}).join('');
   $('chips').innerHTML='<button class="on" data-id="">All teams</button><button data-id="SAIS">SAIS team</button>'+list.map(function(c){return '<button data-id="'+c.id+'">'+esc(c.username)+' team</button>'}).join('');
   var q=(new URLSearchParams(location.search).get('team')||'').toUpperCase();
   var m=list.find(function(c){return c.username.toUpperCase()===q});if(m)$('f-coord').value=m.id;
@@ -241,6 +241,7 @@ $('f-user').oninput=function(){var p=this.selectionStart;this.value=this.value.t
 
 $('jf').onsubmit=function(e){
   e.preventDefault();var err=$('f-err');err.hidden=true;
+  if(!$('f-coord').value)return msg(err,'Please choose your team leader.');
   if(!$('f-ok').checked)return msg(err,'Please tick to agree to the affiliate rules.');
   var email=$('f-email').value.trim();
   $('f-btn').disabled=true;$('f-btn').textContent='Making your code...';

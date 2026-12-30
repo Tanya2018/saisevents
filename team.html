@@ -135,7 +135,7 @@ app.addEventListener('submit',function(e){e.preventDefault();var f=e.target,b=f.
   sb.rpc('team_add_member',{p_username:v('au'),p_full_name:m.name,p_email:m.email,p_whatsapp:m.whatsapp,p_country:v('ac')||null,p_team:TEAM||null}).then(function(r){b.disabled=false;if(r.error){$('aerr').textContent=plain(r.error);return}m.code=r.data.code;ADDED=m;reload()})}
  else if(f.dataset.payf){var er=f.querySelector('.err');b.disabled=true;sb.rpc('team_mark_paid',{p_code:f.dataset.payf,p_amount:Number(f.dataset.amt),p_reference:f.ref.value,p_team:TEAM||null}).then(function(r){b.disabled=false;if(r.error){er.textContent=plain(r.error);return}OPEN=null;reload()})}});
 $('out').onclick=function(){sb.auth.signOut().then(function(){ADDED=D=null;landing()})};
-sb.rpc('affiliate_coordinators').then(function(r){LEAD=(r.data||[]).find(function(c){return c.username.toUpperCase()===TEAM})||null},function(){}).then(start).catch(function(){app.innerHTML='<div class="card"><p>We could not load the page. Please check your internet and refresh.</p></div>'});
+sb.rpc('affiliate_coordinators').then(function(r){var L=r.data||[];LEAD=L.find(function(c){return c.username.toUpperCase()===TEAM})||(L.length===1?L[0]:null)},function(){}).then(start).catch(function(){app.innerHTML='<div class="card"><p>We could not load the page. Please check your internet and refresh.</p></div>'});
 sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_IN'&&!D&&$('jf'))setTimeout(start,0)});
 </script>
 </body>
