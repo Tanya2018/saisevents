@@ -84,7 +84,7 @@
   <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="list"><div class="state">Loading vetted companies...</div></div>
-  <div class="cta"><p>Contact details are shared only with MatchMarket members. Membership is free, and every company is vetted by SAIS Events.</p><a class="btn" href="market.html">Join MatchMarket free</a><a class="btn" href="matchmarket.html">How MatchMarket works</a></div>
+  <div class="cta"><p>Contact details are shared only with MatchMarket members. Membership is free, and every company is vetted by SAIS Events.</p><a class="btn" href="market.html">Join MatchMarket free</a><a class="btn" href="matchmarket.html">How MatchMarket works</a><a class="btn" href="services.html">Services for buyers</a></div>
 </div></main>
 <footer><div class="wrap"><a href="index.html">Home</a> &nbsp;|&nbsp; <a href="index.html#expos">Expos</a> &nbsp;|&nbsp; <a href="matchmarket.html">About MatchMarket</a> &nbsp;|&nbsp; <a href="faq.html">FAQ</a> &nbsp;|&nbsp; <a href="terms.html#matchmarket">Privacy</a></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -117,7 +117,7 @@
     $("list").innerHTML=(L.length||X.length)?XH+L.map(function(c){
       var hb=/hosted buyer/i.test(c.name||""), org=c.role==="Organiser", name=String(c.name||"").replace(/\s*\|\s*hosted buyer programme\s*$/i,"");
       return '<article class="co'+(org?' org':'')+'"><div class="head"><div class="av">'+esc(initials(name))+'</div><div><h3>'+esc(name)+'</h3><small>'+esc([c.city,c.country].filter(Boolean).join(", "))+'</small></div></div>'+
-        '<div class="tags"><span class="tag">'+esc(org?"Expo organiser":c.role)+'</span>'+(hb?'<span class="tag hb">Hosted Buyer Programme</span>':'')+(c.jv_open?'<span class="tag hb">Open to joint ventures</span>':'')+'<span class="tag ok">Vetted by SAIS</span></div>'+
+        '<div class="tags"><span class="tag">'+esc(org?"Expo organiser":c.role)+'</span>'+(c.service_type?'<span class="tag">'+esc(c.service_type)+'</span>':'')+(hb?'<span class="tag hb">Hosted Buyer Programme</span>':'')+(c.jv_open?'<span class="tag hb">Open to joint ventures</span>':'')+'<span class="tag ok">Vetted by SAIS</span></div>'+
         (c.sells?'<p><b>Offers:</b> '+esc(clip(c.sells,260))+'</p>':'')+(c.wants?'<p><b>Looking for:</b> '+esc(clip(c.wants,220))+'</p>':'')+
         ((c.expos||[]).length?'<p><b>Going to:</b> '+esc(c.expos.join(", "))+'</p>':'')+
         '<div class="lock"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Contact details for members only</span><a href="'+joinUrl(c)+'">Join free to connect</a></div></article>'}).join(""):'<div class="state">No companies match yet. New vetted companies join every week.</div>';
